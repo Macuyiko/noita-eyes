@@ -1,6 +1,6 @@
-"""Verify the standalone 68-symbol witness. Python standard library only.
+"""Verify a standalone ordinary-GAK witness. Python standard library only.
 
-Run: python replay_witness.py [witness_68.json]
+Run: python replay_witness.py [witness_26.json | witness_37.json | witness_68.json]
 """
 
 import json
