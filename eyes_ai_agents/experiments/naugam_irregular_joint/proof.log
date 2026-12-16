@@ -1,0 +1,286 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.1
+c g++ (Debian 12.2.0-14+deb12u1) 12.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sun Nov 15 15:31:41 UTC 2026 Linux buildkitsandbox 6.18.33.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/tmp/full.lrat'
+c writing binary proof trace to '/tmp/full.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/input/actual.cnf'
+c opening file to read '/input/actual.cnf'
+c found 'p cnf 696778 3042327' header
+c parsed 3042327 clauses in 2.47 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --lrat=true                    (different from default 'false')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c *  2.47 408  0 0   0    0    0  0% 0 3036958 696129 100%
+c {  2.48 409  0 0   0    0    0  0% 0 3036958 696129 100%
+c -  2.85 432 115 1  40  301  277  2% 3 3035459 696129 100%
+c }  3.03 432 104 1 142 1001  935  2% 5 3035458 696129 100%
+c [  3.03 432  0 1 142 1001  935  0% 0 3035458 696129 100%
+c O  3.03 432 11 1 142 1002  936  0% 6 3035458 696129 100%
+c -  3.69 543 886 2 142 1790 1576  1% 10 3035386 696129 100%
+c i  3.86 544 1386 2 143 2174 1932  2% 10 3035372 696128 100%
+c ]  3.97 544 874 2 143 3002 2673  3% 8 3035355 696128 100%
+c {  3.97 544 104 2 143 3002 2673  2% 5 3035355 696128 100%
+c F  3.97 544 104 2 143 3003 2674  2% 5 3035355 696128 100%
+c i  4.08 544 77 2 162 3914 3477  2% 4 3035355 696127 100%
+c -  4.52 544 75 3 166 4027 3225  2% 4 3035319 696127 100%
+c s  5.22 512 73 3 169 4252 3356  2% 4 3035317 696127 100%
+c w  6.67 569 73 3 169 4252 3352  2% 4 3035269 696127 100%
+c t  6.72 569 73 3 169 4252 3351  2% 4 3035269 696127 100%
+c e 10.12 534 73 3 169 4252 1289  2% 4 2827158 434867 62%
+c i 11.76 565 69 3 184 4527 1537  3% 4 2827150 434866 62%
+c i 11.76 565 69 3 184 4528 1537  3% 4 2827150 434865 62%
+c i 11.76 565 69 3 184 4529 1537  3% 4 2827150 434863 62%
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c i 11.76 565 69 3 184 4530 1537  3% 4 2827150 434856 62%
+c i 11.76 565 68 3 185 4579 1584  3% 4 2827150 434853 62%
+c d 12.14 565 64 3 258 5001 1968  3% 4 2826817 434852 62%
+c d 12.38 565 64 3 258 5001 1968  3% 4 2826760 434825 62%
+c 3 12.99 571 64 3 258 5001 779415  3% 4 2826757 434825 62%
+c 2 13.77 571 64 3 258 5001 779396  3% 4 2826753 434786 62%
+c p 13.90 571 64 3 258 5001 795974  3% 4 2826753 434773 62%
+c i 14.33 571 58 3 356 5895 796751  3% 5 2826707 434772 62%
+c i 14.36 571 58 3 359 5948 796799  3% 5 2826707 434769 62%
+c i 14.36 571 58 3 360 5953 796799  3% 5 2826707 433610 62%
+c # 14.37 571 58 3 375 6007 796851  3% 5 2826707 433610 62%
+c i 14.44 571 57 3 448 6430 797211  3% 5 2826680 431576 62%
+c i 14.47 571 55 3 485 6706 797425  3% 5 2826652 431574 62%
+c } 14.52 571 54 3 517 7002 797698  3% 5 2826647 431574 62%
+c [ 14.52 571 874 3 517 7002 797698  5% 8 2826647 431574 62%
+c - 15.14 558 873 4 517 7005 4280  5% 8 2690899 431574 62%
+c I 15.44 578 381 4 519 10008 6845  5% 8 2690851 431574 62%
+c - 15.81 578 347 5 520 10655 5705  5% 9 2690845 431574 62%
+c d 16.50 579 232 5 522 15001 9619  5% 10 2689868 431150 62%
+c d 16.80 579 232 5 522 15001 9619  5% 10 2689741 431147 62%
+c 
+c  seconds    reductions    redundant     irredundant
+c          MB     restarts          trail         variables
+c            level    conflicts         glue            remaining
+c 
+c 3 17.43 583 232 5 522 15001 549289  5% 10 2689741 431147 62%
+c d 18.18 583 232 5 522 15001 549289  5% 10 2689707 431130 62%
+c 2 18.54 583 232 5 522 15001 549280  5% 10 2689675 431124 62%
+c p 18.69 583 232 5 522 15001 567618  5% 10 2689675 431119 62%
+c d 19.03 583 232 5 522 15001 567399  5% 10 2689421 431118 62%
+c d 19.35 583 232 5 522 15001 567385  5% 10 2689402 431112 62%
+c ] 19.35 583 232 5 522 15005 567389  5% 10 2689402 431112 62%
+c { 19.35 583 54 5 522 15005 567389  3% 5 2689402 431112 62%
+c B 19.36 583 54 5 522 15010 567393  3% 5 2689402 431112 62%
+c i 19.36 583 54 5 522 15010 567393  3% 5 2689402 431111 62%
+c - 19.87 583 54 6 522 15028 7750  3% 5 2689366 431111 62%
+c s 20.54 583 54 6 522 15055 7718  3% 5 2689350 431111 62%
+c v 22.09 583 54 6 522 15055 7718  3% 5 2689124 431111 62%
+c w 22.29 583 54 6 522 15055 7708  3% 5 2689124 431111 62%
+c t 22.34 583 54 6 522 15055 7707  3% 5 2689124 431111 62%
+c e 24.26 586 54 6 522 15055 6513  3% 5 2666488 401938 58%
+c ^ 24.97 609 54 6 522 15055 6513  3% 5 2666488 401938 58%
+c i 25.02 609 54 6 529 15221 6657  3% 5 2666484 401937 58%
+c i 25.03 609 54 6 536 15264 6698  3% 5 2666484 401936 58%
+c i 25.04 609 53 6 538 15337 6761  3% 5 2666484 401935 58%
+c 
+c  seconds   reductions   redundant   irredundant
+c          MB    restarts        trail        variables
+c           level    conflicts       glue           remaining
+c 
+c i 25.04 609 53 6 538 15370 6785  3% 5 2666484 401931 58%
+c i 25.04 609 53 6 538 15372 6786  3% 5 2666484 401930 58%
+c i 25.20 609 49 6 660 16404 7721  3% 5 2666476 401929 58%
+c i 25.24 609 48 6 695 16642 7925  3% 5 2666475 401928 58%
+c i 25.24 609 48 6 695 16661 7942  3% 5 2666475 401927 58%
+c i 25.24 609 48 6 695 16667 7947  3% 5 2666475 401920 58%
+c i 25.26 609 47 6 700 16775 8041  3% 5 2666475 401919 58%
+c i 25.29 609 47 6 719 16888 8144  3% 5 2666475 401918 58%
+c i 25.29 609 47 6 720 16890 8145  3% 5 2666475 401917 58%
+c i 25.33 609 47 6 755 17056 8297  3% 5 2666472 401914 58%
+c i 25.42 609 46 6 819 17689 8886  3% 5 2666472 401913 58%
+c i 25.44 609 46 6 828 17762 8958  3% 5 2666472 401909 58%
+c i 25.47 609 45 6 848 18194 9368  3% 5 2666472 401908 58%
+c i 25.49 609 45 6 850 18352 9517  3% 5 2666472 401907 58%
+c i 25.49 609 45 6 850 18353 9517  3% 5 2666472 401906 58%
+c i 25.49 609 45 6 850 18354 9517  3% 5 2666472 401900 58%
+c i 25.51 609 45 6 872 18474 9634  3% 5 2666471 401899 58%
+c i 25.57 609 45 6 921 18854 10002  3% 5 2666471 401871 58%
+c i 25.57 609 44 6 921 18859 10006  3% 5 2666471 401870 58%
+c i 25.58 609 44 6 926 18899 10043  3% 5 2666471 401869 58%
+c 
+c  seconds   reductions    redundant   irredundant
+c          MB    restarts         trail        variables
+c           level    conflicts        glue           remaining
+c 
+c i 25.60 609 44 6 930 19046 10182  3% 5 2666471 401827 58%
+c i 25.68 609 43 6 989 19601 10703  3% 5 2666471 401826 58%
+c i 25.74 609 43 6 1015 19974 11052  3% 5 2666471 401825 58%
+c - 26.27 583 43 7 1038 20132 8584  3% 5 2664396 401825 58%
+c i 26.32 583 43 7 1045 20174 8620  3% 5 2664396 401824 58%
+c i 26.32 583 43 7 1045 20180 8625  3% 5 2664396 401823 58%
+c i 26.37 583 43 7 1083 20492 8920  3% 5 2664396 401699 58%
+c i 26.37 583 43 7 1083 20493 8920  3% 5 2664396 401697 58%
+c i 26.42 583 42 7 1116 20799 9212  3% 5 2664396 401696 58%
+c W 27.10 583 42 7 1137 21011 9372  3% 5 2661454 401696 58%
+c i 27.15 583 41 7 1172 21404 9739  3% 5 2661454 401695 58%
+c i 27.15 583 41 7 1172 21408 9741  3% 5 2661454 401694 58%
+c i 27.16 583 41 7 1173 21457 9788  3% 5 2661454 401693 58%
+c i 27.20 583 41 7 1206 21706 10017  3% 5 2661453 401690 58%
+c i 27.20 583 41 7 1206 21707 10017  3% 5 2661453 401689 58%
+c i 27.22 583 41 7 1215 21813 10118  3% 5 2661453 401688 58%
+c i 27.26 583 41 7 1258 22088 10371  3% 5 2661453 401684 58%
+c i 27.29 583 41 7 1285 22191 10459  3% 5 2661450 401679 58%
+c i 27.29 583 41 7 1293 22266 10523  3% 5 2661450 401677 58%
+c i 27.32 583 40 7 1298 22712 10934  3% 5 2661449 401661 58%
+c 
+c  seconds   reductions     redundant   irredundant
+c          MB    restarts          trail        variables
+c           level     conflicts        glue           remaining
+c 
+c i 27.33 583 40 7 1298 22775 10989  3% 5 2661449 400625 57%
+c i 27.35 583 40 7 1302 23000 11202  3% 5 2661449 400595 57%
+c i 27.35 583 40 7 1305 23032 11232  3% 5 2661449 400592 57%
+c i 27.35 583 40 7 1305 23036 11235  3% 5 2661449 400591 57%
+c i 27.40 583 39 7 1313 23662 11807  3% 5 2661449 400509 57%
+c i 27.40 583 39 7 1313 23663 11807  3% 5 2661449 400504 57%
+c } 27.40 583 39 7 1313 23665 11807  3% 5 2661449 400476 57%
+c 0 27.43 583 39 7 1313 23665 11807  3% 5 2661449 400476 57%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file '/tmp/full.lrat' closed
+c LRAT 4704743 added clauses 48.14%
+c LRAT 5068286 deleted clauses 51.86%
+c LRAT 147222693 bytes (140.40 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c        14.91   59.72% simplify
+c        10.02   40.14% search
+c         6.78   27.14% unstable
+c         5.17   20.70% elim
+c         2.63   10.53% vivify
+c         2.58   10.35% stable
+c         2.47    9.89% parse
+c         2.02    8.08% ternary
+c         1.51    6.04% subsume
+c         0.65    2.61% walk
+c         0.29    1.16% probe
+c         0.01    0.03% lucky
+c   =================================
+c        24.96   91.00% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:              9478        40.05 %  of conflicts
+c conflicts:                 23665       948.04    per second
+c decisions:                102378      4101.34    per second
+c eliminated:               290329        41.67 %  of all variables
+c fixed:                      5526         0.79 %  of all variables
+c learned:                   22906        96.79 %  per conflict
+c learned_lits:             535843       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  83148        15.52 %  learned literals
+c minishrunken:              38125         7.11 %  learned literals
+c otfs:                       1047         4.42 %  of conflict
+c propagations:           33634940         1.35 M  per second
+c reduced:                    5651        23.88 %  per conflict
+c rephased:                      6      3944.17    interval
+c restarts:                   1313        18.02    interval
+c stabilizing:                   2        41.50 %  of conflicts
+c substituted:                 447         0.06 %  of all variables
+c subsumed:                  25204         0.18 %  of all clauses
+c strengthened:             840689         6.13 %  of all clauses
+c ternary:                 1317134         4.82 %  of resolved
+c trail reuses:                  0         0.00 %  of incremental calls
+c vivified:                    301         0.00 %  of all clauses
+c walked:                        1     23665.00    interval
+c weakened:                 942137         2.41    average size
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:        27.43    seconds
+c total real time since initialization:           39.04    seconds
+c maximum resident set size of process:          713.45    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
+solve_exit 20
+c LRAT-TRIM Version 0.2.0 trims LRAT proofs
+c Copyright (c) 2023 Armin Biere University of Freiburg
+c reading CNF and LRAT files and writing LRAT file
+c backward checking trimmed clauses after trimming proof
+c reading CNF from '/input/actual.cnf'
+c found 'p cnf 696778 3042327' header
+c parsed CNF with 3042327 added clauses
+c parsing original CNF took 0.15 seconds and needed 124 MB memory
+c reading proof from '/tmp/full.lrat'
+c parsed original proof with 4704743 added and 2906572 deleted clauses
+c parsing original proof took 0.47 seconds and needed 512 MB memory
+c trimmed 3042327 original clauses in CNF to 14133 clauses 0%
+c trimmed 4704743 added clauses in original proof to 12931 clauses 0%
+c trimming proof took 0.00 seconds
+c backward checking proof took 0.01 seconds
+c writing proof to '/input/actual.lrat'
+c trimmed 147222693 bytes 140.4 MB to 11684871 bytes 11.1 MB 8%
+c writing proof took 0.04 seconds
+s VERIFIED
+c checked 12931 clauses 18839 per second
+c resolved 81564 clauses 6.31 per checked clause
+c assigned 105687 literals 8.17 per checked clause
+c maximum memory usage of 518 MB
+c total time of 0.69 seconds
+c LRAT-TRIM Version 0.2.0 trims LRAT proofs
+c Copyright (c) 2023 Armin Biere University of Freiburg
+c reading CNF and LRAT files
+c backward checking trimmed clauses after trimming proof
+c reading CNF from '/input/actual.cnf'
+c found 'p cnf 696778 3042327' header
+c parsed CNF with 3042327 added clauses
+c parsing original CNF took 0.15 seconds and needed 124 MB memory
+c reading proof from '/input/actual.lrat'
+c parsed original proof with 12931 added and 12930 deleted clauses
+c parsing original proof took 0.02 seconds and needed 125 MB memory
+c trimmed 3042327 original clauses in CNF to 14133 clauses 0%
+c trimmed 12931 added clauses in original proof to 12931 clauses 100%
+c trimming proof took 0.00 seconds
+c backward checking proof took 0.00 seconds
+s VERIFIED
+c checked 12931 clauses 74216 per second
+c resolved 81564 clauses 6.31 per checked clause
+c assigned 105687 literals 8.17 per checked clause
+c maximum memory usage of 125 MB
+c total time of 0.17 seconds
+verify_exit 20

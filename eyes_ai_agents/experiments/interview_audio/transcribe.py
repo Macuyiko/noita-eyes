@@ -1,0 +1,21 @@
+"""Bounded local ASR from original audio; outputs are machine search aids."""
+import hashlib,importlib.metadata,json,math,platform,sys,time
+from pathlib import Path
+import av,numpy as np,torch,whisper
+P=Path(__file__).resolve().parent;sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def write(name,value):(P/name).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+def main():
+    assert not (P/'transcription.json').exists();acquisition=json.loads((P/'acquisition.json').read_text(encoding='utf-8-sig'));assert acquisition['status']=='DOWNLOADED' and sha(P/'episode.mp3')==acquisition['sha256'];started=time.monotonic();versions={p:importlib.metadata.version(p) for p in ('torch','openai-whisper','av','numpy','tiktoken','numba')};assert torch.cuda.is_available();torch.manual_seed(0);torch.set_num_threads(8)
+    container=av.open(str(P/'episode.mp3'));stream=container.streams.audio[0];probe={'format_duration_seconds':container.duration/av.time_base if container.duration else None,'sample_rate':stream.codec_context.sample_rate,'channels':stream.codec_context.channels,'codec':stream.codec_context.name};resampler=av.audio.resampler.AudioResampler(format='fltp',layout='mono',rate=16000);pieces=[]
+    for frame in container.decode(audio=0):
+        for converted in resampler.resample(frame):pieces.append(converted.to_ndarray().reshape(-1))
+    for converted in resampler.resample(None):pieces.append(converted.to_ndarray().reshape(-1))
+    waveform=np.concatenate(pieces).astype(np.float32);del pieces;container.close();duration=len(waveform)/16000;decoded_sha=hashlib.sha256(waveform.astype('<f4').tobytes()).hexdigest();assert 7000<duration<7500 and np.isfinite(waveform).all()
+    model_name='turbo';model_url=whisper._MODELS[model_name];checkpoint_root=P/'models';model=whisper.load_model(model_name,device='cuda',download_root=str(checkpoint_root));checkpoint=checkpoint_root/Path(model_url).name;assert sha(checkpoint)==model_url.split('/')[-2];load_seconds=time.monotonic()-started
+    options={'language':'en','task':'transcribe','temperature':0.0,'beam_size':5,'condition_on_previous_text':False,'initial_prompt':None,'verbose':None,'fp16':True};report={'status':'RUNNING','warning':'Machine ASR only; not verbatim/speaker-authenticated developer evidence.','audio_sha256':sha(P/'episode.mp3'),'acquisition_sha256':sha(P/'acquisition.json'),'decoded_float32le_sha256':decoded_sha,'samples':len(waveform),'sample_rate':16000,'duration_seconds':duration,'probe':probe,'model':model_name,'model_url':model_url,'checkpoint_sha256':sha(checkpoint),'versions':versions,'python':platform.python_version(),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'options':options,'block_seconds':300,'load_seconds':load_seconds,'blocks':[],'code_sha256':sha(Path(__file__)),'protocol_sha256':sha(P/'PROTOCOL.md')};write('partial_transcription.json',report);print(json.dumps({k:report[k] for k in ('duration_seconds','samples','model','versions','gpu','load_seconds')}),flush=True);work_started=time.monotonic()
+    for j,start in enumerate(range(0,len(waveform),300*16000)):
+        if time.monotonic()-work_started>=1800:report['status']='UNKNOWN_TIME_LIMIT';break
+        path=P/f'block{j:03d}.json';assert not path.exists();end=min(len(waveform),start+300*16000);tick=time.monotonic();result=model.transcribe(waveform[start:end],**options);result['audio_start_seconds']=start/16000;result['audio_end_seconds']=end/16000;result['seconds']=time.monotonic()-tick;result['block_index']=j;result['audio_sha256']=report['audio_sha256'];write(path.name,result);report['blocks'].append({'index':j,'start_sample':start,'end_sample':end,'file':path.name,'sha256':sha(path),'seconds':result['seconds']});write('partial_transcription.json',report);print(json.dumps({'completed_block':j,'audio_start':start/16000,'audio_end':end/16000,'seconds':result['seconds'],'segments':len(result['segments'])}),flush=True)
+    else:report['status']='COMPLETE_MACHINE_ASR'
+    report['transcription_seconds']=time.monotonic()-work_started;report['total_seconds']=time.monotonic()-started;write('transcription.json',report);print(json.dumps({'terminal':True,'status':report['status'],'blocks':len(report['blocks']),'transcription_seconds':report['transcription_seconds']}),flush=True)
+if __name__=='__main__':main()

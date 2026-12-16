@@ -1,0 +1,15 @@
+import csv,hashlib,io,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;ROOT=P.parents[1]
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+a=json.loads((P/'audit.json').read_text());assert a['status']=='PASS_N192_NATIVE_CARDINALITY_AUDIT' and a['runtime_gate_passed'] and not a['source_gate_passed'] and a['report_sha256']==sha(P/'report.json') and a['inputs_sha256']==sha(P/'inputs.json') and a['checker_sha256']==sha(P/'check.py') and a['projection_assignments']==12288 and a['known_source_clauses_checked']==5131728 and a['known_source_atmost_checked']==1028 and a['returned_full_keys']==a['actual_control_fits']==0 and a['damage_cases']==8
+assert len(a['summary'])==4 and all(x['process_status']=='UNKNOWN_TIMEOUT' and x['requested_seconds']==120 and x['reaped'] and x['last_stage']=='SOLVE_ENTER' and x['stats']=='UNAVAILABLE' for x in a['summary'])
+ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes();assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N191'
+scope='MODELUNCHANGEDN188/N189IV-cap30 JOINTu-G-A/arbitraryreserve. NEWMiniCard nativeP-ZAtMost1+allMAtMost30 removesDaux/projectivelyequivalent:14442namedvars1282932clauses257cards. 12288primaryprojectionchecksPASS+POSTFITempty-supportedge(1)explicit. RuntimePASSzero/spin/nativePHP30to29killreap/64Boolean128signedcards32tiny19SAT13exhaustiveUNSAT/cleanbatch0. ALL4fresh192001/2+global192101/2 UNKNOWN_TIMEOUT120sEACH/480.04645actualsecs/kill1REAPED/FORMULA_DONE+SOLVE_ENTER/statsUNAVAILABLE. SourcegateFAIL=>ALL4actual-2matched-globalworkersUNRUN/no retry-extension/NOTcausalspeedcomparison. Independent2054physicalsourcecells5131728ALLknownordinaryclauses1028nativecards/hash-stages-process8damagesPASS/parent+checkerexit0. Full1036solecorpus/679bodyprefix+9IV/348suffixnotfit/t=fullpos-1/preexposed/no nativeUNSAT-exclusion-key-language-meaning-solution. AuditSHA256'+sha(P/'audit.json')+'.'
+row=['N192','Native-cardinality joint formulation with failed fresh full-key decision gate','OBSERVED',scope,'experiments/iv_native_cardinality/RESULTS.md','Substantive calibrated coordination such as explicit all-head assumptions under unchanged whole-dataset budget, or identifying evidence; not longer unchanged solves, fewer variables as recovery, supplied-key validation as found key or timeouts as cipher exclusions.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(row);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins
+ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('Registered N192: native representation valid, four source timeouts; actual/control UNRUN.')

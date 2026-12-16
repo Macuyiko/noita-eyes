@@ -1,0 +1,22 @@
+{
+  "schema": "keystream-sat-runtime-diagnostic-v1",
+  "program": "import json,sys\nfrom pysat.solvers import Glucose3\nproof = sys.argv[1] == \"proof\"\ncnf = [[-v if a & (1 << (v-1)) else v for v in range(1,7)] for a in range(64)]\nanswers=[]\nfor _ in range(64):\n    with Glucose3(bootstrap_with=cnf,with_proof=proof) as solver:\n        answers.append(solver.solve())\nprint(json.dumps({\"native_proof\":proof,\"answers\":answers}))\n",
+  "program_sha256": "2fedbf43fab5d8b5787eeb901a2fbb96f70581b106ea8eef68d14210e5571f96",
+  "records": [
+    {
+      "mode": "proof",
+      "returncode": 3221226505,
+      "stdout": "{\"native_proof\": true, \"answers\": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]}\n",
+      "stderr": ""
+    },
+    {
+      "mode": "no-proof",
+      "returncode": 0,
+      "stdout": "{\"native_proof\": false, \"answers\": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]}\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "64identical six-variable Boolean contradictions,no Noita input or cipher fit.",
+  "python": "3.13.11 (main, Jan 14 2026, 19:29:23) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32"
+}

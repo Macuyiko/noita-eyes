@@ -1,0 +1,950 @@
+PDF PAGE 170
+8
+Case Study – Chaocipher
+Chaocipher is a manual encryption method designed by John F. Byrne in 1918. Until he passed
+away in 1960, Byrne fervently believed that his cipher system was unbreakable, regardless of
+the amount of material available to a cryptanalyst. For several decades he tried, unsuccessfully,
+to propose the Chaocipher to government agencies. In 1953, he exposed his Chaocipher in his
+autobiography, Silent Years, providing several examples of texts encrypted with Chaocipher as
+challenges, but without divulging the inner workings of the cipher. Those were made public only
+in 2010, when Byrne’s family donated the entire corpus of Chaocipher papers to the National
+Cryptologic Museum (NCM) in Fort Meade.
+In this chapter we present a ciphertext-only attack for the cryptanalysis of Chaocipher in-depth
+messages, which we developed along the guidelines of our new methodology (see Chapter 4).
+This algorithm is based on a divide-and-conquer approach and it takes advantage of a major
+weakness in the design of the cipher, which we uncovered. We also present a known-plaintext
+attack for short in-depth messages. For both attacks, we present two variants, one for the orig-
+inal Chaocipher, and another for an extended version of Chaocipher. All methods use highly
+specialized scoring methods, and hill climbing. Using one of the methods, we solved for Lou
+Kruh’s and Cipher Deavours’s alternate Exhibit 5, also known as “Exhibit 6”.
+The chapter is structured as follows. In Section 8.1, we provide some historical background. In
+Section 8.2, we describe the Chaocipher encryption system, including Byrne’s classic version
+as well as Kruh and Deavours’s extended version, and also analyze the size of the keyspace. In
+Section 8.3, we present prior work on the cryptanalysis of Chaocipher. In Section 8.4, we present
+our new methods for the cryptanalysis of Chaocipher messages in-depth. In Section 8.5, our
+solution for Exhibit 6 is presented. In Section 8.6, we reevaluate the security of the Chaocipher
+in view of those ﬁndings, with the conclusion that in its classic form, as designed by Byrne, the
+Chaocipher was a relatively weak cipher, despite Byrne’s rather strong assertions to the contrary.
+Finally, in Section 8.7, we summarize our results.
+The results presented in this chapter have also been published in Cryptologia [37].
+149
+
+PDF PAGE 171
+150 Chapter 8: Case Study – Chaocipher
+8.1 Introduction
+John Francis Byrne was born in 1880 in Dublin, Ireland. He was an intimate friend of James
+Joyce, the famous Irish writer and poet, studying together in Belvedere College and University
+College in Dublin. Joyce based the character named Cranly in Joyce’s “A Portrait of the Artist
+as a Young Man” on Byrne, used Byrne’s Dublin residence of 7 Eccles Street as the home of
+Leopold and Molly Bloom, the main characters in Joyce’s “Ulysses”, and made use of real-life
+anecdotes of himself and Byrne as the basis of stories in Ulysses. Byrne left Ireland for the
+United States in 1910, and was employed as a reporter, editorial writer, ﬁnancial editor, and
+daily columnist, contributing at different times to several newspapers and publications.
+In 1953 Byrne published his autobiographical “Silent Years: An Autobiography with Memoirs
+of James Joyce and Our Ireland” [ 113]. While adding much insight about the Irish struggle at
+the turn of the 19th century and of Byrne’s intimate acquaintance with James Joyce, the primary
+reason for publishing the book was to be on record regarding ’Chaocipher‘, a cryptographic
+system he invented in 1918. Included in Chapter 21 [ 114], dedicated entirely to Chaocipher,
+were four exhibits (1-4) consisting of signiﬁcant amounts of ciphertext and their corresponding
+plaintext and a challenge to readers to solve. Byrne offered a prize of $5000 to the ﬁrst one
+to decipher the relevant portion of Exhibit 4. No one ever claimed to having solved any of the
+challenges.
+It is important to realize that Byrne’s Chaocipher challenges differed from other cipher chal-
+lenges. In most challenges, the underlying cipher system is known but the enciphering key is
+kept secret, in accordance with the principles formulated by Auguste Kerckhoffs. In Byrne’s
+case, however, he kept the cipher system a total secret, only providing the reader with copious
+amounts of plaintext and corresponding ciphertext. Prior to the publication of his book, Byrne
+unsuccessfully tried for several decades to interest U.S. military and government agencies to
+adopt Chaocipher. Chaocipher was to take up much of Byrne’s energies until his death in April
+1960.
+The publication of Silent Years sparked numerous efforts, mainly by members of the Amer-
+ican Cryptogram Association (ACA) working in small groups, to reconstruct the encryption
+algorithm and solve the four exhibits from the book. Hypotheses ranged from Gary Knight’s
+suggestion that it was “a crude rotor or Vernam tape system that produced a polyalphabetic ci-
+pher with a fairly long period” [115], to David Kahn’s belief that is was an autokey-type cipher
+[1].
+An important milestone for Chaocipher research was the publication in Cryptologia, in 1990,
+of an article entitled “Chaocipher Enters the Computer Age When its Method is Disclosed to
+Cryptologia Editors” [116], by Lou Kruh and Cipher Deavours. Lou Kruh had managed to ﬁnd
+John F. Byrne’s son, John Byrne, an architect living in Vermont. After resisting Kruh’s attempts
+for many years, Byrne’s son ﬁnally agreed to disclose the inner workings of Chaocipher to
+Kruh and Deavours. To the disappointment of Cryptologia readers, Kruh and Deavours did
+not disclose the Chaocipher algorithm, presumably because they were not authorized to do so
+by John Byrne. Their article included a new ciphertext-only challenge, known as Exhibit 5,
+consisting of three in-depth Chaocipher messages, but without their corresponding plaintext.
+The Chaocipher algorithm was ﬁnally disclosed to the general public in June 2010 [ 117]. This
+was made possible when John’s wife Pat donated the entire corpus of Chaocipher papers to
+the National Cryptologic Museum (NCM), in Fort Meade, Maryland. Shortly after, the key
+settings for Exhibits 1 and 4 were reconstructed using a known-plaintext algorithm developed
+
+PDF PAGE 172
+8.2 Description of the Chaocipher Cryptosystem 151
+by independent researchers [ 118, 119], while Exhibits 2 and 3 turned out to be aberrant and
+non-relevant variants [120]. Still, Exhibit 5 could not be solved, despite numerous efforts by an
+active Chaocipher research community [121].
+In May 2013, Jeff Calof, a Chaocipher researcher, visited the Chaocipher archives at NCM. In
+the course of his research he uncovered documents containing the solution to Exhibit 5. He also
+discovered that the messages in Exhibit 5, which Kruh and Deavours had published in 1990,
+had been encrypted using an extended version of Chaocipher, different from Byrne’s original
+version. Calof also uncovered another challenge, also created by Kruh and Deavours but never
+published, which Calof renamed as “Exhibit 6”. Exhibit 6 consisted of the ciphertext for ﬁfty
+in-depth Chaocipher messages, without the plaintexts. The impetus for their creating this new
+exhibit was, as they write:
+“In a letter of 7 September 1922, Friedman responded to a previous question of
+Byrne’s about what type of material would be needed to solve the Chaocipher sys-
+tem. Friedman’s response was “With respect to the amount of material I consider
+necessary for the decipherment of your system, I would say that a series of ﬁfty
+messages of approximately twenty-ﬁve words each might be sufﬁcient, providing
+they were enciphered upon a machine operating in principle exactly like the one I
+had.” We believe that Friedman meant to say “letters” instead of “words” in this
+last sentence. At any rate, the following 50 lines are an “in-depth” specimen of
+Chaocipher. The plaintext is English. Encipherment was done by computer and can
+thus be considered error-free.”
+It is important to note that while Exhibit 6 messages were encrypted using Kruh and Deavours’s
+extended version of Chaocipher, the version of Chaocipher proposed by Byrne to Friedman did
+not include those modiﬁcations introduced many years after Byrne’s death.
+Details about Calof’s ﬁndings were published in Cryptologia [ 122] and on The Chaocipher
+Clearing House website [ 123] in 2013. Attempts by Moshe Rubin to tackle Lou Kruh’s and
+Cipher Deavours’s Exhibit 6 challenge using hill climbing and log frequencies of monograms
+as the ﬁtness function were unsuccessful [124]. To date, Exhibit 6 had not been solved.
+The research described in this chapter started with an attempt to solve the last unsolved exhibit,
+Exhibit 6. After we solved Exhibit 6, using a mix of textual analysis and cryptanalytic tech-
+niques, we focused our efforts on new and more generic known-plaintext and ciphertext-only
+attacks on the Chaocipher, for the case of messages in-depth, i.e. encrypted using the same key
+settings. We developed methods for both the classic version of Chaocipher, developed by Byrne,
+and the extended version, as proposed much later by Kruh and Deavours. All the methods are
+based on hill climbing. Based on our ﬁndings, we reach the conclusion that Chaocipher, in its
+classic version, was a relatively weak cipher, and that Kruh and Deavours’s enhancements seem
+to have increased its cryptographic security.
+8.2 Description of the Chaocipher Cryptosystem
+In this section, we present the working principle of Chaocipher in its original form and the
+extended version developed by Kruh and Deavours. We examine the autokey behavior of the
+cipher, and analyze the size of its keyspace.
+
+PDF PAGE 173
+152 Chapter 8: Case Study – Chaocipher
+/g93/g72/g81/g76/g87/g75
+/g81/g68/g71/g76/g85
+/g37
+/g93/g72/g81/g76/g87/g75
+/g81/g68/g71/g76/g85
+FIGURE 8.1: Chaocipher – disks in engaged mode
+8.2.1 The Physical Embodiment
+In Byrne’s embodiment of Chaocipher, the system consists of two disks, referred to as the left
+and right disks, each having 26 equal sized removable tabs around its periphery. These re-
+movable tabs contain the 26 letters of the alphabet (i.e. A through Z) in some order. On the
+circumference of each disk are studs that allow the two disks to ‘engage’ or interlock. When
+engaged, turning one disk in one direction (e.g., clockwise) will cause the other wheel to turn in
+the opposite direction (e.g., counterclockwise). The tabs are removable, meaning that a tab can
+be removed from the periphery, another block of tabs shifted, and the extracted tab inserted into
+an empty space in the periphery.
+At any point in time the disks can be engaged to each other so that moving one moves the other.
+Similarly, engaged disks can be disengaged, at which point a disk can be turned without moving
+the other disk. Engagement and disengagement could conceivably be performed by moving a
+lever up or down. Byrne had blueprints for just such a mechanical iteration; though it was never
+built, the blueprints are available to view on the NCM site [125].
+The two disks mentioned above sit on a platform consisting of two spindles. Around each disk
+are two marks known as the ‘zenith’ and the ‘nadir’. The zenith can be thought of 12 o’clock
+on an analog clock, while the nadir is 6 o’clock. Figure 8.1 shows what Chaocipher might look
+like when assembled.
+It is important to note Byrne’s classic convention that the right disk is used for ﬁnding the
+plaintext letter, while the left disk is used for ﬁnding the corresponding ciphertext letter. Lou
+Kruh and Cipher Deavours used a modiﬁed version of Chaocipher, in which it is possible to
+alternate between locating the plaintext letter in the right or left disk based on some prearranged
+pattern. We describe the “classic” method used by Byrne in the following section (Section 8.2.2).
+We present the extended method, which Kruh and Deavours used to encrypt the messages of
+Exhibits 5 and 6, in Section 8.2.3.
+
+PDF PAGE 174
+8.2 Description of the Chaocipher Cryptosystem 153
+8.2.2 The Classic Chaocipher Algorithm
+Byrne’s original Chaocipher algorithm, referred in this chapter as the “classic” Chaocipher sys-
+tem, was used by Byrne to encipher Exhibit 1 and 4 (Exhibit 2 and 3 made use of different
+algorithms).
+We present here a high-level description of the classic Chaocipher enciphering algorithm, and
+we provide more details in the following subsections. The enciphering algorithm consists of the
+following steps:
+1. Generate and apply the key settings. This includes the left and right alphabets, and align-
+ing them relative to each other.
+2. For each letter in the plaintext:
+(a) Encrypt the plaintext letter by locating the plaintext letter in the right alphabet, using
+the corresponding letter in the left alphabet as the ciphertext letter.
+(b) Permute the right alphabet.
+(c) Permute the left alphabet.
+(d) Repeat (a) to (c) until all plaintext letters have been encrypted.
+We also illustrate the algorithm by using the same steps Byrne used to encipher the plaintext of
+Exhibit 1, which starts with
+“ALLGOODQQUICKBROWNFOXESJUMPOVERLAZYDOGTOSA VETHEIRPARTYW”.
+Generate and apply key settings
+In the classic version of Chaocipher, the key settings consist of three items: (a) the alphabet on
+the right disk (the “right alphabet”), used to match or retrieve plaintext letters, (b) the alphabet
+on the left disk (the “left alphabet”), used to match or retrieve ciphertext characters, and (c) their
+initial alignment.
+In his unpublished papers [ 126], Byrne describes a method to generate left and right alphabets
+from a keyphrase. This method was also used by Kruh and Deavours, and is described in Ap-
+pendix 2. The alphabets may also be selected randomly, as long as the sender, who encrypts
+the plaintext, and the recipient, who needs to decrypt the ciphertext, use the same key settings.
+Chaocipher is a symmetric cipher in the sense that the same key settings are used for encryption
+and decryption.
+To illustrate the encryption process, we use the settings used by Byrne for Exhibit 1, with the
+following left/right alphabets:
+Left Alphabet: BFVGUHWJKNCPEDQRSTIXYLMOZA
+Right Alphabet: CMOPRTUVJXAYZNBQDSEFGHLWIK
+Of equal importance is to decide how the two alphabets will be aligned or juxtaposed relative
+to each other. In our example, ‘B’ in the left alphabet is initially aligned with ‘C’ in the right
+alphabet.
+
+PDF PAGE 175
+154 Chapter 8: Case Study – Chaocipher
+Encrypt the plaintext letter
+Determining the ciphertext letter consists of locating the plaintext letter in the right alphabet and
+noting the corresponding ciphertext letter in the left alphabet.
+In our example, the ﬁrst plaintext letter is ‘A’. Locating the letter ‘A’ in the right alphabet, we
+see that the corresponding letter in the left alphabet is ‘C’, which is our ciphertext letter.
+Permute the right alphabet
+Permuting the right alphabet consists of the following steps:
+1. Shift the entire right alphabet cyclically so that the letter just enciphered on this alphabet
+is positioned at the zenith (position 1).
+2. Now shift the entire alphabet one more position to the left (i.e. the leftmost letter moves
+cyclically to the far right), moving a new letter into the zenith position.
+3. Extract the letter in this alphabet at position 3, taking it out of the alphabet, temporarily
+leaving an unﬁlled ‘hole’.
+4. Shift all letters beginning with position 4 up to, and including, the nadir (position 14),
+moving them one position to the left.
+5. Insert the just-extracted letter into the nadir (position 14).
+In our example, permuting the right alphabet consists of the following steps:
+00000000011111111112222222
+12345678901234567890123456
+Z============N============
+CMOPRTUVJXAYZNBQDSEFGHLWIK (starting right alphabet)
+AYZNBQDSEFGHLWIKCMOPRTUVJX (plaintext letter A brought to zenith)
+YZNBQDSEFGHLWIKCMOPRTUVJXA (alphabet shifted one position left)
+YZ.BQDSEFGHLWIKCMOPRTUVJXA (letter N extracted from position 3)
+YZBQDSEFGHLWI.KCMOPRTUVJXA (block 4-14 shifted to the left)
+YZBQDSEFGHLWINKCMOPRTUVJXA (extracted letter N inserted at nadir)
+Permute the left alphabet
+Permuting the left alphabet, is similar to that of the right alphabet, with small but signiﬁcant
+differences:
+1. Shift the entire left alphabet cyclically so that the letter just used on this alphabet is posi-
+tioned at the zenith (i.e. position 1).
+2. Extract the letter found in this alphabet at position 2 (i.e. the letter to the right of the
+zenith), taking it out of the alphabet, temporarily leaving an unﬁlled ‘hole’.
+
+PDF PAGE 176
+8.2 Description of the Chaocipher Cryptosystem 155
+3. Shift all letters in positions 3 up to, and including, the nadir (position 14), moving them
+one position to the left.
+4. Insert the just-extracted letter into the nadir position (position 14).
+In our example, permuting the left alphabet consists of the following steps:
+00000000011111111112222222
+12345678901234567890123456
+Z============N============
+BFVGUHWJKNCPEDQRSTIXYLMOZA (starting left alphabet)
+CPEDQRSTIXYLMOZABFVGUHWJKN (ciphertext letter ‘C’ brought to zenith)
+C.EDQRSTIXYLMOZABFVGUHWJKN (letter P extracted from position 2)
+CEDQRSTIXYLMO.ZABFVGUHWJKN (block 3-14 shifted to the left)
+CEDQRSTIXYLMOPZABFVGUHWJKN (extracted letter P inserted at nadir)
+Enciphering the next plaintext letters
+To encipher the next plaintext letter (‘L’), repeat the steps above. Repeating the process for the
+whole plaintext phrase produces the ﬁrst 55 ciphertext characters of Exhibit 1:
+plaintext: ALLGOODQQUICKBROWNFOXESJUMPOVERLAZYDOGTOSAVETHEIRPARTYW
+ciphertext: CLYTZPNZKLDDQGFBOOTYSNEPUAGKIUNKNCRINRCVKJNHTOAFQPDPNCV
+Decrypting a ciphertext message
+The process for decrypting a ciphertext message is almost identical, except that in Step 2.a we
+decrypt a ciphertext letter by locating the letter to be deciphered in the left alphabet, noting the
+corresponding plaintext letter from the right alphabet.
+8.2.3 Kruh and Deavours’s Extended Chaocipher Algorithm
+Kruh and Deavours used an extended Chaocipher algorithm to encipher Exhibits 5 and 6. The
+extended enciphering algorithm is very similar to Byrne’s classic algorithm, differing in one
+signiﬁcant way. Rather than the plaintext letter to encipher always being located in the right
+alphabet, the letter may be located in either the right or the left alphabet, based on a predeter-
+mined sequence, which Kruh and Deavours named “takeoff pattern for message”. We simply
+denote this pattern as the “takeoff pattern”. The idea behind the use of a takeoff pattern and al-
+lowing both left and right alphabets to be used either for plaintext or ciphertext, was drawn from
+Byrne’s method for generating alphabets, described in Appendix 2. It is not clear why Kruh and
+Deavours introduced this extension, but as we show in the next sections, this extension adds to
+the cryptographic security of the system.
+The high-level description of the extended Chaocipher enciphering algorithm is as follows (the
+differences from the classic version are marked in bold):
+
+PDF PAGE 177
+156 Chapter 8: Case Study – Chaocipher
+1. Generate and apply the key settings. This includes the left and right alphabets, aligning
+them relative to each other, and selecting the takeoff pattern .
+2. For each letter in the plaintext:
+(a) According to the takeoff pattern determine which disk/alphabet, left or right,
+is to be used to match the current plaintext letter, the other disk being used to
+retrieve the corresponding ciphertext letter .
+(b) Encrypt the plaintext letter by locating the plaintext letter in the alphabet selected
+for matching the plaintext letter, and retrieving the corresponding ciphertext letter in
+the other alphabet.
+(c) Permute the right alphabet.
+(d) Permute the left alphabet.
+(e) Repeat (a) to (d) until all plaintext letters have been encrypted.
+We use Kruh and Deavours’s enciphering of Exhibit 5, message 3 as an example. This message
+starts with “WECANCONCEIVETHAT...”. In their exhibits 5 and 6, Kruh and Deavours used
+the process proposed by Byrne to generate left and right alphabets from keyphrases, as described
+in Appendix 2. The left and right alphabets they generated for Exhibit 5, and their alignments
+were as follows:
+Left Alphabet: HNPJRBMYAZTGVKQDIWLOXSFECU
+Right Alphabet: XYCWPIEMTKGABHUDQLVRFSJOZN
+Note that when using the extended version of Chaocipher, it is also possible to use randomly
+generated alphabets.
+For their Exhibit 5, they selected the following predetermined 63-letter takeoff pattern:
+RLRLRLLLRLRRRRLRLRLRLLLRLRRRRLRLLRLRLLLRLRLRRRLRLRLRRRRRLRLRLRL
+In the takeoff pattern, the letters ‘L’ and ‘R’ denote the left and right alphabets, respectively.
+The ﬁrst letter in the takeoff pattern is ‘R’: this should be understood that the ﬁrst plaintext letter
+should be located in the rightalphabet, with the left alphabet being used to retrieve the ciphertext
+letter. Similarly, the second letter in the pattern is ‘L’, which means that the second plaintext
+letter should be found in the left alphabet, with the right alphabet serving as the ciphertext
+alphabet, and so on. When the takeoff pattern is exhausted, we start again from the beginning of
+the pattern.
+Apart from this, the encryption process is similar to the encryption process with the classic
+Chaocipher algorithm. The permutations are also identical. We illustrate the process with our
+example, message 3 of Exhibit 5 (“WECANCONCEIVETHAT...”).
+1. As the ﬁrst element of the takeoff pattern is ‘R’, we locate the ﬁrst plaintext letter (‘W’)
+in the right alphabet. From the left alphabet, we retrieve the ciphertext letter at the cor-
+responding position (‘J’). We then permute the left and the right alphabets. Note that the
+left alphabet is always permuted in the usual way, as described in the previous section,
+regardless of its being used to locate a plaintext or ciphertext letter.
+
+PDF PAGE 178
+8.2 Description of the Chaocipher Cryptosystem 157
+2. To encipher the second plaintext letter (‘E’), we now use the left alphabet, as the second
+element of the takeoff pattern is ‘L’, retrieve the corresponding character from the right
+alphabet, and permute the alphabets.
+3. After repeating those steps for all plaintext letters, we have enciphered Byrne’s plaintext
+phrase, producing the ﬁrst 17 characters of Exhibit 5 message 3:
+plaintext: WECANCONCEIVETHAT...
+ciphertext: JZHASQNRTKTTLZDYO...
+Deciphering a message encrypted using the extended version of Chaocipher is similar, except
+that at each step we ﬁrst need to locate the ciphertext letter, using the alphabet other than the
+one indicated by the takeoff pattern, and retrieve the corresponding plaintext character from the
+alphabet indicated by the pattern. Again, the permutations of the right and left alphabets are
+always the same, regardless of their use.
+8.2.4 Deriving Alphabets from Keyphrases
+In his unpublished papers [ 126], Byrne’s describes a method he used to generate left and right
+alphabets from keyphrases, as an alternative to generating random alphabets which may be dif-
+ﬁcult to memorize and communicate. Byrne used this method to create the alphabets for his Ex-
+hibit 4. Kruh and Deavours also used the same method to generate alphabets for their exhibits. It
+should be noted, however, that this method also exposes the cipher system to dictionary attacks,
+although dictionary attacks are more difﬁcult when long keyphrases are used, rather than shorter
+keywords.
+This method for generating alphabets from keyphrases is based on the same encryption algo-
+rithm used for the extended version of Chaocipher. In fact, Kruh and Deavours developed their
+extended algorithm based on Byrne’s method to generate alphabets. Kruh and Deavours differ-
+entiate between the takeoff pattern used for generating the alphabets, which they refer as the
+“Takeoff Pattern for Key”, and the takeoff pattern used for encrypting a message, referred to as
+the “Takeoff Pattern of Message”.
+We describe here the process for generating alphabets from keyphrases, with the settings used by
+Kruh and Deavours in Exhibit 5. We start with two straight left and right alphabets (“ABCDE-
+FGHIJKLMNOPQRSTUVWXYZ”) and the takeoff pattern (referred to as the “Takeoff Pat-
+tern for Key”), “RLRRLLLRRRLLLLRRRRRLLLLLLRRRRRR”, to be used for generating
+the new alphabets. We do so by using the extended Chaocipher encryption algorithm, and
+encrypting the keyphrase “IMAGINATIONINSPIRATIONINTUITION” (referred to as the “ci-
+pher key”). The newly generated key settings consist of the ﬁnal left and right alphabets remain-
+ing after enciphering the entire phrase, “NPJRBMY AZTGVKQDIWLOXSFECU” and “XY-
+CWPIEMTKGABHUDQLVRFSJOZN” respectively, their resulting alignment (‘N’ aligned with
+‘X’), and of another takeoff pattern, “RLRLRLLLRLRRRRLRLRLRLLLRLRRRRLRLLRL-
+RLLLRLRLRRRLRLRLRRRRRLRLRLRL” (the “Takeoff Pattern of Message”).
+The full settings used to generate the alphabets for encrypting the messages of Exhibit 5 are
+shown in Figure 8.2 [122].
+Below, we show the steps in the encryption process (using the extended Chaocipher encryption
+algorithm), which generate the new key settings (left and right alphabets):
+
+PDF PAGE 179
+158 Chapter 8: Case Study – Chaocipher
+FIGURE 8.2: Chaocipher – Exhibit 5 settings
+Left starting alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Right starting alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Left zenith: A
+Right zenith: A
+Takeoff pattern for key: RLRRLLLRRRLLLLRRRRRLLLLLLRRRRRR
+Keyphrase (Cipher Key): IMAGINATIONINSPIRATIONINTUITION
+( 0) leftAlphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+( 0) rightAlphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+( 0) Plain disk is the RIGHT disk, pt(I) = ct(I)
+( 1) leftAlphabet: IKLMNOPQRSTUVJWXYZABCDEFGH
+( 1) rightAlphabet: JKMNOPQRSTUVWLXYZABCDEFGHI
+( 1) Plain disk is the LEFT disk, pt(M) = ct(N)
+( 2) leftAlphabet: MOPQRSTUVJWXYNZABCDEFGHIKL
+( 2) rightAlphabet: OPRSTUVWLXYZAQBCDEFGHIJKMN
+( 2) Plain disk is the RIGHT disk, pt(A) = ct(Y)
+...
+...
+...
+( 29) leftAlphabet: AZTVQDIWLOXSFECUGHKNPJRBMY
+( 29) rightAlphabet: EMTKABUDQLVRFSJOZNGXYHCWPI
+( 29) Plain disk is the RIGHT disk, pt(O) = ct(U)
+( 30) leftAlphabet: UHKNPJRBMYAZTGVQDIWLOXSFEC
+( 30) rightAlphabet: ZNXYHCWPIEMTKGABUDQLVRFSJO
+( 30) Plain disk is the RIGHT disk, pt(N) = ct(H)
+( 31) leftAlphabet: HNPJRBMYAZTGVKQDIWLOXSFECU
+( 31) rightAlphabet: XYCWPIEMTKGABHUDQLVRFSJOZN
+Encrypted output: INYDNRGNACLJKSOOXHXPTQRVIXZQAUH (not used for any purpose)
+
+PDF PAGE 180
+8.3 Related Work – Prior Cryptanalysis 159
+8.2.5 Autokey Behaviour of Chaocipher
+The alphabets on the left and right disks are changed after every encryption (or decryption) step,
+using the permutation rules described earlier. Furthermore, the exact permutations, at each step,
+primarily depend on the last plaintext or ciphertext characters (and in the case of the extended
+version of Chaocipher, also on the takeoff pattern). Therefore, the encryption key after N steps,
+to be applied to character N in the plaintext or ciphertext, is determined by a combination of
+the initial key settings, and of the ﬁrst N characters of the plaintext (or ciphertext in the case of
+decryption). This effectively turns Chaocipher into a special form of an autokey cipher.
+In theory, a cipher with an autokey mechanism results in ciphertext sequences for which it is
+more challenging to detect statistical patterns, as it hides repetitions, within the same message, or
+within several messages in-depth. On the other hand, the main drawback of any autokey scheme
+is the fact that any error in transmission or reception, as well as in the encryption or decryption
+process, at any stage, is likely to result in the inability to decrypt and read the remainder of the
+message.
+The cryptologic literature abounds with methods of solving autokey ciphers using isomorphic
+sequences [127]. In the case of Chaocipher, the system does not generate isomorphs [ 128].
+Chaocipher is autokey-like in that ciphertext is highly coupled to previous plaintext and cipher-
+text, but the nature of the ciphertext generated differs signiﬁcantly from ciphertext generated
+by other classic autokey ciphers due to the ongoing alphabet transformations. While Byrne
+may not have been aware of the isomorph method, he considered the lack of any repetitions in
+Chaocipher to be the true measure of its security, as demonstrated by his writings.
+8.2.6 Analysis of the Keyspace
+In the case of Byrne’s classic version of Chaocipher, the keyspace consist of the combinations
+of all possible starting left and right alphabets. The total number of such combinations is(26!)2.
+This number must be divided by 26, as both disks may be rotated – in sync – to any position
+before starting encryption, without affecting the encryption process (Chaocipher is invariant un-
+der rotation). Therefore, the size of the keyspace is (26!)226 ≈ 2173. This number is approximately
+equivalent to the keyspace size of a 3DES cipher with 3 different keys.
+In the case of the Kruh and Deavours’s extended version of the ciphers, this number must be
+multiplied by the number of possible takeoff patterns. Since the cryptanalyst does not know the
+length of the takeoff pattern, he can only speculate about its maximum length. Given a takeoff
+pattern with a maximum length of N elements, there are 2 1 + 22 +... + 2N possible sequences,
+or approximately 2(N+1). Therefore, the total keyspace size is approximately 2 (174+N), N being
+the maximum expected length of the takeoff pattern.
+8.3 Related Work – Prior Cryptanalysis
+Until 2010, all cryptanalytic work on Chaocipher was focused on reconstructing the algorithm
+given the plethora of plaintext and ciphertext sequences. All attempts to do so did not succeed.
+Once the algorithm was revealed in 2010, work shifted from the reconstruction of the algorithm
+to the solution of the exhibits, and included the development of known-plaintext and ciphertext-
+only attacks.
+
+PDF PAGE 181
+160 Chapter 8: Case Study – Chaocipher
+To date, the only cryptanalytic method developed for reconstructing Chaocipher starting alpha-
+bets is a known-plaintext attack used to determine the initial left and right alphabets given a suf-
+ﬁcient amount of ciphertext and its corresponding plaintext [118, 129].The method reconstructs
+the initial alphabets by beginning with empty left and right alphabets, and building them up by
+inserting plaintext and ciphertext pairs of letters into the alphabets, testing each possible loca-
+tion in the alphabet, permuting the alphabets after each insertion, and backtracking if a conﬂict
+is detected. We illustrate here the ﬁrst steps for the following matching plaintext and ciphertext,
+taken from Exhibit 1, at positions from 7173 to 7226 in the original ciphertext/plaintext:
+|7173......................|7200.....................|7226
+.......8.........9.........0.........1.........2......
+345678901234567890123456789012345678901234567890123456
+======================================================
+Ciphertext: DCQMVFLCBBYKBM ESGHSOEPSKPKEWMEQWCOQNBURIIQBNQOGAAXPEIT
+Plaintext: CHISNOWTHENECE SSITYWHICHCONSTRAINSTHEMTOALTERTHEIRFORM
+We start with initial empty alphabets, and ﬁrst process the pair of ciphertext and plaintext letters
+at position 7187, in our case E and S respectively. We align E in the left alphabet on top of S
+in the right alphabet and apply the permutations described in the previous section for the left
+and the right alphabets. Full details about this example may be found in [ 118], including why
+we start at this position. After processing the pair at position 7187, we obtain the following
+alphabets:
+00000000011111111112222222
+12345678901234567890123456
+Z============N============
+Left: E?????????????????????????
+Right:?????????????????????????S
+Next, we process the pair at position 7188, in our case S (ciphertext) and S (plaintext). Since
+plaintext letter S already appears in the right alphabet, we simply insert the ciphertext letter S
+on top of it, and apply the permutations on both alphabets, obtaining:
+00000000011111111112222222
+12345678901234567890123456
+Z============N============
+Left: S????????????E????????????
+Right:?????????????????????????S
+Next, we process the pair at position 7189, G (ciphertext) and I (plaintext). The letter G did
+not appear yet in the left alphabet, and the letter I did not appear before in the right alphabet.
+Therefore, we need to check all possible positions for that pair, in which we can align G on top
+of I. There are 23 such free positions. At each iteration, after we have assumed a certain position
+and performed the permutations on the alphabets, we process the next pair, H and T, and so on,
+until we either run into a conﬂict and need to backtrack, or we have determined the full alphabet.
+In order to reduce the number of combinations to check, which may rise exponentially after
+each step, we prefer to process a sequence of ciphertext, which includes as many repetitions as
+possible, matching a plaintext also with many repetitions. Carl Schefﬂer provides guidelines
+
+PDF PAGE 182
+8.4 New Attacks for Chaocipher Short Messages In-Depth 161
+on how to select the optimal sequence [ 118, 119]. He also shows that it is possible to process
+pairs not only forward, as illustrated above, but also backward. For example, after processing
+pairs on the right of the starting pair E and S, we may process the pair M and S on its left at
+position 7186, then the pair B and C further on the left, at position 7185. It is also possible to
+alternate between processing pairs on the right or on the left side. The purpose is to minimize
+the number of combinations to check by relying on repetitions which help in generating unique
+assignments. More details are available in the references [118, 129].
+With an optimal and rather fortuitous plaintext/ciphertext sequence, the alphabets can be recon-
+stituted with as few as 50-55 contiguous matching ciphertext and plaintext characters. Usually,
+about 80 to 100 matching characters are needed. This known-plaintext attack, however, is lim-
+ited to the cryptanalysis of a relatively long single message, encrypted using Byrne’s classic
+version of the cipher, for which the original plaintext or some part of it is known. Neither this
+method, nor any other method published so far, addresses the more generic case of a ciphertext-
+only attack. Furthermore, it is not applicable to the case of (possibly shorter) messages in-depth,
+nor does it take advantage of such depth. In addition, it is limited to the classic version of Chao-
+cipher, and not applicable to Kruh and Deavours’s extended method.
+8.4 New Attacks for Chaocipher Short Messages In-Depth
+The focus of this work is the cryptanalysis of Chaocipher messages in-depth, i.e. encrypted using
+the same initial key settings. From the operational perspective this scenario is very likely, unless
+the key settings are changed for each message, a procedure that Byrne did not suggest. In such
+a case, a strong cipher system is expected to be resilient to cryptanalytic attacks on messages
+in-depth. This may have been the reason why Friedman asked Byrne to provide him with a
+series of messages in-depth, as the basis for evaluating the cryptographic strength of the system.
+For some reason, Byrne never fulﬁlled Friedman’s request [129].
+In this section we describe new known-plaintext and ciphertext-only attacks for the cryptanal-
+ysis of Chaocipher in-depth messages, for the case of Byrne’s classical Chaocipher encryption
+method, as well as for Kruh and Deavours’s extended method.
+8.4.1 Common Building Blocks
+All the new methods we present in this chapter are based on hill climbing. In all cases, the
+methods are applied to a series of messages encrypted in depth, using the same key settings.
+The new methods we describe here differ mainly with regards to the scoring method used, and
+whether transformations are applied on only one alphabet or on both alphabets. We describe
+here the possible transformations on the key settings at each step of hill climbing, as well as the
+scoring methods.
+The transformations applied by the algorithm include:
+1. Left Alphabet Simple Swaps : Swap elements i and j in the left alphabet.
+2. Right Alphabet Simple Swaps : Swap elements i and j in the right alphabet.
+3. Left and Right Same Index Swap : Swap elements i and j in the left alphabet, and swap
+elements i and j in the right alphabet.
+
+PDF PAGE 183
+162 Chapter 8: Case Study – Chaocipher
+When checking the transformations as described in the algorithm above, we check all combi-
+nations of i and j so that i < j, and not just random combinations of i and j. In comparison,
+experiments in which only a subset of all possible swap transformations was tested resulted in
+much lower success rates. This is aligned with the guidelines of our methodology (see Sec-
+tion4.6).
+As Chaocipher is essentially an autokey cipher (see Section 8.2.5), it has a strong element of
+diffusion. Therefore, any change(transformation) on a candidate key, even a minor one, will be
+highly disruptive, when looking at the whole text obtained by decrypting a ciphertext with the
+modiﬁed key. For example, when using some n-gram scoring method, or even IC, any change in
+the key may signiﬁcantly affect the score. This results in a non-smooth neighboring landscape
+(see 4.6), and a HC or SA algorithm that relies on such scoring functions applied on the whole
+decrypted text will not be able to converge towards the correct key.
+Instead of using scoring methods which apply to the whole decrypted text, we instead use scor-
+ing methods that apply only to the ﬁrst n letters of each message, or give strong precedence
+to the initial letters, usually, no more than the 12 ﬁrst letters. Since it is not feasible to build
+any reliable statistical measure on just 12 or fewer letters, we need to combine initial letters
+from several ciphertexts. Therefore, all our algorithms require a certain amount of messages in
+“depth” (encrypted with the same key).
+Along the lines of the methodology recommendations for adaptive scoring (see Section 4.5), the
+scoring methods we employ are highly specialized and tailored to the Chaocipher problem, as
+follows:
+1. Partial IC for ciphertext-only attacks: This partial index of coincidence is computed
+on the putative plaintext, obtained by concatenating the ﬁrst n letters of all messages,
+decrypted with the candidate key. The number n of letters used for that purpose depends
+on the speciﬁc attack. This partial IC is the basis for a powerful divide-and-conquer attack,
+described in Section 8.4.2.
+2. Plaintext-Ciphertext Weighted Match for known-plaintext attacks. To compute this
+score, we separately score the plaintext-ciphertext character matches for each message
+and its pair of associated (known) plaintext and ciphertext, and sum up their scores. For
+each message:
+(a) First, decrypt the ciphertext using the candidate key settings.
+(b) Compare the characters of the putative plaintext with those of the known plaintext, at
+all positions. If the character at positioni in the putative plaintext matches the known
+plaintext character at the corresponding position (i.e. at position i), add 1000i points
+to the score. This effectively assigns a higher value to matches at the beginning of
+the text, as an early decryption error is most likely to result in the wrong decryption
+of the rest of the message.
+All algorithms assume that the takeoff pattern is known. For the classic version of Chaocipher, it
+assumes the sequence is “RRRRRR....”, i.e. the right alphabet is always used to match plaintext
+characters (and the left alphabet to match ciphertext characters). When hill climbing is applied
+to Kruh and Deavours’s extended version of Chaocipher, a takeoff pattern must be speciﬁed as
+input for the hill-climbing algorithm.
+
+PDF PAGE 184
+8.4 New Attacks for Chaocipher Short Messages In-Depth 163
+8.4.2 Ciphertext-Only Attack – Classic Chaocipher
+In this section, we present a ciphertext-only attack for in-depth messages, encrypted using the
+classic Chaocipher version (without a takeoff pattern). This version of Chaocipher always uses
+the right alphabet to match plaintext characters, and the left alphabet to match ciphertext charac-
+ters. This ciphertext-only algorithm for in-depth messages takes advantage of a major weakness
+we uncovered, which we describe here.
+We denote as C the ciphertext which has been obtained by encrypting a plaintext P, using a
+key composed of a left alphabet KL, and a right alphabet KR. We want to evaluate two special
+candidate key settings, K1 and K2, which only differ by their right alphabet ( KR1 and KR2,
+respectively), while their left alphabets, KL1 and KL2, are identical, i.e. KL1 = KL2. T od os o ,
+we decrypt the ciphertextC using K1 ={KL1,KR1} and obtain a putative plaintextP1. Similarly,
+we decrypt the ciphertextC using K2 ={KL2,KR2} and obtain a putative plaintextP2. We show
+here that in such a case of candidate keysK1 and K2, the corresponding putative plaintextP1 can
+be obtained by applying a simple substitution on P2, and vice-versa. In other words, P1 and P2
+are isomorphic with regards to a simple substitution.
+With the classic version of Chaocipher, all ciphertext characters are always matched against
+characters in the left alphabet, and plaintext characters are always retrieved from the right al-
+phabet. The permutations applied at any step of the Chaocipher decryption process, on both the
+left and the right alphabets, therefore, depend only on the ciphertext characters and their match-
+ing against characters of the left alphabet, i.e. their location on the left alphabet at the relevant
+step of decryption. For the case of our special keysK1 and K2, the initial right alphabetsKR1 and
+KR2, differ, while the left initial alphabets are identical. Thus, in every step of the decryption,
+the same exact permutations are applied on the right alphabet, either when decrypting C with
+K1 or when decrypting C with K2. Therefore, the series of the right alphabets obtained at each
+decryption step when decrypting C with K1, is isomorphic (with regards to a simple substitu-
+tion), with the series of the right alphabets obtained when decrypting C with K2. As a result,
+the putative plaintexts P1 and P2, obtained by decrypting C with K1 and K2, are also isomorphic
+with regards to the same simple substitution. Finally, the Index of Coincidence of the result-
+ing P1 putative text, is equal to the Index of Coincidence of the resulting P2 putative text, i.e
+IC(P1)= IC(P2). Since IC(P1)= IC(P2) for any K1 ={KL,KR1} and K2 ={KL,KR2}, this is
+also true in case KL is the correct initial left alphabet used for encrypting the original plaintext
+P, i.e. IC(P)= IC(P1)= IC(P2).
+A major implication of these ﬁndings is that the Index of Coincidence of the plaintext obtained
+by decrypting a ciphertext using a candidate key, depends only on the initial left alphabet of
+this candidate key. We can, therefore, implement a powerful divide-and-conquer attack. We
+can search for the correct left alphabet separately from the search for the correct right alphabet,
+using hill climbing and the Index of Coincidence as the scoring method. We simply set the right
+alphabet to “ABC...Z” and do not modify it during hill climbing. During hill climbing, we only
+apply transformations on the left alphabet. The left alphabet resulting in the highest resulting
+IC, is most likely to be the correct one, provided we have long enough ciphertext material.
+After we have found the correct left alphabet, we decrypt the ciphertext using this alphabet, and
+“ABC...Z” as the right alphabet. All we need now is to solve a simple substitution cipher. The
+key for this simple substitution is also the correct right alphabet.
+Note that the equalityIC(P)= IC(P1)= IC(P2) given anyK1 ={KL,KR1} and K2 ={KL,KR2},
+does not hold for the extended version of the Chaocipher, developed by Kruh and Deavours. If
+the takeoff pattern is not “RRRR.....”, then at various steps of the decryption process, ciphertext
+
+PDF PAGE 185
+164 Chapter 8: Case Study – Chaocipher
+characters may be matched against either the left or the right alphabet, depending on the takeoff
+pattern. Therefore, the ciphertext affects the permutations of both alphabets, left and right, and
+this divide-and-conquer attack does not work. We address the case of the extended version of
+Chaocipher in the next section.
+Still, for the classic version, we cannot simply apply this algorithm to a single ciphertext ,e v e n
+if it is very long. Any wrong element in a candidate left alphabet, almost invariantly results in a
+wrong left alphabet at the next step of decryption as well as at the following steps, in corrupted
+decryptions and in unreliable IC scores. This is a major issue as hill climbing heavily relies on
+the process of incrementally improving partially correct settings. Consider the extreme case of a
+left alphabet almost completely correct, but unfortunately, the few errors actually affect the ﬁrst
+ciphertext letters. In such a case, this almost complete knowledge of the settings is practically
+useless. Therefore, when only one message is available, this attack does not work.
+We can, however, take advantage of the fact that we are processing messages in depth, if we take
+into account only the initial n characters of each message, using the Partial IC score described
+in Section 8.4.1. The shorter the message, or the part of the message ( n ﬁrst letters) being
+processed, the better the chance to obtain more correct decryptions using partially correct keys.
+We still need enough material in order to measure a statistically signiﬁcant IC score (usually, a
+few hundreds of characters). We ran several experiments and it turned out that the best balance
+between reducing the chance of corruption by propagation of early errors, and the need for
+enough material, is to process the ﬁrst n = 8 characters of each message. With n< 5, a much
+higher number of in-depth messages were required. With n> 12 or more, the algorithm could
+not converge in most cases.
+The ciphertext-only algorithm to recover the left alphabet is listed in Algorithm 9.
+Algorithm 9 Chaocipher – ciphertext-only attack – classical version
+1: procedure RECOVER LEFTALPHABET (CinDepth,n) ⊿ CinDepth = ciphertexts in depth, n
+= number of initial letters
+2: BestLe f t← ComputeInitialLe f t (1000)
+3: Stuck ← fa ls e
+4: while Stuck = fa ls edo
+5: Stuck ← true
+6: for NewLe f t∈ Neighbors(BestLe f t) do ⊿ Iterate over all transformations
+7: if PartialIC(NewLe f t,CinDepth,n)> PartialIC(BestLe f t,CinDepth,n) then
+8: BestLe f t← NewLe f t ⊿ Found better left alphabet
+9: Stuck ← fa ls e
+10: return BestLe f t
+Along the guidelines of the methodology (see Section 4.3), the initial key is computed by gen-
+erating 1 000 random left alphabets, and selecting the one with the maximum Partial IC score.
+In addition, we employ multiple restarts.
+As shown in the Table 8.1, this attack usually requires 60 to 80 messages in-depth, from which
+we process only the ﬁrst n = 8 characters. Note that it is also possible to apply the same attack
+on 60-80 very short messages having only 8 characters each, although this is not a very likely
+operational scenario.
+For reference, the size of the keyspace of the classic version of Chaocipher is 2 173. It is also
+interesting to compare those results to the amount of material that Friedman requested from
+
+PDF PAGE 186
+8.4 New Attacks for Chaocipher Short Messages In-Depth 165
+Number of messages Probability of success Work factor
+(average decryptions)
+50 or less Sporadic
+60 67% 60· 463M ≈ 235
+80 97% 80· 160M ≈ 234
+100 100% 100· 3.7M ≈ 229
+120 100% 120· 1.9M ≈ 226
+TABLE 8.1: Chaocipher – performance of ciphertext-only attack for classical version
+Byrne in order to evaluate Chaocipher, namely 50 messages of about 25 characters, encrypted
+with the same key, amounting to 1250 characters in total. For comparison, our algorithm requires
+more messages, but those messages may be very short, and the total amount of required material
+is 600 or 700 characters.
+8.4.3 Ciphertext-Only Attack for the Extended Chaocipher Version
+In the modiﬁed version of the Chaocipher, proposed by Kruh and Deavours, the alphabet used
+for matching the plaintext character is selected based on a takeoff pattern which is part of the
+encryption key, rather than always selecting the right disk alphabet as with the classic version.
+A major implication is that the ciphertext-only divide-and-conquer method described in the
+previous section does not work. With the modiﬁed version of Chaocipher, we need to reconstruct
+the correct left and right alphabets at the same time. For that purpose, we still use the Partial
+Index of Coincidence as the scoring method, and look only at the ﬁrst n = 8 characters of each
+message, but we now perform transformations on boththe left and right alphabets. We also need
+to repeat hill climbing for all 28 = 256 possible takeoff patterns.
+Due to its increased complexity and larger size of the search space, this modiﬁed algorithm
+requires many more in-depth messages to succeed. The success rate is only 22% with 400 mes-
+sages, 73% with 500 messages, 93% with 600 messages, and 100% with at least 800 messages.
+Those high numbers of messages in-depth are highly unlikely from an operational perspective.
+The average work factor for a successful run with 500 messages is 500 · 80M ≈ 235 decryp-
+tions, and 800 · 11M ≈ 233 with 800 messages. By preventing the simple divide-and-conquer
+ciphertext-only attack described in the previous section, the modiﬁcations introduced by Kruh
+and Deavours provide for substantial additional cryptographic security.
+8.4.4 Known-Plaintext Attack – Classic Chaocipher
+In [129] a known-plaintext algorithm was proposed for a single message of at least 55-80 char-
+acters. However, this attack did not address the case of shorter messages in-depth.
+We describe here a solution for in-depth messages, as short as 10 characters each, encrypted
+using the classic version of Chaocipher (takeoff pattern “RRRRRRRR.....”.). Our proposed
+algorithm is based on hill climbing using the transformations described in Section 8.4.1 and
+uses the Plaintext-Ciphertext Weighted Match as the scoring method. The reason for using the
+Weighted Match method, and not the method of just simply counting matches, is the need to
+mitigate the propagation effect of early errors in encryption, by giving a higher weight to early
+
+PDF PAGE 187
+166 Chapter 8: Case Study – Chaocipher
+correct matches. We tested several weighting methods, and we obtained the best results with
+a simple 1000i formula (i being the position in the ciphertext/plaintext), and looking at the ﬁrst
+n = 10 characters of each message, with i<= n.
+When looking at the ﬁrst n = 10 characters of each message, this algorithm needs at least 10
+messages for 100% probability of success. It also works with 20 messages and looking only at
+the ﬁrst 5 characters. This algorithm is very fast, and when successful, the work factor ranges
+from hundreds of thousands of decryptions, to a few tens of millions at most, processed at a rate
+of 200000 decryptions/second on an Intel Core i7 3.4Ghz PC.
+8.4.5 Known-Plaintext Attack – Extended Chaocipher Version
+The modiﬁed version of Chaocipher uses a takeoff pattern, which speciﬁes, for each encryp-
+tion/decryption step, which alphabet disk should be used to match plaintext or ciphertext char-
+acters, respectively.
+We extend the known-plaintext attack described in Section 8.4.4, to the case of in-depth mes-
+sages encrypted using the extended version of Chaocipher. The goal is not only to recover the
+left and right alphabets, but also the takeoff sequence. This extended attack consists of ﬁrst
+ﬁnding the initial 5 elements of the takeoff pattern, as well as the left and right alphabets, and
+then iteratively ﬁnding the remaining elements of the takeoff pattern, one by one.
+To ﬁnd the ﬁrst 5 elements of the takeoff pattern, as well as the left and right alphabets, we
+simply apply the algorithm described in Section 8.4.4, on the 2 5 = 32 possible takeoff patterns
+of length 5, each time processing only the ﬁrst n = 5 characters of each message. For such a
+hill-climbing run to succeed, at least 20 in-depth messages are needed. The initial pattern (the
+ﬁrst 5 elements) which produces the highest score after hill climbing is the correct one, and hill
+climbing is also able to recover the correct left and right alphabets.
+To recover the remaining elements of the takeoff pattern, we continue as follows:
+• Putatively extend the takeoff pattern by adding “R” at its end (as its 6th element).
+• Using this pattern and the left and right alphabets previously recovered, decrypt the ﬁrst 6
+characters of each message and compute the Plaintext-Ciphertext Weighted Match score.
+• Repeat the process, this time using “L” as the 6th element of the takeoff pattern instead.
+• Compare the two scores, and keep the takeoff pattern (now with 6 elements) that produced
+the highest score.
+• Repeat the process for the 7th element of the takeoff pattern, then for the 8th, and so on,
+until a long enough sequence has been recovered, whose length is equal to the length of
+the longest message.
+While this algorithm requires at least 20 in-depth messages with known-plaintext, it is also
+possible to start with a takeoff pattern of 10 characters and ﬁrst running hill climbing 210 = 1024
+times, if only 10 messages are available.
+
+PDF PAGE 188
+8.5 Solution of Exhibit 6 167
+8.5 Solution of Exhibit 6
+This exhibit, published in 2013 [123], consists of 50 messages, of about 25-30 characters each,
+encrypted using Kruh and Deavours’s extended version of Chaocipher, with a takeoff pattern
+different from the simple case of “RRRRR....”. The corresponding plaintexts were not provided.
+The ciphertext-only method described in Section 8.4.2 obviously does not apply, as it applies
+only to the classic Chaocipher version. The ciphertext-only attack for the extended version of
+Chaocipher, described in Section 8.4.3, also does not apply as it requires several hundreds of
+messages, while only 50 messages are available.
+To solve the exhibit, we had no choice but to ﬁnd the original plaintexts. A few hints were of
+signiﬁcant help:
+1. Some of the messages started with the same letter, or with the same sequence of char-
+acters, in some cases up to 6 identical initial characters. With Chaocipher, two cipher-
+texts starting with the same initial ciphertext characters and encrypted using the same key
+settings, necessarily originate from plaintexts which start with an identical sequence of
+characters, of the same length.
+2. The messages were all of relatively similar and uniform length, about 25 letters each, and
+this structure does not match a typical prose text. This was more indicative of the structure
+of a poem, or of another type of structured text, e.g. a table of contents, or a list of items.
+A poem made more sense given Byrne’s biography and relationship with James Joyce.
+We decided to follow this direction, and for that purpose used a program we had previously
+developed to parse all the books from the Gutenberg Project, after downloading all the ﬁles
+in zipped txt format. The parsing program was tuned to split the text into lines, and look for
+sequences of lines roughly matching the lengths of the ciphertext messages and their ordered
+sequence. Additional “points” were also given to sequences of lines showing the same initial
+sequences as displayed by the ciphertexts. After running for less than an hour, the program
+showed the poem “To His Coy Mistress” by Andrew Marvell as the top candidate, with the best
+match. While there was a perfect match for more than 34 messages and for most of the repeating
+initial characters, there were minor discrepancies with the length of 12 other messages, and the
+ﬁrst 4 ciphertexts did not match anything. Still, the matches in the lengths, and in the repetitions
+of the initial letters, could not have resulted from random chance. There was no doubt that the
+plaintext was indeed generated – with some possible changes or errors – from that poem.
+Next, we applied the known-plaintext algorithm described in Section 8.4.5, restricting it to pro-
+cess only the 34 plaintext verses and ciphertexts with perfectly matching lengths. We initially
+looked at the ﬁrst 5 characters of each managed, and were able to reconstruct the left and right
+alphabets, and the ﬁrst 5 elements of the takeoff pattern. This process took a very short while.
+We then iteratively recovered the remaining elements of the takeoff pattern. The complete so-
+lution is given here, including the explanations for the discrepancies. The plaintext was taken
+from “To His Coy Mistress” by Andrew Marvell, with some additions, adaptations, and errors.
+The encryption key settings are as follows:
+Left alphabet: RMDFUJZXOQIBAKTNVWSEGHCYLP
+Right alphabet: ISAVCQLPMZGODUTJKNBFRXEHYW
+Takeoff pattern: LRRLRRRLLRLRLLLRLRRLRLRLRRRLRLLRLL
+
+PDF PAGE 189
+168 Chapter 8: Case Study – Chaocipher
+The ciphertexts and plaintexts are shown below. The ﬁrst 4 messages are introductory sentences,
+and not part of the original poem. In the poem verses, it seems that Kruh and Deavours incon-
+sistently decided to replace punctuation signs in the original text, such as periods and columns,
+with the X character. This explains the discrepancies between the length of some of the verses,
+and the length of the corresponding ciphertext. Also, Kruh and Deavours’s transcription is some-
+times erroneous, such as “honour” shortened to “honor”. In case of discrepancy in transcription,
+we also show the original verse (*) beneath Kruh and Deavours’s transcription.
+
+PDF PAGE 190
+8.5 Solution of Exhibit 6 169
+# Ciphertext & Plaintext # Ciphertext & Plaintext
+01 TIHULRZNXNSDGQLMYGNUQQAXFH 21 DVRHSLOCDSVJQXCFPAZTOFV
+TOHISCOYMISTRESSCOLONAPOEM ANAGEATLEASTTOEVERYPART
+02 OYRBQNNZEGZECMZMOMKOAMEBLHB 22 DVINEVMEMJJMCFROJMQHHBVGVLCBGDLBD
+BYANDREWMARVELLCOMMASIXTEEN ANDTHELASTAGESHOULDSHOWYOURHEARTX
+ANDTHELASTAGESHOULDSHOWYOURHEART
+03 XANQDWXZSTSJMLRXNSLCYPDJDUO 23 VISSLXWQIEDRIPNMZONCOWNMTY
+HUNDREDTWENTYONEDASHSIXTEEN FORLADYYOUDESERVETHISSTATE
+04 XANQDWXOAOJZSYMOXEQELAC 24 JISRXQMPQIQGNSJGDZFQMEDKC
+HUNDREDSEVENTYEIGHTSTOP NORWOULDILOVEATLOWERRATEX
+NORWOULDILOVEATLOWERRATE
+05 XMIREDOHSJHHSNQQFHZLLHZMHG 25 OKLNCFSRRCZRIRCBWXBWCO
+HADWEBUTWORLDENOUGHANDTIME BUTATMYBACKIALWAYSHEAR
+06 TCYXMXFROWACWTYQEVMFITXTOA 26 TPZEYGGMVAXZKSQLYBEBTXTRMYEDHK
+THISCOYNESSLADYWERENOCRIME TIMESWINGEDCHARIOTHURRYINGNEAR
+07 NHCDQDEGRGOMQBDRKBJXHRKQNLPOOD 27 DVIIXIXIPHBPZXQXTMBGNEQ
+WEWOULDSITDOWNANDTHINKWHICHWAY ANDYONDERALLBEFOREUSLIE
+08 TIYJDICMSRPTVHBEUSQDKVYITRWDL 28 AHPEVCEUYHRTANPGKZIRTS
+TOWALKANDPASSOURLONGLOVESDAYX DESERTSOFVASTETERNITYX
+TOWALKANDPASSOURLONGLOVESDAY DESERTSOFVASTETERNITY
+09 TCQPKEGAUNTKMWKXNBNOGDUTR 29 TCCTSOLEBNBFHIDBURNIIVPPZUC
+THOUBYTHEINDIANGANGESSIDE THYBEAUTYSHALLNOMOREBEFOUND
+10 BCQXDOGMPEMKBLTYUAUQDPTJRJZH 30 JISUACDUPGEZPKSVXUOEVWBBSBVSA
+SHOULDSTRUBIESFINDIBYTHETIDE NORINTHYMARBLEVAULTSHALLSOUND
+11 MSQEJKMEYKJQSXGQJDHBYYEKQNHX 31 SYGYEZEEJJVGBYFBJGNCBMNRUXQPUN
+OFHUMBERWOULDCOMPLAINXIWOULD MYECHOINGSONGTHEMWORMSSHALLTRY
+OFHUMBERWOULDCOMPLAINIWOULD MYECHOINGSONGTHENWORMSSHALLTRY *
+12 YIMEHZZRVCZAHYZVYFZPJXAFSGQFE 32 TCRBDXCAPMNTPHKHKNFZJNHIKL
+LOVEYOUTENYEARSBEFORETHEFLOOD THATLONGPRESERVEDVIRGINITY
+13 DVIIXLLUBELWWQYLMFODQQCSKKHMQ 33 DVIIXLKBKHLUJLYNIVOYAGULAZZY
+ANDYOUSHOULDIFYOUPLEASEREFUSE ANDYOURQUAINTHONORTURNTODUST
+ANDYOURQUAINTHONOURTURNTODUST *
+14 TPUSBSWAJZSPMBHHTSFORXYEDDA 34 DVIUTQJXIOZVMRWBLCYHQC
+TILLTHECONVERSIONOFTHEJEWSX ANDINTOASHESALLMYLUSTX
+TILLTHECONVERSIONOFTHEJEWS ANDINTOASHESALLMYLUST
+15 SYMEZWGNPHQEPLZLSZITDPYIT 35 TCGHVHLNNJIDIKUFNUNUIHXNRAPTC
+MYVEGETABLELOVESHOULDGROW THEGRAVESAFINEANDPRIVATEPLANE
+THEGRAVESAFINEANDPRIVATEPLACE *
+16 KMPNSTOABITQGSUJMXRZKKNJNUXV 36 OKLBXQNFLPYDIKLOHMTHPWUWMSH
+VASTERTHANEMPIRESANDMORESLOW BUTNONEITHINKDOTHEREEMBRACE
+17 DVHPAXKJZNVSDCQCJLEGAWONPLNIXG 37 JIYNEWKTISMLDKVSFZGHVZRHVDBBXJY
+ANHUNDREDYEARSSHOULDGOTOPRAISE NOWTHEREFOREWHILETHEYOUTHFULHUE
+18 TCYCSWGOOHUJRDBEGFXPTTRHUCJLY 38 BPAEXPQVQVWAVDGEBESZXJHAKFZ
+THINEEYESANDONTHYFOREHEADGAZE SITSONTHYSKINLIKEMORNINGDEW
+19 TLQYILXKSUWMWAEJUZHIWPQNTTI 39 DVIQEGMDMTRTIEMBACBTWQYUUGTXXNYX
+TWOHUNDREDTOADOREEACHBREAST ANDWHILETHYWILLINGSOULTRANSPIRES
+20 OKLAECKPKNLTSGYAISULNIFFRY 40 DTGFWTSCNIDOAVRLCPAEAIXRQYM
+BUTTHIRTYTHOUSANDTOTHEREST ATEVERYPOREWITHINSTANTFIRES
+
+PDF PAGE 191
+170 Chapter 8: Case Study – Chaocipher
+# Ciphertext & Plaintext # Ciphertext & Plaintext
+41 JIYSSCOITPXYJNPQZZOZMIZOM 46 MASXQWVXWAUAOIVBMTIXYWONN
+NOWLETUSSPORTUSWHILEWEMAY OURSWEETNESSUPINTOONEBALL
+42 DVIBXGVFQPQIQXTOMDARMPBYGKXTW 47 DVINSPRNDLLBUKCRFEFSMETGMJNLNTXHGZ
+ANDNOWLIKEAMOUROUSBIRDSOFPREY ANDTEAROURPLEASURESWITHROUGHSTRIFE
+ANDNOWLIKEAMOROUSBIRDSOFPREY *
+43 IDAYSNYRVCBBBKUUUDGZWABAA 48 TCQNOQUTHKTVGHALVAJSCIUSQMQ
+RATHERATONCEOURTIMEDEVOUR THOROUGHTHEIRONGATESOFLIFEX
+THOROUGHTHEIRONGATESOFLIFE
+44 TCRVFCCAERNDIXROTHJXXZTGGQDSTBFENB 49 TCBXISZAOKOYQNTPKQODJKUKPZFK
+THANLANGUISHINHISSLOWCHAPPEDPOWERX THUSTHOUGHWECANNOTMAKEOURSUN
+THANLANGUISHINHISSLOWCHAPTPOWER *
+45 YHAPCNUQLSMHRBYMVDKRNDNMCPDQN 50 BKRBOCOBBLKYOQPIINKFEUYENJRGMD
+LETUSROLLALLOURSTRENGTHANDALL STANDSTILLYETWEWILLMAKEHIMRUNX
+STANDSTILLYETWEWILLMAKEHIMRUN
+8.6 Security of Chaocipher
+In Silent Years [113], Byrne makes several categorical assertions regarding the security of his
+Chaocipher. Those refer to the classic version, as Kruh and Deavours’s extensions were intro-
+duced 37 years after the publication of Silent Years. In his book, Byrne claims that “...[his]
+method for achieving the complete annihilation of order and design in written language is more
+noteworthy than [Ernest Rutherford’s] method for the disruption of the atom... ”. He also states
+that Chaocipher is “... a cipher which would be materially and mathematically indecipherable...
+by anyone except the persons for whom the message is intended... ”. Furthermore, he writes that
+“... [the] possession of [his] device together with knowledge of the general principle involved,
+would not enable any person to decipher any message whatever written by anyone else and not
+intended for him. ”, and he also claims that “... the publication of the plain text of a trillion
+documents enciphered by my cipher system would not be of the least use or assistance to anyone
+attempting to cryptanalyze the cipher product of my system”. Although the computing industry
+was in its infancy when he published Silent Years, he added: “And ﬁnally, I issue to the believ-
+ers in the wonderful capabilities of electronic calculating machines, a warm invitation to take
+up my challenge. ”. Interestingly enough, Kruh and Deavours also believed in the security of
+Chaocipher. In 1990, after the inner workings of Chaocipher were disclosed to them, they wrote
+that “Attempts to cryptanalyze the cipher appear to substantiate [Byrne’s] claims” and that “...
+even the original system would not be easy to solve today using a computer. ”[116].
+To date, and this includes this current work, no method has been proposed for the ciphertext-only
+cryptanalysis of a single message, when no other messages are available which were encrypted
+in depth with the same key. On the other hand, prior work [118, 129] had already established that
+the classic version of Chaocipher is susceptible to a known-plaintext attack on a single message
+with at least 55 to 80 characters. Furthermore, in this case study, we show that for the more likely
+case of messages in-depth, including very short messages, an efﬁcient known-plaintext attack
+may be applied, requiring as few as 10 messages in-depth. In addition, an efﬁcient ciphertext-
+only attack may be applied which requires 60 to 80 messages in-depth. This attack on Byrne’s
+classic Chaocipher version is based on a major ﬂaw in the cipher system. This ﬂaw enables
+an effective divide-and-conquer attack, based on the use of the Index of Coincidence. We,
+therefore, speculate that William F. Friedman, the inventor of the Index of Coincidence, may
+
+PDF PAGE 192
+8.7 Summary 171
+have been aware of this ﬂaw, and this could have been one of the reasons for rejecting Byrne’s
+repeated proposals. At any rate, our latest ﬁndings, as well as prior work, seem to undermine
+the validity of most of Byrne’s assertions.
+Kruh and Deavours’s extended version of Chaocipher is more resilient to ciphertext-only attacks,
+as such an attack requires many more messages. It is still, however, highly susceptible to a
+simple known-plaintext attack, as demonstrated by our solution of Exhibit 6.
+While still an ingenious cipher for the time is was conceived, Chaocipher had additional weak-
+nesses, when used in operational settings. When applied manually, encryption and decryption
+are tedious and error-prone. While the autokey nature of the cipher has the advantage of gen-
+erating a seemingly chaotic stream of ciphertext characters, it also means that a single error in
+the transmission, reception, encryption or decryption of a message, could result in the complete
+inability for the receiving side to decrypt the message. And as demonstrated by the divide-and-
+conquer attack presented in Section 8.4.2, the autokey feature of Chaocipher may have been no
+more than a “complication illusoire”.
+It may, therefore, be argued that the fact the Chaocipher had not be “solved” for many years
+after it was ﬁrst exposed in 1953 was primarily due to the secrecy around its inner workings,
+which ended in 2010, rather than its inherent cryptographic security. In that sense, Chaocipher
+probably failed to meet the principles formulated by Auguste Kerckhoffs in 1883 [12]:
+1. “Le syst`eme doit ˆetre mat´eriellement, sinon math´ematiquement, ind´echiffrable” (The sys-
+tem must be practically, if not mathematically, indecipherable).
+2. “Il faut qu’il n’exige pas le secret, et qu’il puisse sans inconv´enient tomber entre les mains
+de l’ennemi” (It must not be required to be secret, and it must be able to fall into the hands
+of the enemy without inconvenience).
+A similar requirement was formulated by Claude Shannon in 1949 [13]: “The enemy knows the
+system being used”. We conclude with Charles Babbage’s words:
+One of the most singular characteristics of the art of deciphering is the strong conviction pos-
+sessed by every person, even moderately acquainted with it, that he is able to construct a cipher
+which nobody else can decipher. I have also observed that the cleverer the person, the more
+intimate is his conviction [130].
+8.7 Summary
+In this chapter, we presented new effective attacks on Chaocipher, designed in accordance with
+our new methodology, as summarized in Table 8.2 and in Table 8.3.
+One of those attacks was employed for the solution of the last remaining Chaocipher challenge,
+Exhibit 6. A ciphertext-only attack has been demonstrated for the ﬁrst time, based on a powerful
+divide-and-conquer approach, made possible by the use of a highly specialized scoring function.
+Finally, those new attacks enable us to more accurately assess the cryptographic security of
+Chaocipher.
+
+PDF PAGE 193
+172 Chapter 8: Case Study – Chaocipher
+Principle Application of the methodology principle
+GP1 Hill climbing, parallel search for left and right alphabets
+GP2
+GP3 Specialized weighted match score, prioritizing the initial letters
+of the messages, achieving high resilience to errors
+GP4 Simple non-disruptive swap transformations
+GP5 Multiple restarts
+TABLE 8.2: Chaocipher – applying the methodology – known-plaintext attack
+Principle Application of the methodology principle
+GP1 Hill climbing, sequential search, ﬁrst HC to recover the left alphabet key,
+second HC to recover the right alphabet
+GP2 Divide-and-conquer – left alphabet, then right alphabet
+GP3 Specialized IC-based score, applied to the beginning of the messages
+in depth, with high resilience to errors
+GP4 Simple non-disruptive swap transformations
+GP5 Multiple restarts
+TABLE 8.3: Chaocipher – applying the methodology – ciphertext-only attack

@@ -1,0 +1,10 @@
+import csv,hashlib,io,re
+from pathlib import Path
+root=Path(__file__).resolve().parents[2];p=root/'ledger.csv';old=p.read_bytes()
+assert not any(r['id']=='N342' for r in csv.DictReader(io.StringIO(old.decode())))
+row=['N342','Single sparse relative-map boundary correction under fixed-base top-swap updates','OBSERVED',
+     'Exact necessary one-change relaxation: shared arbitrarybase/unique83labels/top-swap-then-emit/seed afterentry commonselectors/atmostone difference FIRSTboundarycell/commonthereafter. Relative correction producttwo common-center transpositions=>identity-transposition-3cycle/support<=3. PrimaryH1-H2-H3 seeds/frozennext4pairedcells ALL187166corrections each rejected; independent compact support lowercerts4-5-4. 38followingcellsNO_MODEL/notwrongforecasts. No PTidentity-alphabet-language established/generaldeck exclusion/editcount. Beforetargets tiny3..6allpermutations/twelve fresh83physicalpairedfixtures truecorrections retained/15unique correctof192reserve177UNKNOWN/notkeyrecovery/two-disjoint3cycle negative. Independentinverseposition1248fixturecells/seed-keyregen/inverseimagefullcandidate enumeration/sourcecoords/supportcerts/16globalfull1036relabels/hash+gzipreadbackPASS/no fixes-timeouts-budgetchanges. Relabels invariances NOTnull-pvalue/overlapping windows not independent/all preexposed including N228-N235fringes. Fullsole1036intact/raw0basedheaderinclusivehalfopen/no headerassumption. ExactuncompressedResultSHA256=2740203b735e087cdb03baf7f119e4b059dd106caa46337379b4d8de4de07ae1',
+     'experiments/sparse_map_boundary/RESULTS.md',
+     'Independent mechanism or passage information; not automatic larger correction/edit/boundary search, support bounds as plaintext distance, or rejected necessary relaxation as general cipher exclusion']
+s=io.StringIO(newline='');csv.writer(s,lineterminator='\n').writerow(row);p.write_bytes(old+s.getvalue().encode())
+m=root/'SHA256SUMS.txt';b=m.read_bytes();u,n=re.subn(rb'[0-9a-f]{64}(  ledger\.csv)',hashlib.sha256(p.read_bytes()).hexdigest().encode()+rb'\1',b);assert n==1;m.write_bytes(u);print('Recorded N342 preserving previous ledger bytes.')

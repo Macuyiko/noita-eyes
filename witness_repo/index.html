@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Eye Witness Repository</title>
+	<style>
+		:root {
+			--border: #d8dbe0;
+			--muted: #667085;
+			--accent: #1f4e8c;
+			--bg: #fafbfc;
+			--panel: #ffffff;
+			--mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+			--cell-width: 18px;
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: #1d2433;
+			font: 14px/1.45 system-ui, "Segoe UI", sans-serif;
+		}
+		header { padding: 1.2rem 1.5rem 0.4rem; }
+		h1 { margin: 0; font-size: 1.35rem; }
+		header p { margin: 0.35rem 0 0; color: var(--muted); max-width: 70rem; }
+		main { padding: 0.8rem 1.5rem 3rem; }
+		h2, h3 { margin: 1.2rem 0 0.5rem; font-size: 1.05rem; }
+		.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
+		.table-scroll { overflow-x: auto; }
+		[hidden] { display: none !important; }
+		button, input, select { font: inherit; }
+		:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+		th button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+		th[aria-sort="ascending"] button::after { content: " ↑"; }
+		th[aria-sort="descending"] button::after { content: " ↓"; }
+		.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+		#status { color: var(--muted); margin: 0.35rem 0 0.6rem; }
+		#filter { padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; min-width: 16rem; }
+		table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); }
+		th, td { border-bottom: 1px solid var(--border); padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
+		th { background: #f1f3f6; font-size: 0.85rem; cursor: pointer; user-select: none; white-space: nowrap; }
+		th.sorted { color: var(--accent); }
+		tbody tr { cursor: pointer; }
+		tbody tr:nth-child(even) { background: #f8f9fb; }
+		tbody tr:hover { background: #eef4fb; }
+		tbody tr.selected { background: #dcebfb; }
+		.witness-select { border: 0; background: transparent; color: var(--accent); text-align: left; cursor: pointer; padding: 0; }
+		#detail { margin-top: 1.5rem; }
+		#detail-empty { color: var(--muted); }
+		#detail-summary { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+		.chip { border: 1px solid var(--border); background: var(--panel); border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.85rem; }
+		.chip.name { font-family: var(--mono); }
+		.chip.ok { border-color: #7fbf8f; background: #eaf7ee; }
+		.chip.bad { border-color: #d99a9a; background: #fbecec; }
+		#detail-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.6rem; }
+		#detail-toolbar button {
+			border: 1px solid var(--border); background: var(--panel); border-radius: 6px;
+			padding: 0.25rem 0.7rem; cursor: pointer;
+		}
+		#detail-toolbar button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+		#detail-toolbar .spacer { flex: 1; }
+		.message-toggle { display: inline-flex; align-items: center; gap: 0.2rem; font-family: var(--mono); font-size: 0.85rem; }
+		.block { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); margin-bottom: 0.4rem; }
+		.grid { overflow-x: auto; padding: 0.25rem 0.25rem 0.45rem; }
+		.ruler { display: flex; margin-left: 2.4rem; height: 1rem; }
+		.tick { width: var(--cell-width); min-width: var(--cell-width); font-size: 9px; color: #667085; text-align: center; font-family: var(--mono); }
+		.message-line { display: flex; align-items: stretch; white-space: nowrap; }
+		.message-label {
+			position: sticky; left: 0; z-index: 2; flex: none; width: 2.4rem;
+			display: flex; align-items: center; font-family: var(--mono); font-weight: 600;
+			background: var(--panel); border-right: 1px solid var(--border);
+		}
+		.cells { display: flex; flex: none; }
+		.cell {
+			width: var(--cell-width); min-width: var(--cell-width); height: 1.6em;
+			display: flex; align-items: center; justify-content: center;
+			font-family: var(--mono); font-size: 11px; color: #31384a;
+			border-right: 1px solid #eceef1; border-bottom: 1px solid #f2f3f5;
+		}
+		.cell.skipped { box-shadow: inset 0 0 0 2px rgba(31, 78, 140, 0.45); }
+		.cell.crosshair { box-shadow: inset 0 0 0 2px #1d2433; }
+		.cell.selected-highlight { outline: 2px solid var(--accent); outline-offset: -2px; }
+		.cell.failed { background-image: repeating-linear-gradient(135deg, transparent, transparent 4px, #b4231822 4px, #b4231822 6px); }
+		.cell.flash { animation: flash 1.2s ease; }
+		@keyframes flash {
+			0%, 100% { outline: 2px solid transparent; }
+			30% { outline: 3px solid #e8a33d; }
+		}
+		#legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0.4rem; }
+		.legend-item {
+			display: flex; gap: 0.5rem; align-items: flex-start;
+			border: 1px solid var(--border); border-radius: 6px; background: var(--panel);
+			padding: 0.35rem 0.5rem; cursor: pointer; text-align: left; color: inherit; min-width: 0;
+		}
+		.legend-item.failed { border-color: #d99a9a; }
+		.legend-item:hover { background: #f4f8fd; }
+		.legend-item.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+		.swatch { width: 1.1rem; height: 1.1rem; border: 1px solid var(--border); border-radius: 3px; flex: none; margin-top: 0.15rem; }
+		.legend-title { font-size: 0.82rem; color: #394150; }
+		.legend-text code { font-size: 0.8rem; color: #1f4e8c; word-break: break-all; }
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Eye Message Witnesses</h1>
+		<p>
+			Full nine-message GAK replay witnesses. Each entry replays all 1,036 cards from the
+			authoritative ciphertexts; the CT/PT blocks below show the numeric symbols with the
+			isomorph policy highlighted in matching colors on ciphertext and replayed plaintext.
+		</p>
+	</header>
+	<main>
+		<section id="witnesses">
+			<div class="panel-head">
+				<h2 style="margin-bottom:0">Witness list</h2>
+				<div class="filters">
+					<input id="filter" type="search" aria-label="Filter witnesses" placeholder="Filter by name, deckstyle, policy…" />
+					<label>Show <select id="policy-filter"><option value="all">All full replays</option><option value="passed">Pattern &amp; equality checks pass</option></select></label>
+				</div>
+			</div>
+			<p id="status">Loading witnesses/index.json…</p>
+			<div class="table-scroll"><table id="witness-table">
+				<thead>
+					<tr>
+						<th data-sort="name"><button>Name</button></th>
+						<th data-sort="sha256"><button>Key</button></th>
+						<th data-sort="initial_decks"><button>Initial decks</button></th>
+						<th data-sort="row_order"><button>Operation-row order</button></th>
+						<th data-sort="symbols"><button>Alphabet size</button></th>
+						<th data-sort="iso_ok" title="Whole pattern checks satisfied under the selected policy; not additive with equality groups"><button>Pattern checks passed</button></th>
+						<th data-sort="eq_ok" title="Transitive groups of PT positions required to be equal, not individual pairwise equalities"><button>PT equality groups passed</button></th>
+						<th data-sort="policy"><button>Policy</button></th>
+						<th data-sort="added"><button>Added</button></th>
+					</tr>
+				</thead>
+				<tbody id="witness-rows"></tbody>
+			</table></div>
+		</section>
+
+		<section id="detail" hidden>
+			<div id="detail-summary"></div>
+			<div id="detail-toolbar"></div>
+			<h3>CT — authoritative ciphertext (numeric)</h3>
+			<div id="ct-block" class="block"><div class="grid"></div></div>
+			<h3>PT — replayed plaintext symbols (numeric)</h3>
+			<div id="pt-block" class="block"><div class="grid"></div></div>
+			<p id="policy-note"></p>
+			<h3 id="legend-heading">Pattern checks (select an entry to highlight it and jump)</h3>
+			<div id="legend"></div>
+		</section>
+		<p id="detail-empty">Select a witness to inspect its CT/PT replay.</p>
+	</main>
+	<script src="script.js"></script>
+</body>
+</html>

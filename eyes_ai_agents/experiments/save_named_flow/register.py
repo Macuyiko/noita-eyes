@@ -1,0 +1,12 @@
+import csv,hashlib,io,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;ROOT=P.parents[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+a=json.loads((P/'audit.json').read_text());assert a['status']=='PASS_SAVE_PATH_BYTES_SHARED_GATES_AND_RET_CORRECTION' and a['corrected_report_sha256']==sha(P/'report_corrected.json') and a['producer_sha256']==sha(P/'run.py') and a['checker_sha256']==sha(P/'check.py') and a['functions']==6 and a['damage_cases']==3
+ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes();assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N147'
+entry=['N148','Bounded direct save-path callee and optional buffer-transform context','OBSERVED','RootsD1C6A0/D1C8A0return334/339bytes/allrootdirectbranchesclose;foursharedtargetsDBCC00/937060/DDEEF0/DFCCCA/allacquired6functions24576cachedbytes. Recursive-pointertree-serializationCONSISTENT/notXMLproof;DDEEF0nonemptybuffer+config[esi+1c]=>48bytecopycall576780=>bufferECX/lengthEDXcall809BE0thenindirectwrite/resetlength. Twoeye-string-derivedconfig/keymaterialHYPOTHESIS/copy-transformcalleesUNINSPECTED/EyeslinkUNKNOWN. ReusedstartsWithRETmissesrepzRET/originalCOMPLETEreportpreserved/notfullprotocolsuccess;correctedhelper10to3instructions34to10bytes/noinput-gate-selectionchange/oneconditionalbranchoutside. Independent393instructionbytes170operandcalculations/PE-caches-sharedcalls-firstRET/3damagesPASS/notfulldisassembler-dataflow-runtimeproof. Noactualfit/key-language-meaning-exclusion-solution/full1036unchanged. AuditSHA256'+sha(P/'audit.json')+'.','experiments/save_named_flow/RESULTS.md','Separately bounded observed809BE0 transform/copy evidence; not optional save processing as Eyes cipher, names as keys without dataflow, corrected prefix-return issue hidden or static bytes as full semantics.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(entry);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins
+ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('N148 bounded save-path evidence registered; algorithm and Eyes link unknown.')

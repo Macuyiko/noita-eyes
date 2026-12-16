@@ -1,0 +1,11 @@
+"""Post-audit descriptive comparison; no fitting or key selection."""
+import hashlib,json
+from pathlib import Path
+P=Path(__file__).resolve().parent
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+digest=lambda x:hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def main():
+    a=json.loads((P/'audit.json').read_text());r=json.loads((P/'report.json').read_text());assert a['status']=='PASS_BAG_LANGUAGE_RECOVERY_AUDIT' and a['report_sha256']==sha(P/'report.json') and a['checker_sha256']==sha(P/'check.py') and a['gate_passed'];cases={x['name']:x for x in a['summary']};target=cases['target'];controls=[cases['matched'+str(j)] for j in range(16)];complete=all(c['status']=='COMPLETE' for c in [target]+controls);counts=None
+    if complete:counts={split:sum(target[split+'_score']>c[split+'_score'] for c in controls) for split in ('training','suffix')}
+    ev=next(x['evaluation'] for x in r['records'] if x['name']=='target');out={'actual_control_cases_complete':complete,'controls_strictly_outscored':counts,'target_training_score':target.get('training_score'),'target_suffix_score':target.get('suffix_score'),'target_full_bag_encoder_compatible':target.get('full_encoder_compatible'),'target_legacy_smallest_phase_violations':target.get('suffix_bag_violations'),'target_decoder_key_sha256':ev['decoder_key_sha256'],'target_full_text_sha256':digest(ev['frozen_text']),'calibration':[{k:c[k] for k in ('name','train_correct','suffix_correct','exact_glyph_map_matches','full_encoder_compatible')} for c in a['summary'] if c['name'].startswith('plant')],'complete_actual_text':ev['frozen_text'],'actual_manual_review':'All nine complete decoded panels inspected; no coherent complete English text identified. Readable short fragments are not plaintext evidence.','scope':'Descriptive matched-control scores, not pvalues or independent replications. Only English26/static83map/bag-prefix regularizer/ordinary first cells. No general cipher/language exclusion or solution.','audit_sha256':sha(P/'audit.json'),'reviewer_sha256':sha(Path(__file__))};(P/'review.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps({k:v for k,v in out.items() if k!='complete_actual_text'},indent=2))
+if __name__=='__main__':main()

@@ -1,0 +1,20 @@
+N142 terminal: exactnumericCRCclaim DOESNOTreproduce. BZIP2ASCIIlumikkiCRC
+0x7486f6ac vsstoredE1word0high0xacf68674; BUTbigendianCRCbytes7486f6ac equal
+littleendianimmediatebytes, uniquelyin300recordedhalves. ISOCRC5bfc21b9no
+numericmatch. Independentpolynomialdivision/checkvectors/raw300fields297stores/
+originalglyphfirst22tokensgreedypacking/3damagesPASS. No pristinebuild/intent/
+language/plaintext/key/significance. Sourceword/algorithm/locationselected,
+unknownoriginalreverse-searchbudget. OriginalforeignauditscriptUNREAD503.
+
+Originalrun/reportunconditionalsuccesslabelWRONG/PRESERVED; correct_record.py
+createsreport_corrected.json withnumericfailureandseparatebyteorderrelation.
+AuditPASS_NUMERIC_MISMATCH_AND_UNIQUE_BYTE_ORDER_MATCH. Initial75%metric still
+unresolved;N73/N78notrepeated/newpercentageselectionnotdone.2exploratoryqueries,
+4postfreezeopens2rendered2UNKNOWN+2cachedfinds. No liveprocess/actualcipherfit.
+GoalACTIVE/UNSOLVED. Next originaldiscovery/serializationprovenance or frozen
+predictive consequence; do not promote LUMIKKI into established key/source text.
+
+LaterN143resolvedcurrentforeignscript:itexplicitlyacceptsbothbyteorientations.
+N142numericmismatch/byteidentityunchanged; doNOTinferanoverlookedbyteorderbug
+inthatworkbench. Userpastedoriginal2022Google-reverse-db->Kotusnegativecontext;
+seeN143forreportedprovenanceandremainingoriginalscript/wordlistgaps.

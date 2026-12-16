@@ -1,0 +1,11 @@
+{
+  "status": "EXPLICIT_METADATA_REPLAY_SUMMATION_RESOLUTION_ORIGINAL_FAILURE_PRESERVED",
+  "original_failure": "results/tag_clock_preflight_failure.json",
+  "original_source_archive": "experiments/tag_clock/preflight_original/",
+  "diagnostic": "results/tag_clock_short_replay_diagnostic.json",
+  "diagnostic_cases": 32,
+  "mismatch": "Only fixture7/restart0 best_step: compiled64 versus original checker0. All32 best/final keys, acceptance counts and RNG checksums match; literal best/final objectives match.",
+  "cause": "Compiled evaluator adds every quadgram then each monogram term serially. The original checker grouped its monogram sum before adding it, causing an approximately-ULP initial-score difference and strict cached-best timestamp metadata drift.",
+  "resolution": "Only the independent short replay's summation order now follows the compiled serial contract for initial/checkpoint objectives. Fitter, objective, cipher, data/seeds, budgets and recovery gates unchanged. Logging/bindings additionally retain this history.",
+  "interpretation": "The original preflight failed and remains failed. A subsequent run of the identical preflight checks must pass before any full fit; this is not a recovery-gate repair or a changed key selection from evaluation data. Floating-point best-step is operational metadata, not meaningful objective improvement."
+}

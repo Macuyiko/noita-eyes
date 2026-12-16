@@ -1,0 +1,13 @@
+#!/usr/bin/env lua
+local abc = require "alphabets"
+local hermetic = require "hermetic"
+local wadsworth = require "wadsworth"
+local state = wadsworth.create{
+	--"01234" .. alphabet .. "56789 " .. alphabet .. "01234" .. alphabet .. "056789 ",
+	"01234bdmagickefhijlnopqrstuvwxyz56789 ".."bcke0dmagi1fhij234lvtuke0dmahwxpqrsyznoij234gipqrs85679 bc1znotufy85lvwx679 ",
+	abc.ascii32,
+}
+for _, message in ipairs(hermetic) do
+	state:reset()
+	print(state:run(1, 2, message))
+end

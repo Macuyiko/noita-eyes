@@ -1,0 +1,20 @@
+# Two ordinary-header Naugam keys disagree on the thirteen-cell reunion
+
+Both keys reproduce E1 and W1 raw [0,50) from an identical starting deck within each fit. Raw 0 is encrypted using the same ordinary read window as every other input. The two candidate starting decks differ from each other only by swapping labels 44 and 7 in slots 37 and 5. For each panel separately the two candidates even have identical input positions through raw [0,41).
+
+| Quantity | First key | Second key |
+|---|---|---|
+| E1/W1 inputs at raw 41, observed output 44 in both | 1 / 1 | 0 / 33 |
+| Differing inputs within the literal reunion [37,50) | none | raw 41 alone |
+| First illegal input in the frozen E1 continuation | raw 50 | raw 50 |
+| First illegal input in the frozen W1 continuation | raw 51 | raw 50 |
+
+The complete keys, physical words, SHA-256 hashes of the raw 83 key bytes and extension results are in comparison.json. This is a local ambiguity of the actual ciphertext in the fixed D33/right-S8/K41 model. It leaves the historical mechanism, full key and plaintext open. Both panel pairs begin at raw 0 with the same setup. The 13 output agreements alone cannot determine even whether all 13 inputs agree.
+
+## Construction and checks
+
+Load all 1036 previously exposed cells of data/corpus.json. Fit exactly the two explicit 50-cell prefixes. Remaining cells are a frozen extension check and were historically exposed. Starting from the N834 external-header paired reset construction, introduce a virtual deck equal to the initial physical deck after rotation alone. Each actual first move introduces a persistent interchange of its emitted and passive labels relative to this virtual starting arrangement. Equivariance under label renaming lets both bodies use the virtual paired reset words if neither changed label occurs in its own fitted body. Enforce both ordinary header heads, injectivity, and the absence of their passive labels from the corresponding body. Within each panel the update is always emit deck[h], swap h with h+33, then rotate right by 8, all positions modulo 83 with h in 0..40. Identical body inputs in selected sections and pure rotations for two four-cell blocks are construction choices. Exact physical replay checks each case.
+
+The planted exposed N834 control with constructed legal ordinary headers returned a verified key in 16.1s. The actual CP-SAT fit returned one in 43.5s with 16 workers, within each 120s limit. Across the two actual panels the fitted states still differ in four slots at entry to raw 37. Its own frozen key first fails at E1 raw 52 and W1 raw 51. A separate block enumeration could lift the control while keeping the old shared words, and found no lift of that restricted form on the old actual shared words. The successful CP fit refits the words.
+
+In a second local test, keep the new fit's body heads at raw [1,37), vary the two initial heads and permit any root permutation. A proposed head word sends each observed label to a definite root slot. Reject inconsistent bindings. For each unseen tail symbol enumerate all remaining root slots, advancing the two real physical paths. With original initial heads fixed there are 442 partial assignments, all with identical reunion heads. Among all distinct ordinary initial head pairs, 18 permit the fixed prefix bindings. Three pairs also permit a differing reunion head. For the illustrative initial pair (4,8), 422 partial assignments have an entirely equal reunion and 20 have the sole disagreement at raw 41. Counts omit permutations of unused labels and carry no probability interpretation. Only 44 and 47 are new labels in this tail. An independent position-tracking checker enumerates every placement of those labels under the chosen prefix bindings and reproduces both counts. Forward encryption verifies all four 50-cell trajectories for the two final keys. The final comparison selects a one-transposition example; it is a refitted compatibility test, with subsequent cells excluded from selection.

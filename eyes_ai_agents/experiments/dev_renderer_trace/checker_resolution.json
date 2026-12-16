@@ -1,0 +1,22 @@
+{
+  "original_checker_sha256": "d81006f62a293a6a9f8b8a599135c39ed7ae25b4803c86f33fa49cfa25c62889",
+  "resolved_checker_sha256": "eed963521bacc3a55fee97e1a9bf4ec3d30fcf86789355d4b6cf87ad765b7114",
+  "resolver_sha256": "bf55fbcaebb103378d9b54e5229a8233e979ebeef213b927873e4e3653dea68c",
+  "replacements": [
+    {
+      "old": "['unmasked_opcode','relative_target','source_byte']",
+      "new": "['unmasked_opcode','masked_operand_value','source_byte']"
+    },
+    {
+      "old": "if damage=='relative_target':\n            instruction=next(i for i in fp['instructions'] if any(f['kind']=='relative_branch' for f in i['fields']));next(f for f in instruction['fields'] if f['kind']=='relative_branch')['value']+=1",
+      "new": "if damage=='masked_operand_value':\n            instruction=next(i for i in fp['instructions'] if i['fields']);instruction['fields'][0]['value']+=1"
+    },
+    {
+      "old": "code_sha256=sha(HERE/'check.py')",
+      "new": "code_sha256=sha(HERE/'check_resolved.py')"
+    }
+  ],
+  "original_exitcode": 1,
+  "original_failure": "StopIteration selecting nonexistent relative_branch field for a negative fixture; actual fingerprint has only absolute image fields.",
+  "scope": "Audit-fixture selection/selfhash only. No input/source/fingerprint/model/search/result changes."
+}

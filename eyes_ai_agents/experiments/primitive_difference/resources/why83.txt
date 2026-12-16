@@ -1,0 +1,150 @@
+﻿Why 83?
+
+
+
+
+TLDR: Using values mod 83 is a natural choice for base 5 trigrams because 83 is the largest prime modulus for which the highest value (82) can be written with three values mod 5 which are distinct, nonzero, and not 4. As a result, this makes 83 one of just a few moduli for which the eye direction order and trigram reading order can both be uniquely determined without datamining.
+
+
+
+
+
+
+Imagine you are designing a puzzle for Noita that you want to be solvable (eventually). Since “three eyes” has a great symbolic meaning and prevalence within the game, you choose to make the basic unit of the messages be eyes, meant to be read in groups of three. Pixel art is the natural choice for the messages to aesthetically fit with the rest of the game, so you draw out a simple eye shape in a small number of pixels. 
+  
+
+
+
+Next, you think about how this eye can encode values. It’s a reasonable choice to use the directions the eye is looking to represent values somehow. The number of directions here is important because it determines how large the space of symbols will be. Since you want there to be three eyes in each ciphertext symbol, the number of possible options will be N^3 where N is the number of directions the eyes can point. You can always exclude some of these directions later, but if you want the puzzle to be solvable, then the lengths of all combined messages need to be at least a few times larger than N^3 for the users to really have a chance (statistically).
+
+
+With this eye shape, you could have a forward pointing eye (or not), and beyond that, cardinal directions are a natural choice. (8 directions also would have fit, but maybe could be excluded based on aesthetics of being too close to the outline of the eye, and additionally because it would require using much longer messages to be statistically tractable.) Using only three directions would also work, giving 27 options, but maybe you feel that would make the puzzle too easy. But more importantly, if you need to use ~26 symbols for an alphabet, you will probably need to use all combinations.
+  
+
+
+
+Then you realize that the user would not have any way to determine the order of values for the directions, nor the reading order for the trigrams, if you used all 27 options. Consider that without knowing ahead of time, the user wouldn’t know whether left/center/right corresponded to 0/1/2 or 2/1/0. And the eye pointing forward seems like it should be the base value, but then if center was 0, would left be -1 and right be +1? You wouldn’t get a unique way of decomposing the values that way. Additionally, if you have trigrams, what order would they be read in? Should the leftmost or rightmost eye have the largest place value? There would not be any way to tell if all values are used.
+
+        Of course, the actual eye messages have 5 directions (center, up, right, down, left), and not 3, so thinking about the consequences of having 3 directions might not seem important, but it brings up the point that a player just seeing these messages in the wild would not have any indication of the order of the values or how it is meant to be read. 5 directions gives 125 options for trigrams, which is more than enough for an alphabet, but not too large that you would have to write overly long messages to be able to do statistical analysis. 5 directions means you can represent each eye with a value in base 5, as 0, 1, 2, 3, or 4, and the trigrams can be 3 digits in base 5 between 000_5 (0) and 444_5 (124). Drawing out the eyes, it seems clear that the central one should be either the highest or lowest value. While it’s possible it might not be (e.g. it could be the middle value, 2), I’m going to take it as an assumption that it is either 0 or 4.
+  
+
+
+
+First of all, we need the player to know that the eyes are meant to be read as trigrams rather than individual eyes. The way to do this is the choice of presentation. Are the eyes drawn as three eyes placed horizontally/vertically, or in a triangle? Here are the options:
+  
+
+        The horizontal and vertical ones seem straightforward, and there are vertical stacks of three eyes in the game already, but the main issue with them is the ends of the messages. There wouldn’t be a great indication that the messages are meant to be read as trigrams, because you could just as well read one eye at a time. The triangle arrangements, on the other hand, slot together well to save on space, and they lead to the ends of the messages having characteristic shapes that wouldn’t be likely to be seen if the eyes were meant to be read one line at a time. The line endings force the user to read two rows of eyes at a time, and the overhang at the end naturally leads to triangles of eyes fitting the pattern. If you look at just the East 1 and East 2 messages, for example, you can see the two distinct patterns possible at the end of each message that are naturally explained by having triangles of eyes that alternate facing up and down. All messages having the number of eyes divisible by 3 is also a large hint, but these line endings make it clear that the trigrams are triangles.
+  
+
+However, given triangular configurations of eyes, the reading order becomes much more complicated. These are the only observations/assumptions that can be seen by the reader at this point:
+* There are five eye directions, and the center one is either the min or max value
+* There are three eyes per symbol, and they are arranged in alternating triangles
+The claim is that by excluding some values from the full set of 125 options, we can make the order of the eye directions and the reading order uniquely determined, which offers a massive hint that the reader is going in the right direction.
+
+
+The simplest way to exclude values would be to choose some modulus M less than 125, so that the only values that occur are those between 0 and M - 1. This M - 1 value is important, being the maximum value that occurs. If an encoding method is chosen that leads to a nearly uniform distribution over the values, then there would be a clear cutoff at this point that would be very visible to the reader if they were counting trigrams with a given reading order. Let’s say this maximum value is given by XYZ_5, where X, Y, and Z are base 5 digits (or eye directions), and try to determine the restrictions to this value which would allow someone to determine how to read the encoded message correctly.
+
+
+First, imagine you know the reading order, and consider the symbol order. The pieces of information that need to be determined for this are:
+* Is the center eye the minimum (0) or maximum (4) value?
+* Which direction is used for 1?
+* Which direction is used for 2?
+* Which direction is used for 3?
+The direction used for 4 (or 0) can be determined by elimination, knowing the other information. We don’t have any assumptions about the directions, other than that the center eye seems significant somehow.
+
+
+        First, consider that the first piece of information, what the center eye value is, is determined automatically if any one of X, Y, or Z is not 4. Say X is not 4. Then if the center eye occurs in the first place value, then the center eye represents 0, and otherwise, the center eye represents 4. For Y or Z not being 4 to give the information, you need to look at trigrams where X (and/or Y) are equal to 4, and then see what values occur for Y or Z, and the same logic follows.
+
+
+        If any of X, Y, or Z is 0 or 4, then that place value does not contribute meaningful information toward the other three pieces of info needed (which direction is used for 1, 2, or 3). This is because either all values occur or only the lowest value occurs, which doesn’t give us any information about the middle values. Additionally, each place value can only tell us one piece of information, so if X = Y, or Y = Z, or Z = X, then we won’t get all the information needed to determine the values for the different directions. As a result, we can conclude that the numbers X, Y, and Z must be 1, 2, and 3 in some order.
+
+
+There are 6 permutations of these three numbers, and reading them out in base 5 gives:
+* 123_5 = 38
+* 132_5 = 42
+* 213_5 = 58
+* 231_5 = 66
+* 312_5 = 82
+* 321_5 = 86
+
+
+These maximum values correspond to moduli of M = 39, 43, 59, 67, 83, or 87.
+
+
+        Additionally, using a modulus like this, the reading order can be determined. Since the highest place value, X, is 1, 2, or 3, you can look for all the positions in each triangle where at least one of the directions never occurs, and this will tell you the position of the highest place value for each triangle direction.If the values that don’t occur differs for the upside-down triangle, then that tells you that the eyes have been rotated or reflected, and you can determine the transformation as well (though for the actual eye messages, the eye directions haven’t been rotated or reflected, the reading order is just as if it has been rotated 180 degrees). Once you know the highest place value, you can look at the restricted set where the highest place value is at its maximum, and then look at the values that occur for the other two eyes in the trigram. One of them will have a value that never occurs, and that will tell you the remaining two place values.
+  
+
+
+
+        This can be equivalently expressed by looking at the distribution of base 5 values assuming a given reading order, and seeing that there is exactly one reading order where the values are all contiguous from 0 to M - 1. All of the above methods rely on the message lengths being long enough that not seeing any occurrences of a given trigram value would be conspicuous. There are 125 possible values, so if the message consists of random, independent, identically uniformly distributed trigram values, the probability of seeing only M values out of 125 possible, in a message of length N is (M/125)^N, which with N = 1036 for the eye messages is vanishingly small, about 10^-185.
+
+
+Seeing a signal this strong is a great indication to the puzzle solver that they are going in the right direction. Seeing the values being contiguous is an even better hint that it wasn’t a mistake and was specifically designed that way (even given that 83 values occur out of 125 possible, if those values were chosen randomly, the probability of them being the special range 0-82 is about 10^-33, so seeing a contiguous block of values is also a very strong piece of evidence toward the reading order being correct).
+
+
+More explicitly, to determine the reading order for the actual eyes, we can see that the most significant place values (labeled 1 and 4 in the above image) never have any left facing eyes, and the center eye does occur. These are the counts:
+        Center: 317
+Up: 312
+Right: 310
+Down: 97
+Left: 0
+
+
+This tells us that the center eye has the value 0 and tells us that the left facing eye must be the maximum value of 4. We also see a much lower count for the downward facing eye, which is a good hint that it’s the second-highest value. Then, we can look at all combinations of two eyes, and find that when the first eye is down, the second eye can only be center or up. Here are the counts:
+Center center: 58
+Center up: 68
+Center right: 67
+Center down: 63
+Center left: 61
+Up center: 60
+Up up: 62
+Up right: 41
+Up down: 72
+Up left: 77
+Right center: 51
+Right up: 53
+Right right: 86
+Right down: 69
+Right left: 51
+Down center: 61
+Down up: 36
+Down right: 0
+Down down: 0
+Down left: 0
+
+
+This confirms that left is the highest value of 4, and down is the second-highest value of 3. Since center is 0, and up is the only other value that occurs when down is first, this also tells us that up is 1, which by elimination tells us that right is 2, and all the direction values are determined. We can also look at the last eye in each trigram that starts with Down up to verify: 
+        Down up center: 15
+Down up up: 14
+Down up right: 7
+Down up down: 0
+Down up left: 0
+
+
+This order could also be found by datamining and assuming the order given in the game’s code is correct, but I like to think that this was specifically chosen to be determinable without datamining. For what it’s worth, the reading order is not able to be determined by datamining, only the eye direction values. I think the order is also reasonable, with 0 at the center and then increasing clockwise starting facing upward (though honestly, coming from a math background, increasing counterclockwise seems just as plausible a priori).
+
+
+        The reading order and eye direction order can both be determined by having one of the 6 above moduli, though, so the question still remains, why 83 rather than one of the other 5 possibilities that would offer the same properties in making the reading order and eye direction order uniquely determinable without datamining (M = 39, 43, 59, 67, 87)?
+
+
+        For one thing, we know that 83 is prime, and I think this is a good hint, because prime moduli are useful for cryptography. There are other primes, though: 43, 59, and 67. 83 is the highest prime here, which could be a good choice, as a higher modulus makes the puzzle more cryptographically secure. Despite 87 being higher, not being prime could open it up to vulnerabilities relating to the factors of 87 (3 and 29). There are many, many options for encrypting a message into values modulo some prime number, though, and we haven’t determined the encryption algorithm used yet. Until we do, we won’t really know why 83 was chosen, though we certainly have other ideas that may or may not be hints.
+
+
+        Some other potential hints around 83:
+* The number of quadratic residues mod 83 is 42, and the 34 orb ending references The Hitchhiker’s Guide to the Galaxy. Quadratic residues could be related to the diamond hint because they both involve squares, maybe. We haven’t tried many encryption methods involving quadratic residues or quadratic-related maps.
+* The water biome inside the diamond-shaped region of magical temple in NG+ is located at chunk coordinates of (60, 22), when measured from both the gourd room (in-engine origin) and the notch cut out of the lava lake (reasonable visual origin if you weren’t datamining). 60 + 22 = 82, the max value of trigrams, and 60 and 22 are both primitive roots mod 83. Since there are no doubled trigrams, taking differences  gives values from 1-82 mod 83, which looks like the output of powers of a primitive root. We have tried some encryption methods involving primitive roots, and haven’t gotten any results, but there are so many options that we haven’t been able to rule it out either.
+* There are 3 in-game alphabets of glyphs (uppercase, lowercase, and a squished version like small caps) of 26 letters, and some additional variants that occur. Depending on which ones you count, these could add up to somewhere near 83, which might be a hint that the base alphabet has 3-4 copies of each letter. But it’s not obvious which ones to count, and which ones to exclude, and it’s unknown whether the alphabet should also contain numbers, punctuation, spaces, or accented characters. Also, finding the base alphabet still doesn’t really tell us much about the encryption method.
+* Kolmi’s health is divisible by 83 at one orb, I guess?
+* The QR code noise somehow breaks down into a repeating section that has 83 rows? Though I’m not sure of the details
+* The blood pool in the meditation cube is 83 pixels wide and 26 pixels deep, and the color of blood is #830000 (though I know hex 83 isn't the same as decimal 83)
+
+
+It seems essentially certain that the trigram reading order is correct, based on how absurdly unlikely it would be for it to happen by chance (as always, feel free to try other interpretations, but this is by far the biggest lead we have). Most things beyond that are still mostly speculation at this point. This was meant to be a perspective on the process one would follow to end up choosing mod 83 for a puzzle like this.
+
+
+Somehow after all this time we still don't know why this puzzle produces 83 distinct ciphertext symbols.
+
+
+
+
+Here is a gif made by Crabmaster showing the trigram values in the upward and downward orientations.

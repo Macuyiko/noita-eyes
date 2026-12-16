@@ -1,0 +1,434 @@
+The Eye Puzzle | Noita | Unsolved Puzzles (https://unsolved-puzzles.github.io/unsolved-puzzles/noita/eye-puzzle.html)
+citeturn165search0 [wordlim: 200] Crawled: 5 days ago; Source: Lymm Derived from GAK/deck cipher framework ... The Unsolved Noita Eye Mystery: An Update Progress update featuring breakthroughs by Lymm, Gonzo, and Chillie.
+
+Source: Toboter Mathematically proven
+
+Tentative
+
+### Eye directions as wheel-reading instructions
+
+Recent theory: eyes aren't encoded triplets but directions for reading a wheel/disc cipher. Eye looking left = read wheel center-to-left. Straight eyes indicate special operations (rotation?). Produced 891 bits from East 1 message. Reddit thread
+
+Source: u/vollmondum Unverified, novel approach
+
+#### Pattern Analysis
+
+Confirmed
+
+### Messages share sections (alignments)
+
+Groups of characters appear at the same position across different messages, particularly near the beginning. The first character differs between all messages, suggesting numbered entries (1., 2., 3., etc). Shared sections indicate identical plaintext passages.
+
+Source: Lymm Confirmed across all 9 messages
+
+Confirmed
+
+### No double trigrams exist
+
+The same trigram never appears twice in a row in any message. In a deck cipher, this is automatic: each plaintext letter shuffles the deck, so the top card always changes. The no-doubles property constrains the cipher to mechanisms where the state transition is never the identity.
+
+Source: Pyry, Lymm Verified across all messages
+
+Confirmed
+
+### Isomorphs (Lymm's Patterns) found
+
+Gap patterns between repeated characters match across messages at different positions. These isomorphs can form when the same word/phrase occurs at different locations. Indicates the cipher key is consistent across all messages.
+
+Source: Lymm, CodeWarrior0 Multiple instances documented
+
+Debunked
+
+### Odd/even trigram frequency differs
+
+Splitting ciphertext into odd- and even-positioned trigram values and comparing frequency distributions shows no significant difference (Monte Carlo p=0.539, 13k trials). With only ~6 samples per bin across 83 symbols, the apparent variation is noise.
+
+Source: u/Alien-Fox-4 Debunked via Monte Carlo (p=0.539)
+
+Confirmed
+
+### Ciphertext distance-4 repeats at 2x expected rate
+
+Trigram values repeat at a gap of exactly 4 at nearly double the expected rate (z=4.04, p<0.001), suggesting a structural cycle of period 4 in the cipher.
+
+Source: CodeWarrior0 Statistically confirmed (z=4.04)
+
+#### Cipher Classification
+
+Confirmed
+
+### Cipher is polyalphabetic
+
+Flat frequency distribution proves it's not a simple substitution cipher. Each ciphertext character depends on something beyond just the plaintext character. The cipher has hidden internal states far exceeding 83, with the state space likely being S₈₃ (all permutations of 83 symbols).
+
+Source: Toboter, CodeWarrior0, Lymm Confirmed via frequency analysis
+
+Confirmed
+
+### Hidden states far exceed 83
+
+The cipher's internal state space is not just 83 values. In a deck cipher model (GAK with S83), the hidden state is the order of 82 unseen cards beneath the top card, giving 82! possible hidden states. This "delayed hidden state effect" explains how messages with different first characters can share subsequent sections.
+
+Source: Lymm Derived from GAK/deck cipher framework
+
+Confirmed
+
+### Chaining conflicts observed
+
+Alphabet chaining on isomorphs produces conflicts (commutativity conflicts, order conflicts, arrow overlaps) that are impossible in cyclic-group ciphers (CTAK). This rules out all classical ciphertext-autokey mechanisms, including Alberti, and requires a non-commutative group.
+
+Source: Lymm Confirmed via chaining graph analysis
+
+Confirmed
+
+### Isomorphic cipher hierarchy classified
+
+All ciphers producing isomorphs form a strict hierarchy: CTAK < GCTAK < GAK < Perfectly Isomorphic. CTAK (cyclic) is ruled out by chaining conflicts. GCTAK is ruled out because 83 is prime (the only group of order 83 is cyclic). The cipher must be at least GAK-class.
+
+Source: Lymm Mathematically proven
+
+Confirmed
+
+### S₈₃ is likely the only viable transitive group for GAK
+
+Because 83 is prime, only 6 transitive permutation groups act on 83 symbols. Cyclic and dihedral were ruled out by Lymm. The remaining groups (AGL subgroups and A₈₃) have not been definitively ruled out because the actual cipher mechanism is unknown. S₈₃ is the consensus expectation: both S₈₃ and A₈₃ contain ~10¹²³ permutations and are equally intractable.
+
+Source: Lymm 6-group enumeration
+
+Debunked
+
+### Autokey Alberti cipher model
+
+Pyry's original demonstration used an autokey Alberti cipher to show how isomorphs could arise. However, alphabet chaining reveals chaining conflicts in the eye data that are impossible for any cyclic-group cipher (including Alberti). The Alberti model was an important stepping stone but is now ruled out.
+
+Source: Pyry (original), Lymm (disproof) Ruled out by chaining conflicts
+
+Debunked
+
+### Simple substitution cipher
+
+Flat character distribution across all messages eliminates any form of monoalphabetic substitution. Period analysis confirms it's not periodic either. The cipher is significantly more complex.
+
+Source: Toboter, CodeWarrior0 Exhaustively tested
+
+Defektu · November 2024†docs.google.com】 Lymm's Binoculars (Eye Finder) Web tool to find eye message spawn locations in your world seed. Lymm · September 2024 Eye Gap Difference Interactive visualization of gap differences between eye message isomorphs. Salty Outcome · August 2024 Eye Frequency Groups Frequency grouping analysis tool for eye message symbols. Salty Outcome · May 2024 Eye Diffs Visualiser Visual comparison tool for differences between eye messages. Defektu · April 2024 Eye Analysis Webtool Interactive web-based analysis tool for eye message data. tomster12 · April 2024
+
+📋
+
+### Wikis
+
+Eye Messages Wiki Comprehensive wiki covering isomorphic cipher hierarchy, GAK/deck ciphers, chaining conflicts, transitivity restriction, and all key concepts. Lymm · November 2025
+
+💬
+
+### Community & Media
+
+The Unsolved Noita Eye Mystery: An Update Progress update featuring breakthroughs by Lymm, Gonzo, and Chillie. FuryForged · February 2024 We need help solving Noita's biggest mystery! The biggest unsolved mystery in Noita, and a call for the community to work together to crack it. FuryForged · March 2021
+
+## Pyry's Conditions
+
+Any proposed theory must explain ALL of the following observations. These are the community's litmus test for viable cipher candidates.
+
+1
+
+### Random (flat) letter distribution
+
+The frequency of each symbol across messages is approximately uniform, eliminating simple substitution ciphers.
+
+2
+
+### Unbroken set of values 0-82
+
+The orthodox reading order uses exactly 83 consecutive values with no gaps from the 125 possible. No other reading order achieves this.
+
+3
+
+### Shared sections (alignments) between messages
+
+Identical character sequences appear at the same positions across different messages, implying shared plaintext with the same key/cipher.
+
+4
+
+### Isomorphs (Lymm's Patterns)
+
+Gap patterns between repeated characters are consistent across messages. This constrains the cipher to specific classes of polyalphabetic systems.
+
+5
+
+### Shared sections after varying first character
+
+Despite different first characters (message numbering), subsequent shared sections still align. The cipher's state must reset or be independent of the first character.
+
+6
+
+### Isomorphs with slightly differing composition
+
+Some isomorphs share the same pattern structure but use different actual symbol values, implying position-dependent encoding.
+
+7
+
+### First trigram differs but second is shared
+
+The first character in each message is unique (message number), but the second character can be the same across messages. The cipher must allow this.
+
+8
+
+### Complete absence of double trigrams
+
+The same trigram never appears twice consecutively in any message, though identical trigrams can appear at adjacent positions in different messages.
+
+9
+
+### Non-shared isomorphs have unique sequences
+
+All isomorphs that aren't part of shared sections have different trigram sequences and never share the same trigram value at the same relative position.--------------------------------------------------------------------------------
+Eye Messages - The Noita Wiki (https://noita.wiki.gg/wiki/Eye_puzzle)
+citeturn165search1 [wordlim: 200] Crawled: 4 weeks ago; ### Alignments and Lymm's Patterns ...   * Based on 9, the cipher has no fewer than 20 internal states and statistically probably at least around 88, so it is likely 83 internal states which is in line with ciphertext dependency.
+
+## Further Observations
+
+All nine messages in ASCII+32 demonstrating alignments and gap patterns
+
+For sake of legibility all nine messages can be converted into ASCII+32 as shown in the Alignments and Gap Patterns image. Trigrams written this way in ASCII+32 will be referred to as letters for the remainder of this section. The order of messages in this image is East 1, West 1, East 2, West 2, East 3, West 3, East 4, West 4, East 5.
+
+### Alignments and Lymm's Patterns
+
+Lymm's Eye Message Alignments and Gap Patterns document contains a color-coded image illustrating both the alignments of ciphertext and gap patterns found throughout the messages. Alignments represent groups of letters that are the in the same position between messages. Alignments are also referred to as shared sections. It should be noted that these alignments are only found towards the front of each message which lends evidence that these could be shared plaintext between messages. It is also notable that the first letter in each message is different. It is then reasonable to assume each message is an entry in a numbered list and begins with: 1. ,2. , etc. The plaintext for this and each shared section remains to be determined, however, and should be considered speculation until a solution is found.
+
+Lymm's Patterns, also known as Gap Patterns, are patterns in gaps between the same letters in each message. In cryptography these are referred to as isomorphs. Isomorphs can form in certain encoding methods when the same or similar word or phrase occurs at different positions. Identifying isomorphs is an important tool that can be used to determine what kind of cipher the eye messages use.
+
+CodeWarrior0 has documented Isomorphism in Classical Ciphers in case you would like to learn more about this subject.
+
+Pyry has constructed a demonstration of isomorphs using an autokey Alberti cipher on English plaintext where the rings rotate by an amount that depends on the previous plaintext character.
+
+Demonstration of isomorphs.
+
+The three ciphertext snippets are corresponding isomorphs with the pattern a.....ba.b. They have identical plaintexts, but note that the plaintext does not have the pattern a.....ba.b. Note also that the plaintext does not neatly conform to word boundaries.
+
+### Pyry's Conditions
+
+Due to all the evidence against this 0-82 letter set occurring naturally users Pyry and Toboter have set forth these conditions for theories that deviate from trigrams read in the orthodox manner.
+
+Any proposed alternate theory must be able to explain the following observations:
+
+  1. The random letter distribution.
+  2. The unbroken set of 0-82 letters.
+  3. The alignments/shared sections.
+  4. Lymm's patterns/isomorphs.
+  5. The existence of shared sections after the varying first character.
+  6. The existence of isomorphs with slightly differing composition.
+  7. The first trigram which differs between all messages, bust still allows the second trigram to be the same across all messages.
+  8. The complete absence of double trigrams (the same trigram twice in a row). Notably the same trigrams can appear at adjacent positions in different messages.
+  9. All isomorphs that aren’t part of shared sections have different trigram sequences, and also never share the same trigram value at the same relative position.
+
+### Example Coordinates
+
+Seed
+---
+1249563923
+East Messages  | West Messages
+--- | ---
+1  | X: 22064 Y: -6079  | X: -49616 Y: -6079
+2  | X: 52272 Y: 14400  | X: -19408 Y: 14400
+3  | X: 52784 Y: -5055  | X: -18896 Y: -5055
+4  | X: 52784 Y: 6208  | X: -18896 Y: 6208
+5  | X: 36400 Y: 2624  | 
+
+Example spawn locations of eye messages in a given world.
+
+### Finding the Eye Messages in Your World
+
+If you're trying to find the eye messages in your current seed, Lymm created this handy python script. Additionally, Chillie has turned it into a handy web tool for ease-of-use.
+
+Pyry constructed the below image to demonstrate where the messages are able to spawn.
+
+The left image is the biome map used for the New Game game mode. The right image demonstrates where the eye glyphs are able to spawn. The white pixels indicate it is possible to spawn based on the background condition.
+
+## Current Progress
+
+  * Progress Document - Most of the community's progress on decoding the messages has been documented here.
+  * Emerald Tablet Document - An index of documents pertaining to Eye Messages, Cauldron Room, and other mysteries.--------------------------------------------------------------------------------
+Data - Lymm37/eye-messages GitHub Wiki (https://github-wiki-see.page/m/Lymm37/eye-messages/wiki/Data)
+citeturn165search2 [wordlim: 200] Crawled: 10 months ago; # Data - Lymm37/eye-messages GitHub Wiki ... b2;G1jqG.n 9aKb`Fq78RY>gk:dVYXRgi.5(@:_%E3KbOUBb7i? ... It's available in spreadsheet form as numbers here: Noita Eye Data.
+>,AY<-`KP
+    pb%P^-k=8]Jfb^@.q(/n"=-Q!=+>Tq53 9:V4.5fOLPJ3P-O3QL:[m`Ko<h`!>i7c&A9`qdN1D-15d-)NcYB^r/*i^"+ahEL*Kd^)B2
+    Db%P^-k=8]Jfb^@.q(/n"=-Q!elT)Pbp6`YHQn#0X3OHp&-`=Q`_&Q?-0*M8:m*\q]BVf5/$bmJE>6 +IhY47YaI72hJ%#:n(%VMm9`]0LVS4_9+:MU\FB
+    lb%QkVeN@!J\:PRp@8W]O,5,QVB9D/XW4)(^-r)L=\UrJp%Kg#pmOnB9^2*Q^`Tq+b^-O1Tf:7@?`7C@R&!9(EOK:ladp1'M_.U_\0
+    _b%QkV"\=HnO\kcg\"a'O.Mj[Ip-\-q6CRHG"[P?l"pk!Xc+5(HaMkWG\J-#6Y"&Z)f!ZX_d9o'43`"bi>g0,>aE4-6_2N`[Iqr6nDO1$&1%Do_!`e/K$ZX?.`Z2Lne! N4gi9C(8
+    Bb%QkV7j+-<:3PcYE\B<j*1@+23K3qJ$^)NQ@SlZ$KO1co5@L0>E:<IdYBS*ef(&NK2GOK/-A>C^E E%FWE-H9)5+`%oJd+g+P#c]H6.CR]G+"bQSU1iDkjV8>Vf
+    ;b%QkV"\=H"W)/[2d#D%OmLF!2<l$B\_Zp1VokPVW3^`.OSfk%+OMZdeo9FMiOdRBMn:oY$X6\2kK\[c_JQAHaom'#:^?n:YeH$7:-cJFh+Ga\9&pbdm[n3
+    mb%QkV"\=H"W)/[2d#D%O\5p!hW0rCY3!b2;G1jqG.n 9aKb`Fq78RY>gk:dVYXRgi.5(@:_%E3KbOUBb7i?VFmc+_o&65Sej5%1cE=5\.rL>$4JC!?VN4H>
+    Ab%QkV"\=H"W)/[2d#D%OA5[L2<l[B\_o;,V%QPVWT^he*Y6ZPcU'B@>?3:(BN'>gWBkV)&\%79MJp9,6l4S^5H)I*Li(Afi&?5h%H]SJb`j]9_J8I
+
+Of course, this data is available in plenty of other places.
+
+It's available in spreadsheet form as numbers here: Noita Eye Data. The "Interleaved Trigrams" tab has each trigram's base 5 digit in a cell, and the "Trigrams Base 10" tab has each trigram number in a cell.
+
+The data is also available directly as a comma-separated list of numbers in the Isomorph Viewer by Tomster12, which is a tool that lets you see isomorphs in ciphertext you input (not just the eyes).--------------------------------------------------------------------------------
+The Cessation Cipher Quest - The Noita Wiki (https://noita.wiki.gg/wiki/The_Cessation_Cipher_Quest)
+citeturn165search3 [wordlim: 200] Crawled: last month; After unlocking the Cessation spell, players can take an additional step to uncover a hidden cipher embedded within Noita’s world.
+
+# The Cessation Cipher Quest
+
+Jump to navigation Jump to search
+
+This page includes major gameplay spoilers or secrets. Tread carefully.
+
+After unlocking the Cessation spell, players can take an additional step to uncover a hidden cipher embedded within Noita’s world. This step is optional for gameplay but serves as a gateway to deeper secrets within the game. The cipher itself is generally called the Cessation Cipher, but it and the associated quest is also colloquially referred to as Mr. Olli's Wild Ride.
+
+## Step 1 : Clues from Cessation
+
+Upon casting Cessation with a long lifetime using for example an Increase Lifetime (or a Reduce Lifetime to make it last indefinitely, though this also softlocks the game), a message appears that states:
+
+The Gods cannot find you...
+
+A longer duration of cessation reveals another message:
+
+The Gods are looking for you As luminosity increases, the secret will reveal itself. 3 20 -33
+
+These numbers correspond to in-game settings related to brightness, contrast, and gamma.
+
+  * Equip the Cessation spell.
+  * Modify its duration using Increase Lifetime spell modifiers, or alternatively, softlock your game by setting the duration to a negative value.
+  * Cast the spell and observe the on-screen numbers.
+
+
+## Step 2 : Changing In-Game Settings
+
+Adjusting Noita’s In-Game Settings:
+
+  * Open Noita's settings menu.
+  * Adjust the following values to match the ones revealed by Cessation:
+    * Brightness: `3`
+    * Contrast: `20`
+    * Gamma: `-33`
+  * These values force the game to display faint background details that are otherwise hidden.
+
+## Step 3 : Revealing the Ciphers
+
+If you return with these settings to the locations in the Advanced Guide: Cessation Quest you'll now see a collection of ciphers in the background. Then there is one extra hidden on the Achievement Pillar unlocked via the Henkevä potu Potion Rain achievement.
+--------------------------------------------------------------------------------
+Game Lore - The Noita Wiki (https://noita.wiki.gg/wiki/Glyph)
+citeturn165search4 [wordlim: 200] Crawled: last month; The glowing red glyphs that are revealed are a Finnish cipher-text. ... ↑ In previous versions of Noita, the message had blank spaces where the number symbols should have been.
+
+# Game Lore
+
+(Redirected from Glyph)
+
+Jump to navigation Jump to search
+
+This page contains major spoilers surrounding the lore of Noita.
+
+The world of Noita is filled with secrets and Game Lore that you and other aspiring wizard researchers can discover. There are still unsolved secrets within Noita.
+
+## Creation Lore (Orb Room Glyphs)
+
+Scattered throughout the world in Orb Rooms, the story of Noita can be translated and pieced together from a series of glyphs, which can be uncovered by pouring various substances in various orders into the various basins of water found in the aforementioned Orb Rooms.
+
+The glowing red glyphs that are revealed are a Finnish cipher-text.
+
+The story is also told in pictographs, in the starry cutscene presented when you boot up Noita for the very first time.
+
+### Cipher Key
+
+The orb room glyphs can be translated using this key to map each glyph to a Finnish character.
+
+### Translation
+
+Below is a table containing the location of each glyph, the text from the Stone Tablet associated with the orb room, the material required for each basin (derived from hints on the Stone Tablets), the original glyphs, the deciphered Finnish, and an English translation. --------------------------------------------------------------------------------
+Noita's Eye Messages in One Evening: 7 of the 9 Known Rules, and the Conclusion I Had to Take Back - Coder Legion (https://coderlegion.com/30941/noitas-eye-messages-in-one-evening-7-of-the-9-known-rules-and-the-conclusion-had-to-take-back)
+citeturn165search5 [wordlim: 200] Crawled: 3 weeks ago;   * "The Eye Puzzle," Unsolved Puzzles (community tracker): the sections "What We Know," "Pattern Analysis," "Theories (Ranked)," "Pyry's Conditions," and the findings "Isomorphs (Lymm's Patterns) found," "No double trigrams exist," "Hidden states far exceed 83," "Autokey Alberti cipher model" and "Ciphertext distance-4 repeats at 2x expected rate." https://unsolved-puzzles.github.io/unsolved-puzzles/noita/eye-puzzle.html (read September 26, 2026)
+### What an evening can't do
+
+I did not test conditions 5 or 9. Nothing above is new, either. Every property is on the tracker with names attached:
+
+  * Toboter for the reading order;
+  * Lymm for the isomorphs and much of the deck-cipher reasoning;
+  * Pyry for the conditions, and for an early autokey model that showed how isomorphs could arise (the tracker now lists it as ruled out);
+  * CodeWarrior0 for finding trigram values repeating at a gap of four at nearly double the expected rate.
+
+The tracker also says the developers have confirmed that the messages hold a real message. I couldn't find the confirmation itself, so that claim stays the tracker's.
+
+This site has written separately about claimed decipherments of undeciphered scripts. This is not one. It is one inference, and the test that failed it.
+
+That test was a shuffle. Every count above ran twice, once on the messages and once on the same messages scrambled, and the scrambled run is what gives the first number its meaning. --------------------------------------------------------------------------------
+Eye Messages discovery(?) :: Noita General Discussions (https://steamcommunity.com/app/881100/discussions/0/4700161534027181070/)
+citeturn165search6 [wordlim: 200] Published: 2.0 years ago; Crawled: last month; simplesmiler Image: has Noita ... After Lymm discovered isomorphs and codewarrior0 identified what they are and uncovered an old school attack called alphabet chaining, we have been more or less stuck because the attack did not work on the eyes and nobody could explain why. Most common theories were that either cipher does not produce perfect isomorphs every time, or that plaintext or ciphertext are corrupted in a way that does not divert the cipher state that much.
+Last edited by Perseus; Nov 22, 2024 @ 1:42am
+
+#12
+
+simplesmiler Image: has Noita
+
+Aug 2, 2025 @ 3:52am 
+
+ ImageReport this post
+
+Hey Perseus, hopefully you are still around, and me writing this is not in vain. I am an active member of Noita discord, and can update you on recent developments.
+I recently made the same observation, that letters from shared sections do not appear in prior non-shared sections. At first glance, your inference that it means that cipher "key" changes seems a bit hasty, but... allow me a quick detour first.
+After Lymm discovered isomorphs and codewarrior0 identified what they are and uncovered an old school attack called alphabet chaining, we have been more or less stuck because the attack did not work on the eyes and nobody could explain why. Most common theories were that either cipher does not produce perfect isomorphs every time, or that plaintext or ciphertext are corrupted in a way that does not divert the cipher state that much.
+--------------------------------------------------------------------------------
+Noita Alphabet Translator: Latin to Noita Glyphs and Back With Full Chart | nrtechstudio.com (https://nrtechstudio.com/tools/alphabet-noita/)
+citeturn165search7 [wordlim: 200] Crawled: last week; Translate Latin text into the documented Noita glyph scripts and read the glyphs back, with the complete common-glyph and orb-room charts, a per-character breakdown of every result, and a copyable token form of the output. ... The Eye Messages found in the parallel worlds are a separate, still unsolved cipher with different symbols and statistics, and no confirmed alphabet exists for them.
+--------------------------------------------------------------------------------
+GitHub - greystorm101/NoitaEyeCipherTools · GitHub (https://github.com/greystorm101/NoitaEyeCipherTools)
+citeturn165search8 [wordlim: 200] Crawled: 2 months ago; The purpose of this repo is to provide tools to analyse and visualize the statistical data of the eye glyph cipher found in the game Noita.
+--------------------------------------------------------------------------------
+Nine messages written in eyes, hidden in a game. Their structure is m… (quest-noita-eye-messages) — Schelling Add Forward (https://schellingaf.com/spaces/quest-noita-eye-messages)
+citeturn165search9 [wordlim: 200] Published: last month; Crawled: today; It shows no licence and claims no solution: https://github.com/Azertinv/noita_eyes_cipher
+--------------------------------------------------------------------------------
+Neues zu den Noita-Kryptogrammen – Cipherbrain (https://scienceblogs.de/klausis-krypto-kolumne/2022/12/21/neues-zu-den-noita-kryptogrammen/)
+citeturn165search10 [wordlim: 200] Published: 3.9 years ago; Crawled: 3 months ago; Letztes Jahr habe ich über neun verschlüsselte Nachrichten aus dem Computerspiel Noita berichtet.
+--------------------------------------------------------------------------------
+Modding: Useful Tools - The Noita Wiki (https://noita.wiki.gg/wiki/Modding%3A_Useful_Tools)
+citeturn165search11 [wordlim: 200] Crawled: last month;   * https://github.com/Glooore/noita-gif-generator ...   * https://www.lightbourn.net/games/Noita/editor.html
+--------------------------------------------------------------------------------
+Have a pesky spell you just can't find? Curious about the layout of your map? Well, you might like Lymm's new seed viewing tool! (https://www.reddit.com/r/noita/comments/1rj95im/have_a_pesky_spell_you_just_cant_find_curious/)
+citeturn165reddit12 [wordlim: 200] Published: 8 months ago; It was just recently released, and I've had a blast just exploring how much it peels back Noita's world gen to see how it works. ...     Last I checked there are a few edge cases still being discovered, but it shouldn't be more than the occasional wrong spell, so if something is notably wrong with the spells again Lymm would probably be interested in the bug report.
+--------------------------------------------------------------------------------
+Lemunymicon: (https://xeno.cx/numotechnics/ncove/lemunymicon.pdf)
+citeturn165search13 [wordlim: 200] Published: 3.0 years ago; First and Fourth Cipher.
+--------------------------------------------------------------------------------
+CrypTool_Lab_F19 (https://people-ece.vse.gmu.edu/coursewebpages/ECE/ECE646/F19/lab/Lab_1_F19.pdf)
+citeturn165search14 [wordlim: 200] Published: 5 months ago; NAMTO RHOED EEERI HERNO EFESO DULWR T ... Below please find 6 ciphertexts of different messages encrypted using the following 6 classical 
+ciphers available in CrypTool: Caesar (shift cipher with k=3), Vigenere, Hill (with d=3), Affine,
+--------------------------------------------------------------------------------
+Solving an Alchemical Cipher in a Shared Notebook of John and Arthur Dee (https://richardbean.id.au/papers/2-1.pdf)
+citeturn165search15 [wordlim: 200] Published: 11 months ago; Table 2: Observed cipher / plain / key combina- ... the plaintext, while no plaintext letter can map to ... If the spacing of words in the encrypted cipher- ... horuuod any fgsebxi liybse rggenﬂs=
+--------------------------------------------------------------------------------
+Several Machine Ciphers (https://incoherency.co.uk/interest/several-machine-ciphers.pdf)
+citeturn165search16 [wordlim: 200] Published: 7 months ago; HXIRV  | MKHQL  | DWBUI  | QIXMD  | HLYAJ  | WXJOQ  | OFVZU  | ES-FS  | NPIYY ... LHQ-N  | HVBPI  | YLKIJ  | LPJNX  | CDTQB  | RUFRU  | MNIHI  | OOJNW  | RXYVN ... A grayscale photo of a hand‑drawn/handwritten grid chart on graph paper with many uppercase letters arranged in rows and columns, numbered axes and bracketed groupings—appears to be a cipher/letter table or puzzle with rows of letters and column numbers.
+--------------------------------------------------------------------------------
+Noname manuscript No. (https://orbilu.uni.lu/bitstream/10993/35375/1/tks_final.pdf)
+citeturn165search17 [wordlim: 200] Published: 8.6 years ago; of block cipher by allowing an (eventually public) additional parameter t ∈T ... Let us ﬁx a block cipher E with key space K and message space {0, 1}n and a
+--------------------------------------------------------------------------------
+Proceedings of the (https://www.cs.helsinki.fi/u/ttonteri/pub/witmse2015proceedings.pdf)
+citeturn165search18 [wordlim: 200] Published: 8 months ago; no information about X1X2... without the knowledge of ... The running-key cipher (1) is called the one-time pad ... bility, the ciphered text belongs to the ﬁrst subset, whose
+--------------------------------------------------------------------------------
+The Noita Particle Accelerator™ (https://www.reddit.com/r/noita/comments/1va6gsg/the_noita_particle_accelerator/)
+citeturn165reddit19 [wordlim: 200] Published: 3 months ago;     I just wish, for the sake of new and old players alike, people would post a screenshot of the wand and a note if it’s vanilla or modded noita.
+--------------------------------------------------------------------------------
+Designing a calculator (https://www.reddit.com/r/noita/comments/1wvi38m/designing_a_calculator/)
+citeturn165reddit20 [wordlim: 200] Published: last month; While the calculator itself isn't especially impressive, due to the new exploit allowing for AC removal with quantum split ( https://www.reddit.com/r/noita/comments/1w7zlpy/a\_very\_useful\_bug/, or the more detailed thread at https://discord.com/channels/453998283174576133/1545691361334788178/1545691361334788178 ), this is now theoretically possible to build this in vanilla (and I in fact already have a run where I've made wands with enough capacity to make it), and so I do plan to make a calculator entirely in vanilla Noita eventually.
+--------------------------------------------------------------------------------
+Xdod's Attack "Wisp" Generator (https://www.reddit.com/r/noita/comments/1bvvu27)
+citeturn165reddit21 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.5 years ago; https://cdn.discordapp.com/attachments/1225520154520064020/1225521506193379378/noita-20240404-210254-567804356-00622115.gif?
+--------------------------------------------------------------------------------
+How do I record noita? (https://www.reddit.com/r/noita/comments/1jv3afv)
+citeturn165reddit22 [wordlim: 200] Published: 1.6 years ago; Crawled: 1.6 years ago; I’m trying to record some noita footage for a video, but when I try using OBS studio it doesn’t actually record the window, is there a specific recording service I’m supposed to use or something?
+--------------------------------------------------------------------------------
+even the gif maker lagged during this btw (https://www.reddit.com/r/noita/comments/saatt9)
+citeturn165reddit23 [wordlim: 200] Published: 4.8 years ago; Crawled: 4.8 years ago;   There's a built in gif maker in Noita.
+--------------------------------------------------------------------------------
+Enough of this, I need Boomerang modifier and I need it NOW. (https://www.reddit.com/r/noita/comments/11ui2mj)
+citeturn165reddit24 [wordlim: 200] Published: 3.6 years ago; Crawled: 3.6 years ago;         First half of this is the 'generator' bit (trigger on Pinpoint of Light causing it to recast over and over) and also repeat-cast a payload (in this case, bits of floor). ... I've wanted one like it for a while, but thought the number of interactions and funny business when it comes to certain ones were too time-consuming to be created by some kind noita out there.
+--------------------------------------------------------------------------------
+How do you guys record noita?? (https://www.reddit.com/r/noita/comments/10968sl)
+citeturn165reddit25 [wordlim: 200] Published: 3.8 years ago; Crawled: 3.4 years ago; I use OBS and have tried everything, but it just won't record noita, it will record all other games though.
+--------------------------------------------------------------------------------
+Gold out of thin air - 1025900459 (https://www.reddit.com/r/noita/comments/i1dm6p)
+citeturn165reddit26 [wordlim: 200] Published: 6.3 years ago; Crawled: 6.2 years ago; sorry op, am new to noita seeds, what is this and how do i use it? ...   Seed (in any pseudo-random generator) is a number, from which all properties are derived.
+--------------------------------------------------------------------------------
+Any idea what this is? (https://www.reddit.com/r/noita/comments/lehwnk)
+citeturn165reddit27 [wordlim: 200] Published: 5.8 years ago; Crawled: 5.7 years ago; Look it up on noita wiki or search it here.
+

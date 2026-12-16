@@ -1,0 +1,12 @@
+import csv,hashlib,io,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;ROOT=P.parents[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+a=json.loads((P/'audit.json').read_text());assert a['status']=='PASS_FOUR_CALLEE_BYTE_EDGE_AUDIT' and a['damage_cases']==3 and a['report_sha256']==sha(P/'report.json') and a['checker_sha256']==sha(P/'check.py') and a['glyphs_sha256']==sha(P/'glyphs.json')
+ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes();assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N157'
+entry=['N158','Four post-unpacking Eyes helper callees and static directional glyph bitmap reconstruction','OBSERVED','FourEXACTparentdirecttargets61e880/61eaf0/61e5c0/8d8a70/16384cachedbytes/533reachableinstructions213operandfields/nooutside-unknown-cap/38furthercallsUNINSPECTED. Literal5words XOR00c3250eb6c51db5 ADD003163f62062820b thenpre-shift55bits+6fixedborder=>11x7eyescenter/up/right/down/left EXACTconvention. Post-acquisitionmanualsemantics/notblindprediction/32carry-shiftvs64indexagree/allliteralbindings. ParserASCII5rows/0..4selectors/12pixelstep6stagger;blit915770UNINSPECTED/placement-cleanupinterpretationsconditional. SingleASCIItestme_1234_NOTkey. IndependentPE/parentE8/cache-CFGedge-allcalls-strings/6fixtures3damagesPASS/notnormalinstructiondecode-formalsemantics-runtime. N121N157peerUNKNOWNunchanged/localunsignednotoriginalbuildauth/full1036unchanged/no83grouping-cipher-key-language-meaning-solution. AuditSHA256'+sha(P/'audit.json')+'.','experiments/eyes_helper_calls/RESULTS.md','Independent construction evidence or separately bounded composition/placement check if needed; do not treat bitmap obfuscation/constants/debug name as cipher keys, graphics confirmation as authoring-cipher identification, or uninspected calls as absent.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(entry);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins
+ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('Registered N158 literal directional glyph construction; cipher unsolved.')

@@ -1,0 +1,160 @@
+{
+  "base": "experiments/header_rank_sat",
+  "files": [
+    {
+      "name": "encoding.py",
+      "source_sha256": "0408cf78c628ccb119e245d97d443d44c58285b79874ff85ff7fbea21ebfee92",
+      "result_sha256": "52950635b3d041feb917c0b4326af7f4d29a265b91b2672376397a9df666e796",
+      "replacements": [
+        {
+          "old": "atmost(U,cap);clauses.append([Q[0][0]])",
+          "new": "atmost(U,cap)\n    for xs in B:atmost(xs,cap)\n    clauses.append([Q[0][0]])",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "worker.py",
+      "source_sha256": "240918ffce30f0ab4139efbf156f8d43afa8977b80cfd25436d8f94e0ce1f341",
+      "result_sha256": "240918ffce30f0ab4139efbf156f8d43afa8977b80cfd25436d8f94e0ce1f341",
+      "replacements": []
+    },
+    {
+      "name": "process.py",
+      "source_sha256": "33cecd49501ec8eea9b3eb29ea6c911f570777705f26785bb96e0993da9611f5",
+      "result_sha256": "33cecd49501ec8eea9b3eb29ea6c911f570777705f26785bb96e0993da9611f5",
+      "replacements": []
+    },
+    {
+      "name": "hard_smoke.py",
+      "source_sha256": "28c99d83875e54caea2fbcfc0fb0608d22f42dabd2e6a61b24b5df4664b41988",
+      "result_sha256": "28c99d83875e54caea2fbcfc0fb0608d22f42dabd2e6a61b24b5df4664b41988",
+      "replacements": []
+    },
+    {
+      "name": "process_smoke.py",
+      "source_sha256": "3c87888198accacb835f979a11f53aa7df0276ba2a1df11898fc2392b9f440d1",
+      "result_sha256": "3c87888198accacb835f979a11f53aa7df0276ba2a1df11898fc2392b9f440d1",
+      "replacements": []
+    },
+    {
+      "name": "preflight.py",
+      "source_sha256": "19a8a7f3b890cea9a00a83fd14d69558852e69f5ac7c1bb08979216f75df84a1",
+      "result_sha256": "eed79d20d972d1c545bc3c9d044f6515220e914f6ccbbdcc722223effdfb6f89",
+      "replacements": [
+        {
+          "old": "assert pysat.__version__=='1.9.dev17' and sha(P/'encoding.py')==sha(P.parent/'header_rank_phase/encoding.py')",
+          "new": "assert pysat.__version__=='1.9.dev17'",
+          "count": 1
+        },
+        {
+          "old": "counterchecks=0",
+          "new": "counterchecks=0;newhashes=[]",
+          "count": 1
+        },
+        {
+          "old": "assert hashlib.sha256(dimacs(ctx)).hexdigest()==c['cnf_sha256']",
+          "new": "newhashes.append({'n':c['n'],'j':c['j'],'cnf_sha256':hashlib.sha256(dimacs(ctx)).hexdigest()})",
+          "count": 1
+        },
+        {
+          "old": "'status':'PASS_MINISAT_HEADER_PREFLIGHT'",
+          "new": "'status':'PASS_LOCAL_COUNTER_PREFLIGHT','new_schema_hashes':newhashes",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "prepare.py",
+      "source_sha256": "06e32722e30bbdc5dd80c7401d1ef878ba2b9ba5c90effbbc017722a50d09878",
+      "result_sha256": "68abb1c135d3312582dc08b49ef171f9d0d41035ceaf63a8e31fd62f51d8dc18",
+      "replacements": [
+        {
+          "old": "180001",
+          "new": "181001",
+          "count": 2
+        },
+        {
+          "old": "180101",
+          "new": "181101",
+          "count": 1
+        },
+        {
+          "old": "180501",
+          "new": "181501",
+          "count": 1
+        },
+        {
+          "old": "P/'PROTOCOL.md',P/'encoding.py'",
+          "new": "P/'setup.py',P/'copy_map.json',P.parent/'header_rank_sat/audit.json',P/'PROTOCOL.md',P/'encoding.py'",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "run.py",
+      "source_sha256": "4c096a820d281c610f7a8bcc3b72020102cd858533dabce13ae7090592616530",
+      "result_sha256": "d972a696905bf151c7fcc36cfd5df55525945b8631fffefde005dc053964f493",
+      "replacements": [
+        {
+          "old": "PASS_MINISAT_HEADER_INPUT_AUDIT",
+          "new": "PASS_LOCAL_COUNTER_INPUT_AUDIT",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "check.py",
+      "source_sha256": "ba13ee4b7b12d70dd4554836cdee32b7327451ab47639d444d859366b20b5315",
+      "result_sha256": "6391e78479f55a461a47ca357bf911553fdd8c6766a827a4a216f07f29a68607",
+      "replacements": [
+        {
+          "old": "out,state,top=counter(U,cap,top);clauses.extend(out);cs.append((U,state));clauses.append([Q[0][0]])",
+          "new": "out,state,top=counter(U,cap,top);clauses.extend(out);cs.append((U,state))\n    for bs in B:\n        out,state,top=counter(bs,cap,top);clauses.extend(out);cs.append((bs,state))\n    clauses.append([Q[0][0]])",
+          "count": 1
+        },
+        {
+          "old": "assert sha(P/'encoding.py')==sha(P.parent/'header_rank_phase/encoding.py') and (s['n'],s['cap'],s['seconds'])==(83,37,90)",
+          "new": "assert (s['n'],s['cap'],s['seconds'])==(83,37,90)\n    mapping=json.loads((P/'copy_map.json').read_text())\n    for item in mapping['files']:\n        assert sha(P/item['name'])==item['result_sha256'] and sha(P.parent/'header_rank_sat'/item['name'])==item['source_sha256']",
+          "count": 1
+        },
+        {
+          "old": "PASS_MINISAT_HEADER_PREFLIGHT",
+          "new": "PASS_LOCAL_COUNTER_PREFLIGHT",
+          "count": 1
+        },
+        {
+          "old": "for c in tiny:assert oracle(c['rows'],c['n'],c['cap'])==c['sat'] and hashlib.sha256(text(reference(c['rows'],c['n'],c['cap']))).hexdigest()==c['cnf_sha256']",
+          "new": "assert len(pre['new_schema_hashes'])==len(tiny)\n    for c,new in zip(tiny,pre['new_schema_hashes']):assert oracle(c['rows'],c['n'],c['cap'])==c['sat'] and (new['n'],new['j'])==(c['n'],c['j']) and hashlib.sha256(text(reference(c['rows'],c['n'],c['cap']))).hexdigest()==new['cnf_sha256']",
+          "count": 1
+        },
+        {
+          "old": "180001",
+          "new": "181001",
+          "count": 2
+        },
+        {
+          "old": "180101",
+          "new": "181101",
+          "count": 1
+        },
+        {
+          "old": "180501",
+          "new": "181501",
+          "count": 1
+        },
+        {
+          "old": "PASS_MINISAT_HEADER_INPUT_AUDIT",
+          "new": "PASS_LOCAL_COUNTER_INPUT_AUDIT",
+          "count": 1
+        },
+        {
+          "old": "PASS_MINISAT_HEADER_DECISION_AUDIT",
+          "new": "PASS_LOCAL_COUNTER_DECISION_AUDIT",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "setup_sha256": "74006b6b5e76432c12fb993f1f2f85056cbda9bee100ce60327d91d2dac4e5f2"
+}

@@ -1,0 +1,38 @@
+# Separate fixed-witness single-character translation check
+
+Initialparentpass onlydecodedfixedkey/describedperiods; noEnglishfailureclaimed.
+Thisfollowup NOWfreezes a languageassignmentcheck beforefitting. Frozenphysical
+keyunchanged;26uniquelydecodedoperationIDs mappedINJECTIVELY tocharacters in
+EN37/FI40lowercaselettersdigits-space modelsN282. 26actualkeyrows, notasserted
+Noitaplaintextalphabetcap. No word/variable/contextual/homophonicreadouttested.
+
+8starts250000proposals/fit,15to0.5, uniformchooseoperation andnewcharacter;
+swapifcharacteralreadyused else replace. Highest688prefixscore4gram+KLfreezes
+mapping;348reserve neverselects. No firstcellomission/framing/case/profile/key
+variants afterevaluation. All1036actualciphercellsphysicallydecodedwithfixedkey.
+Fullfit/sourcealreadyexposed; mappingreserve is retrospective, notunseenkey
+forecast. No raw-PTequalities inherited fromoldercribs.
+
+Calibration4fresh26-operationcharacterdictionarykeys fromEXPOSEDN291plaintexts:
+Englishplant1usedTWICE withdifferentfreshkeys (25observedcharacters); Finnish0/1
+(21each). Englishplant0has27characters andcannotfit26distinctops, soNOTsilently
+truncated/merged; its infeasibilitywasobservedBEFOREthisplan. Allusedplaintexts
+entire1036/nineshapesunchanged, no crop/replacement/resampling. Knownunused
+mappingentriesfilledfromremainingalphabet; no inputcoverageconditioning. This
+tests single-characterlookup recovery only, not unknownciphermechanism. True
+dictionary/plaintextnotpassedtofitter; modelsfromfirst70pctsourcebooks, plants
+fromreservedsourceportionsbutpreviouslyinspected/samebook/notcrossauthor.
+Bothplantsperlanguage >=90pct348reserve admitsoneactualmappingfit. Allfour
+plantsrun. Ifgatefails actualUNRUN/UNKNOWN; no retries. Injectivitychosenfor
+thisreadout only, notallpossible meanings ofoperationrow. No pvalue/readability
+inferencefromscoresalone. Fixedoperation-IDrenaming transports mappings with
+samefulltext/score; invariancetestNOTstatisticalnegativecontrol. No target
+scoreunusualnessclaim/semanticcipherfamilyexclusion.
+
+Beforefits128randominjectiveproposal mechanics perlanguage compareN06native
+trialdelta+rollback vsfullscoring (bothswap/replacement). CurrenttinyN06delta
+helper+N282models hashbound/nooldframework. Independentallrestartkeys-scores-
+selection/fulloutputs/plantaccuracies/sourceCountertermchecks/key/corpus/prior-
+code/planhashes. Notallnativeproposals/globaloptimum. Readall18actualtexts if
+bothlanguagesadmitted; partialwordsnotplaintextclaim. Rawcoords0basedheader-
+inclusivehalfopen. Physicalkeyiscompatibilitywitnessnotrecoveredhistoricalkey.

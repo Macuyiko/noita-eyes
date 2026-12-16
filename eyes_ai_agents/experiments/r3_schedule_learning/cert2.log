@@ -1,0 +1,104 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.1
+c g++ (Debian 12.2.0-14+deb12u1) 12.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sun Nov 15 15:31:41 UTC 2026 Linux buildkitsandbox 6.18.33.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 30 seconds real time (due to '-t 30')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'cert2.drat'
+c writing non-binary proof trace to 'cert2.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'cert2.cnf'
+c opening file to read 'cert2.cnf'
+c found 'p cnf 160326 353584' header
+c parsed 353584 clauses in 0.20 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail       variables
+c          level   conflicts       glue          remaining
+c 
+c *  0.20 65  0 0   0    0    0  0% 0 353584 160326 100%
+c {  0.20 67  0 0   0    0    0  0% 0 353584 160326 100%
+c i  0.20 67 923 0   0    1    0  1% 0 353584 160325 100%
+c i  0.22 70 751 0   5  240  102  4% 3 353558 160207 100%
+c -  0.25 70 588 1   5  300  101  3% 3 352545 160207 100%
+c i  0.25 70 473 1  11  367  124  3% 3 352545 160113 100%
+c i  0.25 70 395 1  11  435  159  3% 3 352545 159847 100%
+c i  0.25 70 383 1  11  448  168  3% 3 352545 159466 99%
+c }  0.25 70 382 1  11  451  169  3% 3 352545 159395 99%
+c 0  0.26 70 382 1  11  451  169  3% 3 352545 159395 99%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file 'cert2.drat' closed
+c DRAT 2385 added clauses 50.66%
+c DRAT 2323 deleted clauses 49.34%
+c DRAT 93650 bytes (0.09 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.20  336.73% parse
+c         0.05   89.07% search
+c         0.05   84.83% unstable
+c         0.00    4.17% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.06   22.79% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:               228        50.55 %  of conflicts
+c conflicts:                   451      7590.04    per second
+c decisions:                  9749    164069.34    per second
+c fixed:                       931         0.58 %  of all variables
+c learned:                     396        87.80 %  per conflict
+c learned_lits:              18722       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  14287        76.31 %  learned literals
+c minishrunken:               1359         7.26 %  learned literals
+c otfs:                         80        17.74 %  of conflict
+c propagations:             344202         5.79 M  per second
+c restarts:                     11        41.00    interval
+c subsumed:                    233         0.03 %  of all clauses
+c strengthened:                 54         0.01 %  of all clauses
+c trail reuses:                  0         0.00 %  of incremental calls
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.26    seconds
+c total real time since initialization:            1.40    seconds
+c maximum resident set size of process:           72.79    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

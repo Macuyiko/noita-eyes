@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\Seppe\Desktop\eyes-redo\experiments\iv_membership_sat\worker.py", line 54, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\Seppe\Desktop\eyes-redo\experiments\iv_membership_sat\worker.py", line 51, in main
+    event('BOOLEAN_BATCH_DONE',count=len(booleans));tiny=[solve_cipher(c) for c in job['tiny']];out={'status':'BATCH_COMPLETE','booleans':booleans,'tiny':tiny}
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Seppe\Desktop\eyes-redo\experiments\iv_membership_sat\worker.py", line 51, in <listcomp>
+    event('BOOLEAN_BATCH_DONE',count=len(booleans));tiny=[solve_cipher(c) for c in job['tiny']];out={'status':'BATCH_COMPLETE','booleans':booleans,'tiny':tiny}
+                                                          ^^^^^^^^^^^^^^^
+  File "C:\Users\Seppe\Desktop\eyes-redo\experiments\iv_membership_sat\worker.py", line 27, in solve_cipher
+    meta={'name':job['name'],'variables':L.variables,'clauses':count,'cnf_sha256':h.hexdigest(),'observations_sha256':hashlib.sha256(pack(obs)).hexdigest()};event('CNF_DONE',**meta);event('SOLVE_ENTER',name=job['name']);sat=solver.solve();stats=solver.accum_stats();out={**meta,'status':'SAT' if sat else 'UNSAT_UNVERIFIED','stats':stats}
+                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: event() got multiple values for argument 'name'

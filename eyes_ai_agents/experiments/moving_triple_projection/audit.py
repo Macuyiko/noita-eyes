@@ -1,0 +1,185 @@
+"""Independent stdlib audit of projected charts and literal physical replay."""
+import hashlib
+import itertools
+import json
+from pathlib import Path
+import re
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+WINDOWS = [('E2',40,71,'E2',75),('E4',58,90,'E5',59),('E4',69,102,'W4',72),('E1',34,50,'W1',34)]
+TRIPLES = list(itertools.combinations(range(9),3))
+MASKS = [sum(1<<c for c in p) for p in TRIPLES]
+ALLOWED = [p for p in TRIPLES if p not in [(0,1,2),(3,4,5),(0,3,4),(0,1,3)]]
+FRAMES = list(itertools.product(list(itertools.permutations(range(3))),list(itertools.permutations(range(3,9)))))
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def transport(rows):
+    edges = {}
+    for name,row in rows.items():
+        board = [-1]+list(range(83)); blank = 0; path = []
+        for c in row:
+            target = board.index(c); path.append([blank,target])
+            board[blank],board[target] = board[target],board[blank]; blank = target
+        edges[name] = path
+    maps = []
+    for a,s,e,b,t in WINDOWS:
+        m = {}
+        for k in range(e-s):
+            for x,y in zip(edges[a][s+k],edges[b][t+k]):
+                assert x not in m or m[x]==y
+                m[x]=y
+        assert len(set(m.values()))==len(m); maps.append(m)
+    return maps,edges
+
+
+def chart(masks,actions,maps,n):
+    domain = [sum(1<<c for c in p) for p in itertools.combinations(range(n),3)]
+    assert sorted(masks)==sorted(domain) and masks[0]==7
+    columns = [tuple(mask>>c&1 for mask in masks) for c in range(n)]
+    assert columns[:3]==sorted(columns[:3]) and columns[3:]==sorted(columns[3:])
+    for p,m in zip(actions,maps,strict=True):
+        assert sorted(p)==list(range(n))
+        for x,y in m.items():
+            assert sum(1<<p[c] for c in range(n) if masks[x]>>c&1)==masks[y]
+
+
+def fit(name,f,maps,n):
+    assert f==json.loads((HERE/f'{name}.json').read_text())
+    assert f['log_sha256']==sha(HERE/f'{name}.log')
+    text=(HERE/f'{name}.log').read_text()
+    search=re.search(r'Starting search at ([0-9.]+)s',text)
+    assert f['search_start_seconds']==(float(search[1]) if search else None)
+    for field in ('branches','conflicts'):
+        values=re.findall(r'(?m)^'+field+r': (\d+)',text)
+        assert values and int(values[-1])==f[field]
+    assert f['seed']==721 and f['hints']==0 and f['workers']==(1 if n==5 else 16)
+    if f['status'] in ('FEASIBLE','OPTIMAL'):
+        chart(f['masks'],f['actions'],maps,n)
+
+
+def physical(masks,rows,head0):
+    initial=[-1]*84
+    for c,mask in enumerate(masks[1:]):
+        initial[MASKS.index(mask)]=c
+    words={}
+    for name,row in rows.items():
+        board=initial[:]; head=list(head0); moves=[]
+        for t,c in enumerate(row):
+            triple=TRIPLES[board.index(c)]
+            p=tuple(i for i,x in enumerate(head) if x in triple)
+            if p not in ALLOWED:
+                return None,{'kind':'EXCLUDED_INPUT','panel':name,'position':t,'input_positions':list(p)}
+            moves.append(ALLOWED.index(p))
+            before=TRIPLES.index(tuple(sorted(head[:3])))
+            order=list(p)+[i for i in range(9) if i not in p]
+            head=[head[i] for i in order]
+            after=TRIPLES.index(tuple(sorted(head[:3])))
+            assert board[before]==-1 and board[after]==c
+            board[before],board[after]=board[after],board[before]
+        # Reverse the complete state path as a separate direction check.
+        for move,c in zip(reversed(moves),reversed(row)):
+            p=ALLOWED[move]; order=list(p)+[i for i in range(9) if i not in p]
+            prior=[None]*9
+            for new,old in enumerate(order):
+                prior[old]=head[new]
+            after=TRIPLES.index(tuple(sorted(head[:3])))
+            before=TRIPLES.index(tuple(sorted(prior[:3])))
+            assert board[after]==-1 and board[before]==c
+            board[before],board[after]=board[after],board[before]; head=prior
+        assert head==list(head0) and board==initial
+        words[name]=moves
+    for j,(a,s,e,b,t) in enumerate(WINDOWS):
+        for k in range(e-s):
+            if words[a][s+k]!=words[b][t+k]:
+                return None,{'kind':'WORD_MISMATCH','window':j,'offset':k}
+    return words,None
+
+
+def validation(v,masks,rows):
+    for j,expected in enumerate(v['frames']):
+        front,tail=FRAMES[j]
+        _,error=physical(masks,rows,front+tail)
+        assert error==expected
+    if v['status']=='ALL_FRAMES_REJECTED':
+        assert len(v['frames'])==4320
+    elif v['status']=='PHYSICAL_KEY_FOUND':
+        front,tail=FRAMES[len(v['frames'])]
+        assert list(front+tail)==v['successful_frame']
+        words,error=physical(masks,rows,front+tail)
+        assert error is None and words==v['inputs']
+        key=v['key']; assert key['initial_head']==list(range(9))
+        renamed=[sum(1<<list(front+tail).index(c) for c in range(9) if mask>>c&1) for mask in masks]
+        keymasks=[7]+[MASKS[key['initial_board'].index(c)] for c in range(83)]
+        assert renamed==keymasks
+        words,error=physical(keymasks,rows,range(9))
+        assert words==v['inputs'] and error is None
+        assert hashlib.sha256(json.dumps(key,sort_keys=True,separators=(',',':')).encode()).hexdigest()==v['key_sha256']
+    else:
+        assert v['status']=='UNKNOWN_VALIDATION_BUDGET' and len(v['frames'])<4320
+
+
+def main():
+    result=json.loads((HERE/'result.json').read_text()); assert result['complete']
+    for path,digest in result['hashes'].items():
+        assert sha(ROOT/path)==digest
+    small=json.loads((HERE/'tiny.json').read_text()); assert len(small)==16
+    for j,c in enumerate(small):
+        mapping={int(k):v for k,v in c['mapping'].items()}
+        # Exhaust all 120 identity actions and all marked-token conjugacy types.
+        def sig(p):
+            unseen=set(range(len(p))); lengths=[]; marked=0
+            while unseen:
+                start=min(unseen); cycle=[]; x=start
+                while x not in cycle:
+                    cycle.append(x); x=p[x]
+                assert x==start; unseen.difference_update(cycle); lengths.append(len(cycle))
+                if 0 in cycle: marked=len(cycle)
+            return sorted(lengths),marked
+        triples=list(itertools.combinations(range(5),3)); signatures=[]
+        for perm in itertools.permutations(range(5)):
+            signatures.append(sig([triples.index(tuple(sorted(perm[c] for c in t))) for t in triples]))
+        assert (sig([mapping[i] for i in range(10)]) in signatures)==c['expected']
+        assert c['fit']['status']==('OPTIMAL' if c['expected'] else 'INFEASIBLE')
+        fit(f'tiny_{j}',c['fit'],[mapping],5)
+    corpus=json.loads((ROOT/'data/corpus.json').read_text())['full']; assert sum(map(len,corpus.values()))==1036
+    sources=json.loads((HERE/'sources.json').read_text())
+    assert sources==json.loads((ROOT/'experiments/moving_triple_blank/sources.json').read_text())
+    for j,(s,binding) in enumerate(zip(sources,result['binding'],strict=True)):
+        rows=s['panels']; maps,_=transport(rows)
+        assert binding['maps']==[{str(k):v for k,v in m.items()} for m in maps]
+        fit(f'truth_bind_{j}',binding['fit'],maps,9)
+        validation(binding['validation'],binding['fit']['masks'],rows)
+    checks=[]
+    assert [p['name'] for p in result['phases']]==['actual','source_0','source_1']
+    for p in result['phases']:
+        name=p['name']; rows=corpus if name=='actual' else sources[int(name[-1])]['panels']
+        maps,edges=transport(rows); phase=p['phase']
+        assert edges==p['transport_edges'] and p['maps']==[{str(k):v for k,v in m.items()} for m in maps]
+        assert phase==json.loads((HERE/f'{name}.json').read_text()) and phase['budget']==180
+        blocked=[]
+        for j,record in enumerate(phase['trace']):
+            f=record['fit']; fit(f'{name}_{j:02}',f,maps,9)
+            assert f['blocked_charts']==len(blocked)
+            if 'validation' in record:
+                assert f['masks'] not in blocked
+                validation(record['validation'],f['masks'],rows)
+                if record['validation']['status']=='ALL_FRAMES_REJECTED': blocked.append(f['masks'])
+        assert blocked==phase['blocked_charts']
+        active=set().union(*(set(m)|set(m.values()) for m in maps))
+        checks.append({'name':name,'status':phase['status'],'seconds':phase['seconds'],
+                       'fits':[{k:f['fit'][k] for k in ('status','search_start_seconds','branches','conflicts')} for f in phase['trace']],
+                       'inactive_tokens':sorted(set(range(84))-active)})
+    recovered=all(p['phase']['status']=='PHYSICAL_KEY_FOUND' for p in result['phases'][1:])
+    out={'status':'PASS','tiny_cases':16,'binding_full_replays':2,'phases':checks,
+         'both_recovery_controls_pass':recovered,'actual_verdict':'VERIFIED_MODEL_COMPATIBILITY' if result['phases'][0]['phase']['status']=='PHYSICAL_KEY_FOUND' else 'INCONCLUSIVE_NO_EXCLUSION',
+         'result_sha256':sha(HERE/'result.json'),'auditor_sha256':sha(Path(__file__))}
+    (HERE/'audit.json').write_text(json.dumps(out,indent=2)+'\n'); print(json.dumps(out))
+
+
+if __name__=='__main__':
+    main()

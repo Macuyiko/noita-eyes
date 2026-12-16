@@ -1,0 +1,189 @@
+0c0366b6b1af8f9110515cd8e00010e35bde4d9ed7483688f042ad08eeedfcdd  /tmp/case.cnf
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.1
+c g++ (Debian 12.2.0-14+deb12u1) 12.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sun Nov 15 15:31:41 UTC 2026 Linux buildkitsandbox 6.18.33.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/tmp/full.lrat'
+c writing binary proof trace to '/tmp/full.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/tmp/case.cnf'
+c opening file to read '/tmp/case.cnf'
+c found 'p cnf 702982 3372054' header
+c parsed 3372054 clauses in 0.83 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --lrat=true                    (different from default 'false')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c *  0.83 454  0 0   0    0    0  0% 0 3372038 702111 100%
+c {  0.84 456  0 0   0    0    0  0% 0 3372038 702111 100%
+c -  1.30 458 166 1   8  301  184  1% 8 3353389 702111 100%
+c }  1.36 458 204 1  17 1002  842  1% 6 3353389 702111 100%
+c [  1.36 458  0 1  17 1002  842  0% 0 3353389 702111 100%
+c O  1.36 458 11 1  17 1003  843  0% 6 3353389 702111 100%
+c -  2.75 586 113 2  17 1816 1545  2% 12 3353377 702111 100%
+c ]  3.32 586 126 2  18 3002 2592  2% 10 3353353 702111 100%
+c {  3.32 586 204 2  18 3002 2592  1% 6 3353353 702111 100%
+c F  3.32 586 204 2  18 3005 2595  1% 6 3353353 702111 100%
+c -  4.35 586 158 3  53 4088 3297  1% 6 3353352 702111 100%
+c s  5.48 587 142 3  76 4529 3680  1% 5 3231902 702111 100%
+c v  9.23 629 142 3  76 4529 3680  1% 5 3222421 702111 100%
+c w  9.85 629 142 3  76 4529 3680  1% 5 3222421 702111 100%
+c t 10.01 629 142 3  76 4529 3617  1% 5 3220051 702111 100%
+c e 14.26 628 142 3  76 4529 1638  1% 5 2910267 491581 70%
+c d 20.31 620 127 3  91 5000 2065  1% 5 2910076 491523 70%
+c 3 22.06 645 127 3  91 5000 331200  1% 5 2910076 491523 70%
+c 2 23.89 645 127 3  91 5000 331180  1% 5 2826784 491430 70%
+c p 25.06 648 127 3  91 5000 629709  1% 5 2826784 491398 70%
+c 
+c  seconds    reductions   redundant    irredundant
+c          MB     restarts         trail        variables
+c            level   conflicts         glue           remaining
+c 
+c d 26.06 648 127 3  91 5000 629042  1% 5 2824033 491326 70%
+c d 26.87 648 127 3  91 5000 628488  1% 5 2823263 490954 70%
+c # 27.03 648 107 3 133 6006 629370  1% 5 2823230 490954 70%
+c } 27.17 648 92 3 146 7002 630259  1% 5 2823213 490954 70%
+c [ 27.17 648 126 3 146 7002 630259  3% 10 2823213 490954 70%
+c - 29.52 618 124 4 146 7118 5150  3% 9 2823212 490954 70%
+c I 30.23 639 107 4 148 10007 7704  2% 7 2823166 490954 70%
+c - 31.20 641 102 5 149 10795 6434  2% 8 2823163 490954 70%
+c i 31.43 641 87 5 150 12317 7645  2% 7 2823161 490823 70%
+c i 31.43 641 87 5 150 12318 7645  2% 7 2823161 490817 70%
+c ] 31.43 641 87 5 150 12328 7650  2% 7 2823161 490761 70%
+c 0 31.49 641 87 5 150 12328 7650  2% 7 2823161 490761 70%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file '/tmp/full.lrat' closed
+c LRAT 2622978 added clauses 45.33%
+c LRAT 3162970 deleted clauses 54.67%
+c LRAT 85232866 bytes (81.28 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c        16.28   53.12% simplify
+c        14.32   46.70% search
+c         8.09   26.37% unstable
+c         6.22   20.29% stable
+c         4.00   13.05% elim
+c         3.88   12.65% vivify
+c         2.07    6.74% ternary
+c         1.16    3.80% probe
+c         0.93    3.05% subsume
+c         0.83    2.71% parse
+c         0.01    0.03% lucky
+c   =================================
+c        30.66   97.36% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:              5088        41.27 %  of conflicts
+c conflicts:                 12328       402.14    per second
+c decisions:                 37883      1235.76    per second
+c eliminated:               210470        29.94 %  of all variables
+c fixed:                      1249         0.18 %  of all variables
+c learned:                   11835        96.00 %  per conflict
+c learned_lits:             215220       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  17991         8.36 %  learned literals
+c minishrunken:              12679         5.89 %  learned literals
+c otfs:                        822         6.67 %  of conflict
+c propagations:            8130390         0.27 M  per second
+c reduced:                    1434        11.63 %  per conflict
+c rephased:                      4      3082.00    interval
+c restarts:                    150        82.19    interval
+c stabilizing:                   2        58.66 %  of conflicts
+c substituted:                 502         0.07 %  of all variables
+c subsumed:                 215524         1.91 %  of all clauses
+c strengthened:             450507         4.00 %  of all clauses
+c ternary:                  329219         4.48 %  of resolved
+c trail reuses:                  0         0.00 %  of incremental calls
+c vivified:                   9557         0.08 %  of all clauses
+c weakened:                 898362         2.77    average size
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:        31.49    seconds
+c total real time since initialization:           31.52    seconds
+c maximum resident set size of process:          757.24    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
+solve_exit 20
+c LRAT-TRIM Version 0.2.0 trims LRAT proofs
+c Copyright (c) 2023 Armin Biere University of Freiburg
+c reading CNF and LRAT files and writing LRAT file
+c backward checking trimmed clauses after trimming proof
+c reading CNF from '/tmp/case.cnf'
+c found 'p cnf 702982 3372054' header
+c parsed CNF with 3372054 added clauses
+c parsing original CNF took 0.20 seconds and needed 137 MB memory
+c reading proof from '/tmp/full.lrat'
+c parsed original proof with 2622978 added and 1230191 deleted clauses
+c parsing original proof took 0.38 seconds and needed 388 MB memory
+c trimmed 3372054 original clauses in CNF to 7995 clauses 0%
+c trimmed 2622978 added clauses in original proof to 4576 clauses 0%
+c trimming proof took 0.00 seconds
+c backward checking proof took 0.01 seconds
+c writing proof to '/tmp/trim.lrat'
+c trimmed 85232866 bytes 81.3 MB to 12773535 bytes 12.2 MB 15%
+c writing proof took 0.03 seconds
+s VERIFIED
+c checked 4576 clauses 7268 per second
+c resolved 66091 clauses 14.44 per checked clause
+c assigned 80611 literals 17.62 per checked clause
+c maximum memory usage of 388 MB
+c total time of 0.63 seconds
+c LRAT-TRIM Version 0.2.0 trims LRAT proofs
+c Copyright (c) 2023 Armin Biere University of Freiburg
+c reading CNF and LRAT files
+c backward checking trimmed clauses after trimming proof
+c reading CNF from '/tmp/case.cnf'
+c found 'p cnf 702982 3372054' header
+c parsed CNF with 3372054 added clauses
+c parsing original CNF took 0.22 seconds and needed 137 MB memory
+c reading proof from '/out/q28.lrat'
+c parsed original proof with 4576 added and 4575 deleted clauses
+c parsing original proof took 0.03 seconds and needed 138 MB memory
+c trimmed 3372054 original clauses in CNF to 7995 clauses 0%
+c trimmed 4576 added clauses in original proof to 4576 clauses 100%
+c trimming proof took 0.00 seconds
+c backward checking proof took 0.00 seconds
+s VERIFIED
+c checked 4576 clauses 18070 per second
+c resolved 66091 clauses 14.44 per checked clause
+c assigned 80611 literals 17.62 per checked clause
+c maximum memory usage of 138 MB
+c total time of 0.25 seconds
+verify_exit 20

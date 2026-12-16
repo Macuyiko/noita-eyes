@@ -1,0 +1,651 @@
+Solving a 750-Letter General Bigram Substitution Challenge  (https://dspace.ut.ee/bitstreams/c2e6dc31-5d2a-4245-949c-e26aa2a514be/download)
+citeturn179view0 [wordlim: 200] Crawled: 6 months ago; Content type: application/pdf; Source: open({"ref_id":"turn176search8","lineno":null}); Total lines: 701
+L0: Solving a 750-Letter General Bigram Substitution Challenge
+L1: 
+L2: Elonka Dunin
+L3: Codebreaking-guide.com
+L4: elonka@gmail.com
+L5: Jarl Van Eycke
+L6: Independent Researcher
+L7: jarlve@yahoo.com
+L8: Klaus Schmeh
+L9: Codebreaking-guide.com
+L10: Louie Helm
+L11: RockstarResearch.com
+L12: louiehelm@protonmail.ch
+L13: klaus@schmeh.org
+L14: 
+L15: Abstract
+L16: predefined substitution table. This table can be
+L17: constructed using a password or another
+L18: mnemonic method. However, for the purposes of
+L19: this paper, we assume that the substitution table is
+L20: always generated randomly.
+L21: The earliest known general bigram substitution
+L22: cipher was introduced by Giovanni Battista Porta
+L23: in his 1563 book “De Furtivus Literarum Notis”
+L24: (Kahn, 1996). Porta's system utilized a 20-letter
+L25: alphabet, resulting in a substitution table with 400
+L26: entries (Figure 1). To implement this, Porta
+L27: employed 400 distinct glyphs in his substitution
+L28: table. In contrast, the bigram substitutions
+L29: discussed in this paper involve replacing letter
+L30: pairs directly with other letter pairs, adhering to a
+L31: more modern approach.
+L32: 2
+L33: The Playfair cipher
+L34: The general bigram substitution cipher is an
+L35: encryption
+L36: method
+L37: originating
+L38: in
+L39: the
+L40: Renaissance. It operates using a substitution
+L41: table that maps each possible letter pair
+L42: (bigram) to a unique replacement. While
+L43: conceptually straightforward, this cipher is
+L44: notably challenging to break, particularly
+L45: when dealing with short ciphertexts. To
+L46: inspire further research, one of the authors
+L47: initiated a bigram substitution challenge
+L48: featuring a 750-character ciphertext. In this
+L49: paper, we present the solution to that
+L50: challenge, achieved by two other authors using
+L51: a hill climbing algorithm combined with a
+L52: scoring function based on 8-gram (eight-letter
+L53: sequence) frequencies. Since no prior 8-gram
+L54: frequency statistics existed for the English
+L55: language, one of the authors developed a
+L56: comprehensive
+L57: dataset
+L58: by
+L59: analyzing 2
+L60: terabytes of text, including 5.8 million books
+L61: and the entire content of Wikipedia. This
+L62: achievement, to our knowledge, marks the
+L63: shortest bigram substitution ciphertext ever
+L64: successfully decrypted. Furthermore, we
+L65: propose a new challenge based on a 600-
+L66: character ciphertext and invite readers to
+L67: tackle it, setting the stage for future
+L68: advancements in this field.
+L69: 1
+L70: Introduction
+L71: A variety of specialized versions of the general
+L72: bigram substitution can be designed by replacing
+L73: an exhaustive substitution table with a more
+L74: concise set of rules. A well-known method of this
+L75: type is the Playfair cipher, which operates on a 25-
+L76: letter alphabet (Dunin and Schmeh, 2023). This
+L77: cipher employs a simple yet effective set of four
+L78: substitution rules applied to a 5×5 letter matrix,
+L79: making it significantly more practical than a
+L80: general bigram substitution system. The matrix,
+L81: which serves as the cipher's key, can either be
+L82: generated from a keyword or selected at
+L83: random—the latter offering greater security.
+L84: A bigram, or digraph, is a pair of letters, such as
+L85: PC, QE, IE, or WW. In the commonly used 26-
+L86: letter Latin alphabet, there are 676 possible
+L87: bigrams, calculated as 26×26. The general bigram
+L88: substitution cipher is an encryption technique that
+L89: replaces each bigram with another bigram, a
+L90: symbol, or a sequence of characters, following a
+L91: As with all substitution ciphers, cryptanalysis
+L92: of the Playfair cipher becomes more difficult if
+L93: there is less ciphertext to analyze. The shortest
+L94: Proceedings of the 8th International Conference on Historical Cryptology, pages 133-140
+L95: Pozna´n, Poland, 16-18 June, 2025
+L96: random-matrix Playfair ciphertext that has ever
+L97: been broken consists of 26 letters (Dunin et al.
+L98: 2021).
+L99: ciphertexts was hill climbing (including simulated
+L100: annealing) with a scoring function based on 4-
+L101: gram and 5-gram frequencies. To our knowledge,
+L102: the 2500-letter cryptogram became the shortest
+L103: one of its kind ever solved.
+L104: Building on this success, Klaus introduced a
+L105: third general bigram challenge ciphertext,
+L106: comprising 1,346 letters (Schmeh, 2019a).
+L107: Norbert Biermann deciphered it within a few
+L108: weeks (Schmeh, 2019b), setting another new
+L109: world record. Once again, the breakthrough was
+L110: achieved using hill climbing. This time, the
+L111: scoring
+L112: function
+L113: was
+L114: based
+L115: on
+L116: 6-gram
+L117: frequencies.
+L118: 4
+L119: The 1000-letter challenge
+L120: 
+L121: Figure 1. The earliest known general bigram
+L122: substitution, published in the 1563 book “De
+L123: Furtivus Literarum Notis” by Giovanni Battista
+L124: Porta.
+L125: Next, Klaus created a fourth challenge. This time,
+L126: he took a plaintext consisting of exactly 1000
+L127: letters and encrypted it with a general bigram
+L128: substitution. In October 2019, he published the
+L129: resulting cryptogram online (Schmeh, 2019c).
+L130: Again, the challenge was broken within days,
+L131: which meant that a new world record was set
+L132: (Schmeh, 2019d). This time, the solution came
+L133: from Jarl and Louie, who are among the authors
+L134: of this paper. Richard Bean, George Lasry, Dave
+L135: Oranchak, and Christoph Tenzer provided helpful
+L136: comments.
+L137: The general bigram substitution has never
+L138: attained the widespread popularity of the Playfair
+L139: cipher, likely due to its greater complexity.
+L140: However, it is evident that the general bigram
+L141: substitution offers a higher level of security
+L142: compared to the Playfair cipher, though the exact
+L143: extent of this advantage remains uncertain. Until
+L144: recently, detailed information regarding the
+L145: cryptanalysis of the general bigram substitution
+L146: was notably lacking.
+L147: 3
+L148: The first three challenges
+L149: Jarl is the developer of the software package
+L150: AZdecrypt (Van Eycke, 2016). Initially conceived
+L151: in late 2014 as an evolution of a similar program,
+L152: AZdecrypt underwent significant enhancements.
+L153: By early 2016, it was officially released with a
+L154: Windows
+L155: graphical
+L156: user
+L157: interface
+L158: (GUI),
+L159: becoming instrumental in research on the Z340
+L160: cipher associated with the Zodiac Killer (Kopal,
+L161: 2019; Oranchak, 2020). During this project, the
+L162: software's capabilities expanded with additional
+L163: solvers and features. Over the years, AZdecrypt
+L164: has played a key role in decrypting several
+L165: previously unsolved ciphers (Schmeh, 2021;
+L166: Vierra, 2023). The software, along with its source
+L167: code and n-gram data, is freely accessible online.
+L168: In order to solve the 1000-letter bigram
+L169: challenge, Jarl optimized the code of AZdecrypt
+L170: for deciphering bigram substitutions. The main
+L171: technique to be applied was hill climbing. The
+L172: To inspire research on this question, in 2017 one
+L173: of the authors (Klaus) published two challenges
+L174: (Schmeh, 2017): a 5000-letter message and a
+L175: 2500-letter message, both encrypted with a
+L176: general bigram substitution. Norbert Bierman
+L177: solved these challenges within a few days. Other
+L178: interesting
+L179: comments
+L180: came from
+L181: Thomas
+L182: Bosbach, Thomas Ernst, George Lasry, and
+L183: Armin Krauß. The method used to break the two
+L184: 134
+L185: program's scoring function relied on the
+L186: frequency analysis of 8-grams (eight-letter
+L187: blocks). To our knowledge, this marked the first
+L188: ever
+L189: application
+L190: of
+L191: 8-gram
+L192: statistics
+L193: in
+L194: cryptanalysis.
+L195: developed several quirks in how 8-grams are
+L196: compiled, encoded, and loaded into memory.
+L197: First, he cleaned up the data with a chi-square
+L198: filter in order to remove text from other
+L199: languages. Using Index of Coicidence (IoC) and
+L200: entropy filters, he removed overly redundant and
+L201: sparse information. All these methods to clean up
+L202: the input data are simple and were easy to
+L203: implement.
+L204: Since no 8-gram statistics were available,
+L205: Louie took the initiative to create one. Working
+L206: with 8-grams presents significant challenges due
+L207: to their sheer quantity; in a 26-letter alphabet,
+L208: there
+L209: are
+L210: 26⁸
+L211: possible
+L212: combinations
+L213: ‒
+L214: approximately 200 billion. Compiling meaningful
+L215: reference statistics requires an immense volume
+L216: of text. Louie gathered approximately 2 terabytes
+L217: of English text sourced from the following
+L218: materials:
+L219: ● 1.3 million English public domain books
+L220: Next, the 8-grams were restricted to encodings
+L221: where both the initial and final four-letter
+L222: subgrams
+L223: were
+L224: valid
+L225: English
+L226: language
+L227: combinations (this included about a quarter of all
+L228: possible combinations). Each one was given 8-bit
+L229: capped-log-frequency scores and stored in a
+L230: compressed pointer table and compressed with the
+L231: Gzip algorithm.
+L232: from Project Gutenberg
+L233: ● 4.5 million potentially copyrighted English
+L234: books
+L235: ● All
+L236: English
+L237: Reddit
+L238: comments
+L239: and
+L240: submissions
+L241: ● All of the English Wikipedia from a dump
+L242: as of 2019-02-25.
+L243: ● All English Project Gutenberg books
+L244: In addition, Louie developed a novel n-gram
+L245: format designed to efficiently handle large
+L246: datasets. The process begins by calculating 4-
+L247: gram frequencies from the corpus. From these, the
+L248: top 100,000 4-grams (as an example, based on a
+L249: chosen metric) are selected. A new table is then
+L250: created, structured as a two-dimensional array
+L251: (100,000 × 100,000) with 8-bit values (log
+L252: probabilities), requiring approximately 10 GB of
+L253: storage.
+L254: ● All of the English subtitles of every movie
+L255: ever released
+L256: ● All lyrics of all available English songs
+L257: ever produced
+L258: ● 7 billion words from Usenet posts
+L259: ● 34 million sentences from online news
+L260: stories
+L261: This table is indexed using a 4-gram lookup
+L262: table,
+L263: which
+L264: maps
+L265: each
+L266: 4-gram
+L267: to
+L268: the
+L269: corresponding values in the main table. The main
+L270: table is structured as an array (4g(x₁, x₂, x₃, x₄),
+L271: 4g(x₅, x₆, x₇, x₈)). If a given 4-gram has a
+L272: frequency of zero, its associated 8-gram value is
+L273: automatically set to zero. This acts as a low-level
+L274: filter, ensuring that higher n-gram sizes, which are
+L275: inherently more sparse, are managed effectively.
+L276: ● 135 million online reviews from Amazon,
+L277: Tripadvisor, and Yelp
+L278: ● 4.4 million Yahoo Answers exchanges
+L279: ● Louie’s own re-creation of the OpenAI
+L280: GPT-2 data model
+L281: Another benefit of this system was leveraged
+L282: by Jarl in AZdecrypt. If the target computer does
+L283: not have enough RAM available, the table size
+L284: (100,000 for example) can be adjusted on load
+L285: time. This allows the n-gram format to work on
+L286: less powerful machines, albeit with diminished
+L287: capacities.
+L288: As handling such enormous quantities of data
+L289: requires a large amount of memory, Louie
+L290: 135
+L291: 100% solution, it was close enough that it was
+L292: aceepted.
+L293: 5
+L294: The 750-letter challenge
+L295: Louie’s n-gram system is also valuable for
+L296: lower n-gram sizes. For example, 6-grams can
+L297: now be made to be much more cache-friendly and
+L298: therefore run much faster on mainstream
+L299: computers where the letter n-gram table does not
+L300: entirely fit in the L3 cache (the L3 cache is the
+L301: largest cache in current CPU architectures).
+L302: The next bigram challenge Klaus created was
+L303: based on a plaintext consisting of 750 letters. The
+L304: ciphertext is provided in the following (Schmeh,
+L305: 2019e):
+L306: The
+L307: resulting
+L308: body
+L309: of
+L310: text
+L311: provided
+L312: 2,062,507,743,806 samples of 8,178,871,377
+L313: unique 8-grams. The subgram structure reduced
+L314: the final file to 3,631,818,052 “valid” English 8-
+L315: grams, which could be comfortably loaded into 14
+L316: GB of memory (instead of 195 GB for a naïve
+L317: implementation). Jarl and Louie also tried larger
+L318: models, close to 64 GB, but they observed
+L319: reduced convergence and slower performance.
+L320: This happened because many of the 264 = 456976
+L321: existing 4-grams (such as XZQQ) don’t appear at
+L322: all, while others (such as XAIB or LMAO) make
+L323: their way into the raw text data via foreign
+L324: languages or internet slang. This distorts English
+L325: 4-gram frequencies if one begins including much
+L326: beyond 100,000 4-grams. As a consequence, 14
+L327: GB turned out to be the best memory size.
+L328: YYXFTVUJKXMYWODAWFZPSAPPVDW
+L329: NEXAJXFPPRXKCMFBZIXDLTCVIBSKLZO
+L330: XIUKPEMUXFEMDUOGPCRRMWZSVBNM
+L331: YYSHLWCIAJJWORCFCHKYRXYYJVUPAG
+L332: JHBZAJZPCJSEWZSEWZCJLFWOFHSAEMX
+L333: ZZUJHLNGNNMYYIXUVNMYYIXBWAOK
+L334: YJRYCHUBMNOQTXAPCRRMWPPWZAML
+L335: LPCXFEMWFITKYPGISZEKJMOMUXAERE
+L336: KWGQTEOXILBUGGNTCYOYAHUUQZNK
+L337: YBJADXIAFICRWCRFPPGZIEEBZHUIWKR
+L338: KERRLZWFGQNAJRJQNTPYKBPEKBDLNG
+L339: DYXPVAZSSKUVHUBBDLXAWFZUPNHZC
+L340: CRXGOLFZUHUGNVWDYRRSAJHTRZUXA
+L341: XPKMYYYCHRXZDUQSLFDYKJIAZIDLGQ
+L342: NAQXBVWRSWGXPPAJMPDUPPVWAVNA
+L343: ORHUUWNBLNFMBSSAPPDVGCGCWFWY
+L344: DYZEWOPETHDLMUZURXKJHMKJYUBV
+L345: OJWYDYUGCYZPZIDLXFLWPCFSEXZRWF
+L346: ERWFIXDTYYWUVJPNAJZURXTFHZOAX
+L347: ALZXITHDLBSKLZOXIUKJPYYSHLWCIAJ
+L392: noticed after it had been running for about 14
+L393: hours. At this point it had become fairly clear that
+L394: the message the program found was fairly single-
+L395: topic, so he emailed it to Jarl, believing it was
+L396: possible that at least some portion of it was
+L397: correct. Then two hours later, the program refined
+L402: messages back and forth, the two were able to
+L403: clean up the solution to a satisfactory result they
+L404: felt confident in. Nevertheless, there were still a
+L405: few portions they could not be completely sure of.
+L406: The “Peter Ide” portion could easily be “Peak
+L407: Code” or something similar. There was not
+L408: enough symbol reuse to know for sure.
+L409: WAS PRODUCED IN A GERMAN FACTORY
+L410: IN PROBABLY OVER FOUR THOUSAND
+L411: STYLES IS FAR LESS WELL KNOWN THAN
+L412: THE LION GAMMA THREE AND THERE
+L413: ARE SOME AMBIGUITIES AND
+L414: INCONSISTENCIES REGARDING ITS
+L415: PRODUCTION NEVERTHELESS IT IS
+L416: CONSIDERED A MODERN CLASSIC AND
+L417: STATE OF MASTERPIECE CARS
+L418: CONNINGHAM THEN DESIGNED A NEW
+L419: DISCUS CONCEPT FOR THE
+L420: THUNDERBIRD HARDWARE TRYING TO
+L421: SOME DESIGN FEATURES FROM THE
+L422: MARLBOROUGH NINE HUNDRED THESE
+L423: INCLUDE AN IMPROVED KEYBOARD A
+L424: NEW COLOR DISPLAY AND ADDITIONAL
+L425: INPUT DEVICES IN TWO THOUSAND ONE
+L426: THE NEW MODEL WAS INTRODUCED TO
+L427: THE PRESS AT THE INFORMATION
+L428: TECHNOLOGY CONVENTION IN NEW
+L429: YORK
+L430: Jarl and Louie contacted Klaus with their work
+L431: thus far, and Klaus confirmed the correctness of
+L432: the solution, which meant that the world record in
+L433: solving
+L434: short
+L435: general
+L436: bigram
+L437: substitution
+L438: ciphertexts had been improved to a ciphertext
+L439: length of 750 letters.
+L440: The plaintext originates from a non-English
+L441: Wikipedia article, translated into English using
+L442: DeepL. During the process, Klaus altered all
+L443: names, locations, technical terms, and numerical
+L444: data. As a result, the plaintext became entirely
+L445: unique and had never been published before,
+L446: rendering it untraceable through online searches.
+L447: 6
+L448: Solution
+L449: The main differences between their approach to
+L450: the 750 versus the 1000 bigram challenge was a
+L451: slightly more powerful 8-gram model, using more
+L452: aggressive
+L453: annealing
+L454: parameters,
+L455: some
+L456: generalized convergence improvements that Jarl
+L457: added to his program, and a new version of Peter
+L458: Norvig’s word-gram model for automated word
+L459: division that Louie recently rewrote.
+L460: 7
+L461: The 600-letter challenge
+L462: The program first produced a number of pretty
+L463: convincing “phantom solves”, including one that
+L464: began:
+L465: “AT
+L466: THE
+L467: FESTIVAL
+L468: OF
+L469: THE
+L470: BULLS…”, which scored nearly as well as the
+L471: eventual solution. Louie spent a day fruitlessly
+L472: trying to solve the challenge using various
+L473: strategies along with this false crib.
+L474: In March 2020, Klaus presented a new general
+L475: bigram challenge, which as of this writing remains
+L476: unsolved. It consists of 600 letters (Schmeh,
+L477: 2020):
+L478: After several days of no progress, Louie
+L479: switched to a development version of his 8-gram
+L480: file that now additionally included all the Twitter
+L481: (now known as X) data and also some other new
+L482: extremely large data sources. This model was
+L483: generally a few percent better in solve accuracy
+L484: given enough computing time.
+L485: After six hours, the program found a solution
+L486: that was 55.93% letter-accurate, which Louie only
+L487: UGBZAEHINYQLBPZLNFTLUEBMULTLSL
+L488: ZPBZPZKPOVUGYSQPNYHLRYFHATQKR
+L489: HTZEHPDQUUGYSUJOVYTUGYVRHAJNF
+L490: TLUEXFRUEOOJTZOSLUPZEICVADYMYL
+L491: CRBZXOUGSVDJOIDYRHTZOSWZROYNKJ
+L492: RMEIXOREOVNFTLUESAMNDJHIIWJGKR
+L493: YFUBTIQPULBPRMJORECJCYWZZPQRXX
+L494: VNOSZLBLNYJMPLYNOVLCLKIOGUKUKF
+L495: SAKAQRSVQXUJIOANYSWZSDKUKFLNR
+L496: MEIRJYVEOLXLKMEYKERHXZPBZXOZX
+L497: 137
+L498: The hill-climber will then cause havoc within this
+L499: zero space and the 12-grams will lose their
+L500: strength since they cannot properly discriminate.”
+L501: QPCRKSYOSVHNTLIXKRYFUBTIMGWIZL
+L502: OSONRMIDKYNYLCFFOMTTLLJHWTADH
+L503: LYNRHMZADOGMUKBWZZPPQBZBZNOC
+L504: RHINYNFTLUEYNOVBZNOQPGCQMRHTZI
+L505: DKYNYCRBZXOUGSVTTQPOSDYXOMQK
+L506: KVNEALUYVRMUFPYNXZAVLRHTZNYQ
+L507: XMFYVUCMZSAJMBZZPXPBZMNVFUCJT
+L508: NYQXGHEITPPYFWKUZFPZQUDEVLDBO
+L509: MGRUEKFSCYTVNANLDRMNBYVUTFNUJ
+L510: MUMMEOIXIISDVNZPMNRYRCTFUGZPD
+L511: NUTLXJNSSVNCRJC
+L512: The plaintext is in English. Can a reader break
+L513: this challenge? If so, they will set a new world
+L514: record.
+L515: 8
+L516: Conclusion and outlook
+L517: The main conclusion of our paper is that it is
+L518: possible to solve a 750-character general
+L519: substitution cryptogram using hill climbing. To
+L520: prove this required significant effort from two of
+L521: the authors. Their work suggests that solving
+L522: shorter cryptograms of this kind is likely going to
+L523: be even more challenging.
+L524: The difficulty of breaking general bigram
+L525: substitutions has to be contrasted with the Playfair
+L526: cipher, which is a special case of the general
+L527: bigram substitution (Dunin and Schmeh, 2023).
+L528: As mentioned, a Playfair ciphertext with only 26
+L529: letters of ciphertext can be solved. Comparing that
+L530: with the difficulty of solving the general bigram
+L531: substitution,  we can conclude that the latter is by
+L532: two orders of magnitude more secure than the
+L533: Playfair. It is noteworthy that an even shorter
+L534: Playfair ciphertext is solvable with other
+L535: techniques such as a dictionary attack, but this is
+L536: not applicable on the general bigram substitution,
+L537: provided that the substitution table is generated at
+L538: random. On the other hand, a general bigram
+L539: substitution requires a large table and is therefore
+L540: considerably more difficult to handle than a
+L541: Playfair.
+L542: While the 750-letter challenge was solved, as
+L543: of this writing in 2025, the 600-letter variant has
+L544: remained unbroken for four years. This suggests
+L545: that the limit may have been reached. A detailed
+L546: evaluation of this question based on confidence
+L547: limits (Kubáček 1994) is not within the scope of
+L548: this work.
+L549: It is worth noting that previous challenges of
+L550: this nature were solved with hill climbing with
+L551: scoring functions based on 4-gram or 5-gram
+L552: frequencies. In contrast, the cryptanalysis of the
+L553: 1000-character and the 750-character ciphertexts
+L554: relied on 8-gram frequencies. This indicates that
+L555: hill climbing becomes increasingly effective as
+L556: the value of n in n-gram statistics rises. However,
+L557: while 9-grams (nine-character blocks) instead of
+L558: 8-grams might offer even greater potential,
+L559: finding sufficient amounts of text to produce
+L560: meaningful statistics remains a significant
+L561: challenge.
+L562: The authors of this work have no proof that the
+L563: conjecture “the greater n, the more powerful are
+L564: n-gram frequency statistics” is correct for hill
+L565: climbing and in case it is, why. If a reader knows
+L566: more about a visible proof, we would be interested
+L567: to know.
+L568: Jarl and Louie state that they are working on the
+L569: 600-letter challenge. Louie has proposed a more
+L570: efficient hill-climbing approach by replacing the
+L571: current approach that includes homophones with
+L572: a true one-to-one bigram substitution solver.
+L573: Following this suggestion, Jarl developed a proper
+L574: one-to-one bigram substitution solver, which has
+L575: shown significantly better performance compared
+L576: to the original method. Additionally, Louie has
+L577: compiled
+L578: new
+L579: 8-gram
+L580: statistics
+L581: using
+L582: a
+L583: considerably larger dataset. The amount of text to
+L584: produce these statistics has grown from 2
+L585: terabytes to 10 terabytes. The additional 8
+L586: terabytes of data came primarily from more
+L587: Reddit data (produced from 2020-2024) and
+L588: ParaCrawl (English ParaCrawl data is also a
+L589: processed form of CommonCrawl) (Figure 2).
+L590: Jarl states “There are practical reasons why
+L591: greater n-gram sizes may not continue to scale or
+L592: work well. For example with 10-grams or 12-
+L593: grams, a unique unseen plaintext may have many
+L594: 12-grams that are entirely unique to the plaintext.
+L595: 138
+L596: References
+L597: Elonka Dunin, Magnus Ekhall, Konstantin Hamidullin,
+L598: Nils Kopal, George Lasry, Klaus Schmeh. 2021.
+L599: How we set new world records in breaking Playfair
+L600: ciphertexts. Cryptologia Volume 46, 2021 (4): 302-
+L601: 322
+L602: Jarl Van Eycke. 2016. AZdecrypt 1.22. https://forum.
+L603: In addition, Louie improved the pre-filtering,
+L604: cross-weighting between different corpora, and
+L605: the use of dynamic range in model representation.
+L606: With these improvements, data like Bitcoin
+L607: addresses or long strings of non-English text can
+L608: still be used, which will help lead to more accurate
+L609: frequency counts.
+L610: zodiackillerciphers.com/community/zodiac-cipher-
+L611: mailings-discussion/azdecrypt-1-19b/
+L612: Elonka Dunin, Klaus Schmeh. 2022. Codebreaking: A
+L613: Practical Guide. No Starch Press, San Francisco:
+L614: 245-247
+L615: David Kahn. 1996. The Codebreakers. Scribner, New
+L616: York: 138
+L617: Nils Kopal. 2019. Cryptanalysis of Homophonic
+L618: Meanwhile, Jarl for his part has been focusing
+L619: on compressing n-grams using neural networks
+L620: with binary weights optimized for fast CPU
+L621: retrieval. He hopes this approach will complement
+L622: Louie’s n-gram system, particularly for larger n-
+L623: grams, as Louie’s system already effectively
+L624: handles unseen n-grams.
+L625: Substitution Ciphers Using Simulated Annealing
+L626: with
+L627: Fixed
+L628: Temperature.
+L629: https://ep.liu.se/ecp/
+L630: 158/012/ecp19158012.pdf
+L631: Lubomir Kubáček. 1994. Confidence limits for
+L632: proportions of linguistic entities. Journal of
+L633: Quantitative Linguistic Volume 1. 1994: 56-61
+L634: David
+L635: Oranchak. 2020. The 340 Is Solved!
+L636: https://www.youtube.com/watch?v=-1oQLPRE21o
+L637: Klaus Schmeh. 2017. Bigram substitution: An old and
+L638: simple encryption algorithm that is hard to break.
+L639: https://scienceblogs.de/klausis-krypto-
+L640: kolumne/2017/02/13/bigram-substitution-an-old-
+L641: and-simple-encryption-algorithm-that-is-hard-to-
+L642: break/
+L643: Klaus Schmeh. 2019a. Can you solve this bigram
+L644: challenge
+L645: and
+L646: set
+L647: a
+L648: new
+L649: world
+L650: record?
+L651: https://scienceblogs.de/klausis-krypto-
+L652: kolumne/2019/07/13/can-you-solve-this-bigram-
+L653: challenge-and-set-a-new-world-record/
+L654: Klaus Schmeh. 2019b. Norbert Biermann solves
+L655: 
+L656: bigram challenge and sets a new world record.
+L657: https://scienceblogs.de/klausis-krypto-
+L658: kolumne/2019/08/13/norbert-biermann-solves-
+L659: bigram-challenge-and-sets-a-new-world-record/
+L660: Figure 2. The amount of text used by Louie to
+L661: generate 8-gram statistics has grown to 10
+L662: terabytes. The sources are shown in this diagram.
+L663: Klaus Schmeh. 2019c. Solve this bigram challenge and
+L664: set a new world record. https://scienceblogs.de/
+L665: klausis-krypto-kolumne/2019/10/07/solve-this-
+L666: bigram-challenge-and-set-a-new-world-record/
+L667: The enhancements currently being made by Jarl
+L668: and Louie to their software tools may ultimately
+L669: pave the way for solving the 600-letter challenge.
+L670: Klaus Schmeh. 2019d. Bigram 1000 challenge solved,
+L671: Acknowledgments
+L672: new world record set. https://scienceblogs.de/
+L673: klausis-krypto-kolumne/2019/10/27/bigram-1000-
+L674: challenge-solved-new-world-record-set/
+L675: Klaus Schmeh. 2019e. Solve this bigram challenge and
+L676: The authors would like to thank Richard Bean,
+L677: Norbert Biermann, Thomas Bosbach, Thomas
+L678: Ernst, Nils Kopal, Armin Krauß, George Lasry,
+L679: Dave Oranchak, and Christoph Tenzer.
+L680: set a new world record. https://scienceblogs.de/
+L681: klausis-krypto-kolumne/2019/12/12/solve-this-
+L682: bigram-challenge-and-set-a-new-world-record-2/
+L683: Klaus Schmeh. 2019f. Bigram 750 challenge solved,
+L684: new world record set. https://scienceblogs.de/
+L685: 139
+L686: Klaus Schmeh. 2021. Jarl Van Eycke löst 400 Jahre
+L687: klausis-krypto-kolumne/2019/12/19/bigram-750-
+L688: challenge-solved-new-world-record-set/
+L689: Klaus Schmeh. 2020. Solve the Bigram 600 challenge
+L690: alte Längengrad-Botschaft. https://scienceblogs.de/
+L691: klausis-krypto-kolumne/2021/02/18/jarl-van-
+L692: eycke-loest-400-jahre-alte-laengengrad-botschaft/
+L693: David Vierra. 2023. Solutions to Feynman Ciphers #2
+L694: and set a new world record. https://scienceblogs.de/
+L695: klausis-krypto-kolumne/2020/03/03/solve-the-
+

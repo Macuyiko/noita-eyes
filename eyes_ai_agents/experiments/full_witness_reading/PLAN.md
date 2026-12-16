@@ -1,0 +1,23 @@
+# Inspect the retained complete witness's actual operation stream
+
+One fixedkey evidence/full_fit.json, noalternatekey/LM/plaintextsearch. Sole
+full1036data/corpus.json. Physicallydecodeeachpanel byfinding currentcardposition,
+uniqueoperationhead thenpermute/readtop. Compareindependentbaselinecard-position
+decoderANDstoredschedules/fullstoredciphertexts. UnknownoperationrowIDsarenot
+letters; sourceisuserprovidedcommunitytable/authorshipunverified.
+
+Exploratorydescriptor promptedbyalreadyviewedperiod4prefixes (notunseen): for
+eachpanel/primitiveperiod1..8 findlongestexactperiodicspan containingatleast3
+fullperiods; tiesearlieststart. No otherperiods/framing/decodedalphabetfit. A
+fixedsymbol-to-character map preservesanysuchperiod; injectivemap preserves
+primitiveperiod. This cannot excludeintentionalrefrains, word/variableunits,
+additionaldecodingstages oralllanguages. No readabilityscore/significance.
+
+Beforeactual periodicmechanics positive[0,1,2,3]*4 andone-internaldamage.
+Controls16seed307001operation-IDreorderings oftheSAMEphysicalkey; whole1036
+decode/replaymustunchangedcipher andsameperiodicpositions withrootIDsrenamed.
+Invariancesnotstatisticalnull/keyrecovery. IndependentreverseLCPperiodfinder
+vsforwardscan/allfullkeydecodes-sourcecoordinates/roots/operationreorderings/
+input-key-code-planhashes. Baselineverifybeforenewclaim. No oldworkspacecode,
+source acquisition, candidatekeyregeneration, cipher/alphabet/languageexclusion.
+Raw0basedheaderinclusivehalfopen, alltarget/keyalreadyexposed/fullfitnotforecast.

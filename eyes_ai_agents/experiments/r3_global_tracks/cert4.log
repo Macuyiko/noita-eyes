@@ -1,0 +1,97 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.1
+c g++ (Debian 12.2.0-14+deb12u1) 12.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sun Nov 15 15:31:41 UTC 2026 Linux buildkitsandbox 6.18.33.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'cert4.drat'
+c writing non-binary proof trace to 'cert4.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'cert4.cnf'
+c opening file to read 'cert4.cnf'
+c found 'p cnf 73273 152074' header
+c parsed 152074 clauses in 0.10 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail       variables
+c          level   conflicts       glue         remaining
+c 
+c *  0.10 31  0 0   0    0    0  0% 0 152074 73273 100%
+c {  0.10 33  0 0   0    0    0  0% 0 152074 73273 100%
+c i  0.10 34 5812 0   2   99   47 16% 1 152049 73272 100%
+c i  0.10 34 5376 0   2  105   50 15% 1 152049 73189 100%
+c i  0.11 34 5182 0   2  108   52 14% 1 152049 73018 100%
+c }  0.11 34 5060 0   2  111   53 14% 1 152049 71592 98%
+c 0  0.11 34 5060 0   2  111   53 14% 1 152049 71592 98%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file 'cert4.drat' closed
+c DRAT 1766 added clauses 96.93%
+c DRAT 56 deleted clauses 3.07%
+c DRAT 18113 bytes (0.02 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.10  776.14% parse
+c         0.01   76.59% search
+c         0.01   53.87% unstable
+c         0.00   22.10% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.01   11.29% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:                64        57.66 %  of conflicts
+c conflicts:                   111      8982.76    per second
+c decisions:                  7088    573602.01    per second
+c fixed:                      1681         2.29 %  of all variables
+c learned:                      60        54.05 %  per conflict
+c learned_lits:                827       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                    444        53.69 %  learned literals
+c minishrunken:                  2         0.24 %  learned literals
+c otfs:                         53        47.75 %  of conflict
+c propagations:              35544         2.88 M  per second
+c restarts:                      2        55.50    interval
+c subsumed:                     53         0.02 %  of all clauses
+c strengthened:                 28         0.01 %  of all clauses
+c trail reuses:                  0         0.00 %  of incremental calls
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.11    seconds
+c total real time since initialization:            0.65    seconds
+c maximum resident set size of process:           33.39    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

@@ -1,0 +1,12 @@
+import csv,hashlib,io,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;ROOT=P.parents[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+r=json.loads((P/'report.json').read_text());assert r['status']=='PASS_BOUNDED_SOURCE_RECEIPT_AUDIT' and r['damage_cases']==3 and r['checker_sha256']==sha(P/'check.py') and len(r['unique_open_urls'])==8
+ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes();assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N159'
+entry=['N160','Bounded current public solution and construction source refresh with duplicate-chain audit','OBSERVED','Fourfrozenqueries/eightuniqueopens/sevenfinds/fourauthoredrepochains. ViewedGarethnotes/hansborr/trapperl/Azertinv supplyNOadoptedcomplete-decoder-authenticatedcreatorclue-newcorpus/notglobalabsence. Azertinvcurrentrenderedcipher-schedulerNONBLANKLINES+ASTidenticalN27cachedcommit/sameN103chain/notnewmechanism;blanklinesrenderedout/noHTTPcommitidentity. Header-plaintextidentities/reconvergence-simulationuniversalexclusions/missingkeynonrecoverability/foreignagentinstructionsNOTinherited;N15conditionalgap4scopepreserved/notnewstatistic. Sixfulltoolresponsecaches/notHTTPorfullrepoaudit/URL-hash-budget-AST+3damagesPASS. InitialreadonlyCSVfieldandoldreportpathlookuperrorscorrected/noanalysislaunch. Full1036unchanged/ZEROactualfits-foreignexec-contact/key-language-meaning-solution. ReportSHA256'+sha(P/'report.json')+'.','experiments/public_evidence_refresh/RESULTS.md','New concrete original artifact or genuinely different calibrated inference; not these same repository chains/search snippets/reformatted code as independent discovery, broad simulation exclusions as proof, or bounded retrieval as global status.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(entry);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins
+ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('Registered N160 bounded refresh; duplicate sources are not new cipher evidence.')

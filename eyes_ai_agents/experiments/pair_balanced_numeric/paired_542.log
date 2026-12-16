@@ -1,0 +1,281 @@
+
+Starting CP-SAT solver v9.15.6755
+Parameters: random_seed: 686 max_time_in_seconds: 2.8992295000061858 log_search_progress: true cp_model_presolve: false stop_after_first_solution: true log_to_stdout: false num_workers: 16
+Setting number of shared tree workers to 6
+
+Initial satisfaction model '': (model_fingerprint: 0x6dba61fe2f43488b)
+#Variables: 2'372 (2'259 primary variables)
+  - 2'372 Booleans in [0,1]
+#kLinear0: 13
+#kLinear1: 67
+#kLinear2: 6'888
+#kLinear3: 1
+#kLinearN: 77'033 (#terms: 538'913)
+
+Starting presolve at 0.11s
+
+Presolve summary:
+  - 0 affine relations were detected.
+  - rule 'linear1: x in domain' was applied 67 times.
+  - rule 'linear: always true' was applied 5'507 times.
+  - rule 'linear: fixed or dup variables' was applied 81 times.
+
+Presolved satisfaction model '': (model_fingerprint: 0x6adee968ea082cae)
+#Variables: 2'372 (2'326 primary variables)
+  - 2'305 Booleans in [0,1]
+  - 67 constants in {1} 
+#kLinear0: 80
+#kLinear2: 1'314
+#kLinear3: 1
+#kLinearN: 77'033 (#terms: 505'781)
+[Symmetry] Graph for symmetry has 139'429 nodes and 567'041 arcs.
+[Symmetry] Symmetry computation done. time: 0.0552505 dtime: 0.0506932
+
+Preloading model.
+#Model   0.45s var:2305/2372 constraints:78348/78428
+
+Starting search at 0.45s with 16 workers.
+13 full problem subsolvers: [default_lp, max_lp, no_lp, probing, probing_max_lp, quick_restart, quick_restart_no_lp, shared_tree(6)]
+3 first solution subsolvers: [fj, fs_random, fs_random_no_lp]
+2 interleaved subsolvers: [feasibility_pump, rins/rens]
+2 helper subsolvers: [neighborhood_helper, synchronization_agent]
+
+#1       1.26s fs_random_no_lp (fixed_bools=67/2372)
+
+Task timing                      n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+           'default_lp':         1 [817.02ms, 817.02ms] 817.02ms   0.00ns 817.02ms         2 [ 50.44ms,    1.16s] 605.78ms 555.34ms    1.21s
+     'feasibility_pump':         2 [215.55ms, 376.65ms] 296.10ms  80.55ms 592.20ms         1 [193.23ms, 193.23ms] 193.23ms   0.00ns 193.23ms
+                   'fj':         1 [218.03ms, 218.03ms] 218.03ms   0.00ns 218.03ms         1 [100.42ms, 100.42ms] 100.42ms   0.00ns 100.42ms
+            'fs_random':         1 [   1.13s,    1.13s]    1.13s   0.00ns    1.13s         2 [ 52.69ms, 904.80ms] 478.75ms 426.05ms 957.49ms
+      'fs_random_no_lp':         1 [804.55ms, 804.55ms] 804.55ms   0.00ns 804.55ms         2 [ 33.19ms,    1.19s] 612.40ms 579.21ms    1.22s
+               'max_lp':         1 [817.22ms, 817.22ms] 817.22ms   0.00ns 817.22ms         1 [491.80ms, 491.80ms] 491.80ms   0.00ns 491.80ms
+                'no_lp':         1 [816.57ms, 816.57ms] 816.57ms   0.00ns 816.57ms         2 [ 33.19ms,    1.21s] 619.18ms 585.99ms    1.24s
+              'probing':         1 [815.20ms, 815.20ms] 815.20ms   0.00ns 815.20ms         2 [ 47.17ms,  93.85ms]  70.51ms  23.34ms 141.02ms
+       'probing_max_lp':         1 [816.70ms, 816.70ms] 816.70ms   0.00ns 816.70ms         1 [463.04ms, 463.04ms] 463.04ms   0.00ns 463.04ms
+        'quick_restart':         1 [816.61ms, 816.61ms] 816.61ms   0.00ns 816.61ms         2 [ 54.16ms,    1.16s] 607.63ms 553.47ms    1.22s
+  'quick_restart_no_lp':         1 [815.50ms, 815.50ms] 815.50ms   0.00ns 815.50ms         2 [ 33.19ms,    1.26s] 646.49ms 613.30ms    1.29s
+            'rins/rens':         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+          'shared_tree':         1 [817.13ms, 817.13ms] 817.13ms   0.00ns 817.13ms         2 [ 54.16ms, 467.64ms] 260.90ms 206.74ms 521.80ms
+          'shared_tree':         1 [817.41ms, 817.41ms] 817.41ms   0.00ns 817.41ms         2 [ 55.08ms, 452.80ms] 253.94ms 198.86ms 507.88ms
+          'shared_tree':         1 [817.86ms, 817.86ms] 817.86ms   0.00ns 817.86ms         2 [ 52.69ms, 451.11ms] 251.90ms 199.21ms 503.80ms
+          'shared_tree':         1 [818.17ms, 818.17ms] 818.17ms   0.00ns 818.17ms         2 [ 50.44ms, 521.87ms] 286.15ms 235.72ms 572.31ms
+          'shared_tree':         1 [818.52ms, 818.52ms] 818.52ms   0.00ns 818.52ms         2 [ 54.78ms, 510.56ms] 282.67ms 227.89ms 565.34ms
+          'shared_tree':         1 [818.61ms, 818.61ms] 818.61ms   0.00ns 818.61ms         2 [ 56.37ms, 581.88ms] 319.13ms 262.76ms 638.25ms
+
+Search stats              Bools  Conflicts  Branches  Restarts  BacktrackToRoot  Backtrack  BoolPropag  IntegerPropag
+           'default_lp':  2'372          0   159'801         0           38'160     39'544      49'670        209'404
+            'fs_random':  2'372          0   121'190         0           30'467     31'779      37'899        159'022
+      'fs_random_no_lp':  2'372        257   162'734         2           38'230     39'871      68'650        217'584
+               'max_lp':  2'372          0     4'610         0            4'610      4'610       3'065          7'608
+                'no_lp':  2'372        617   162'818         2           38'230     40'223      89'772        218'659
+              'probing':  2'372          0     4'652         0            4'652      4'652       3'069          7'654
+       'probing_max_lp':  2'372          0     4'610         0            4'610      4'610       3'065          7'608
+        'quick_restart':  2'372          0   159'797         0           38'160     39'544      49'668        209'398
+  'quick_restart_no_lp':  2'372        339   176'912        31           38'259     39'982      96'456        251'163
+          'shared_tree':  2'373          0     4'790         0            4'610      4'610       3'445          8'167
+          'shared_tree':  2'373          0     4'880         0            4'610      4'610       3'442          8'254
+          'shared_tree':  2'373          0     4'944         0            4'610      4'610       3'385          8'261
+          'shared_tree':  2'373          0     4'968         0            4'610      4'610       3'466          8'366
+          'shared_tree':  2'373          0     4'986         0            4'610      4'610       3'446          8'364
+          'shared_tree':  2'373          0     5'000         0            4'610      4'610       3'445          8'377
+
+SAT formula               Fixed  Equiv  Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+           'default_lp':     67      2  2'372    2'303          2'346            69'473                 0
+            'fs_random':     67      2  2'372    2'303          2'346            69'473                 0
+      'fs_random_no_lp':     67      2  2'372    2'303          2'346            69'473               256
+               'max_lp':     67      2  2'372    2'303          2'346            69'479                 0
+                'no_lp':     67      2  2'372    2'303          2'346            69'476               493
+              'probing':     67      2  2'372    2'303          2'346            69'479                 0
+       'probing_max_lp':     67      2  2'372    2'303          2'346            69'479                 0
+        'quick_restart':     67      2  2'372    2'303          2'346            69'473                 0
+  'quick_restart_no_lp':     67      2  2'372    2'303          2'346            69'473               306
+          'shared_tree':     68      2  2'373    2'303          2'346            69'479                 0
+          'shared_tree':     68      2  2'373    2'303          2'346            69'479                 0
+          'shared_tree':     68      2  2'373    2'303          2'346            69'479                 0
+          'shared_tree':     68      2  2'373    2'303          2'346            69'479                 0
+          'shared_tree':     68      2  2'373    2'303          2'346            69'479                 0
+          'shared_tree':     68      2  2'373    2'303          2'346            69'479                 0
+
+SAT stats                 ClassicMinim  LitRemoved  LitRemovedBinary  LitLearned  LitForgotten  Subsumed
+           'default_lp':             0           0                 0           0             0         0
+            'fs_random':             0           0                 0           0             0         0
+      'fs_random_no_lp':           100         641                 2      15'859             0         0
+               'max_lp':             0           0                 0           0             0         0
+                'no_lp':           380       1'450                 1      33'012             0       112
+              'probing':             0           0                 0           0             0         0
+       'probing_max_lp':             0           0                 0           0             0         0
+        'quick_restart':             0           0                 0           0             0         0
+  'quick_restart_no_lp':           127         290                 0      23'287             0        32
+          'shared_tree':             0           0                 0           0             0         0
+          'shared_tree':             0           0                 0           0             0         0
+          'shared_tree':             0           0                 0           0             0         0
+          'shared_tree':             0           0                 0           0             0         0
+          'shared_tree':             0           0                 0           0             0         0
+          'shared_tree':             0           0                 0           0             0         0
+
+Vivification              Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+           'default_lp':   30'328    150'581        0         4          40             351          0
+            'fs_random':   22'563    111'974        0         4          40             275          0
+      'fs_random_no_lp':   30'397    150'920        0         4          40             352          0
+               'max_lp':        0          0        0         0           0               0          0
+                'no_lp':   30'397    150'920        0         4          40             352          0
+              'probing':        0          0        0         0           0               0          0
+       'probing_max_lp':        0          0        0         0           0               0          0
+        'quick_restart':   30'328    150'581        0         4          40             351          0
+  'quick_restart_no_lp':   30'397    150'920        0         4          40             352          0
+          'shared_tree':        0          0        0         0           0               0          0
+          'shared_tree':        0          0        0         0           0               0          0
+          'shared_tree':        0          0        0         0           0               0          0
+          'shared_tree':        0          0        0         0           0               0          0
+          'shared_tree':        0          0        0         0           0               0          0
+          'shared_tree':        0          0        0         0           0               0          0
+
+Clause deletion           at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten  promoted  conflicts
+           'default_lp':        0             0          0             0          0              0          0           4            0          1        0           0          0         0          0
+            'fs_random':        0             0          0             0          0              0          0           4            0          1        0           0          0         0          0
+      'fs_random_no_lp':        0             0          0             0          1              0          0           4            0          1        0           0          0       531        257
+               'max_lp':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+                'no_lp':        0             0          0           108          9              0          4           4            0          1        0           0          0     1'321        617
+              'probing':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+       'probing_max_lp':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+        'quick_restart':        0             0          0             0          0              0          0           4            0          1        0           0          0         0          0
+  'quick_restart_no_lp':        0             0          0            23          1              0          9           4            0          1        0           0          0       511        339
+          'shared_tree':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+          'shared_tree':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+          'shared_tree':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+          'shared_tree':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+          'shared_tree':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+          'shared_tree':        0             0          0             0          0              0          0           0            0          0        0           0          0         0          0
+
+Lp stats             Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+      'default_lp':          1         549          0        3        0        0
+       'fs_random':          1         571          0        2        0        0
+          'max_lp':          1         139          0        0        1        0
+         'probing':          1       1'577        495       15        0        0
+  'probing_max_lp':          1         158          0        0        1        0
+   'quick_restart':          1         525          0        2        0        0
+     'shared_tree':          1       3'265          0       66        1        0
+     'shared_tree':          1       3'273          0       60        1        0
+     'shared_tree':          1       3'400          0       61        1        0
+     'shared_tree':          1       3'609          0       56        0        0
+     'shared_tree':          1       3'633          0       53        0        0
+     'shared_tree':          1       3'942          0       52        1        0
+
+Lp dimension               Final dimension of first component
+      'default_lp':       73 rows, 2305 columns, 5533 entries
+       'fs_random':       68 rows, 2305 columns, 5361 entries
+          'max_lp':  78255 rows, 2305 columns, 508226 entries
+         'probing':      373 rows, 2305 columns, 8428 entries
+  'probing_max_lp':  78255 rows, 2305 columns, 508226 entries
+   'quick_restart':       68 rows, 2305 columns, 5361 entries
+     'shared_tree':     776 rows, 2305 columns, 10544 entries
+     'shared_tree':     809 rows, 2305 columns, 10564 entries
+     'shared_tree':     814 rows, 2305 columns, 10572 entries
+     'shared_tree':     820 rows, 2305 columns, 10576 entries
+     'shared_tree':     880 rows, 2305 columns, 11097 entries
+     'shared_tree':     892 rows, 2305 columns, 10991 entries
+
+Lp debug             CutPropag  CutEqPropag  Adjust  Overflow    Bad  BadScaling
+      'default_lp':          0            0       0         0      0           0
+       'fs_random':          0            0       0         0      0           0
+          'max_lp':          0            0       0         0      0           0
+         'probing':          0            0       0         0  4'988           0
+  'probing_max_lp':          0            0       0         0      0           0
+   'quick_restart':          0            0       0         0      0           0
+     'shared_tree':          0            0       0         0      0           0
+     'shared_tree':          0            0       0         0      0           0
+     'shared_tree':          0            0       0         0      0           0
+     'shared_tree':          0            0       0         0      0           0
+     'shared_tree':          0            0       0         0      0           0
+     'shared_tree':          0            0       0         0      0           0
+
+Lp pool              Constraints  Updates  Simplif  Merged  Shortened  Split  Strengthened  Cuts/Call
+      'default_lp':       78'255        0        0       0          0      0        40'116        0/0
+       'fs_random':       78'255        0        0       0          0      0        40'116        0/0
+          'max_lp':       78'255        0        0       0          0      0        40'116        0/0
+         'probing':       78'750        0        0       0          0      0        40'124    495/782
+  'probing_max_lp':       78'255        0        0       0          0      0        40'116        0/0
+   'quick_restart':       78'255        0        0       0          0      0        40'116        0/0
+     'shared_tree':       78'255        0        0       0          0      0        40'116        0/0
+     'shared_tree':       78'255        0        0       0          0      0        40'116        0/0
+     'shared_tree':       78'255        0        0       0          0      0        40'116        0/0
+     'shared_tree':       78'255        0        0       0          0      0        40'116        0/0
+     'shared_tree':       78'255        0        0       0          0      0        40'116        0/0
+     'shared_tree':       78'255        0        0       0          0      0        40'116        0/0
+
+Lp Cut           probing
+         CG_FF:       10
+          CG_K:        4
+          CG_R:       13
+      MIR_1_FF:       40
+       MIR_1_K:       19
+       MIR_1_R:       64
+      MIR_2_FF:       42
+       MIR_2_K:       12
+      MIR_2_KL:        1
+       MIR_2_R:       35
+      MIR_3_FF:       23
+       MIR_3_K:        1
+       MIR_3_R:       21
+      MIR_4_FF:       15
+       MIR_4_R:       12
+      MIR_5_FF:        6
+       MIR_5_R:        7
+      MIR_6_FF:        2
+       MIR_6_R:        6
+  ZERO_HALF_FF:       15
+   ZERO_HALF_K:        9
+   ZERO_HALF_R:      138
+
+LNS stats       Improv/Calls  Closed  Difficulty  TimeLimit
+  'rins/rens':           0/0      0%    5.00e-01       0.10
+
+LS stats                                Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+  'fj_restart_decay_compound_perturb':        1                  1         0     1'009            857         60              0         19'951
+
+Solutions (1)         Num   Rank
+  'fs_random_no_lp':    1  [0,0]
+
+Solution repositories    Added  Queried  Synchro
+    'alternative_path':      0        0        0
+      'best_solutions':      1        0        1
+   'fj solution hints':      0        0        0
+        'lp solutions':      0        0        0
+                'pump':      0        0
+
+Clauses shared            #Exported  #Imported  #BinaryRead  #BinaryTotal
+           'default_lp':          0          0            0             0
+            'fs_random':          0          0            0             0
+      'fs_random_no_lp':          0          0            0             0
+               'max_lp':          0          0            0             0
+                'no_lp':          0          0            0             0
+              'probing':          0          0            0             0
+       'probing_max_lp':          0          0            0             0
+        'quick_restart':          0          0            0             0
+  'quick_restart_no_lp':          0          0            0             0
+          'shared_tree':          0          0            0             0
+          'shared_tree':          0          0            0             0
+          'shared_tree':          0          0            0             0
+          'shared_tree':          0          0            0             0
+          'shared_tree':          0          0            0             0
+          'shared_tree':          0          0            0             0
+
+LRAT_status: NA
+CpSolverResponse summary:
+status: OPTIMAL
+objective: NA
+best_bound: NA
+integers: 2305
+booleans: 2372
+conflicts: 257
+branches: 162734
+propagations: 68650
+integer_propagations: 217584
+restarts: 2
+lp_iterations: 0
+walltime: 1.63483
+usertime: 1.63483
+deterministic_time: 11.8393
+gap_integral: 0
+solution_fingerprint: 0xaa9ab2176d32cc2d
+

@@ -1,0 +1,94 @@
+{
+  "experiment": "N125",
+  "status": "SOURCE_RECOVERED_NOT_NOITA_MECHANISM",
+  "requests": 6,
+  "web_failures": 2,
+  "successful_https": 4,
+  "total_raw_bytes": 18944,
+  "ref_in_urls": "f5b9bbd680499302321e83633f4051ac0e85252d",
+  "git_tree_or_creator_authentication": false,
+  "files": {
+    "tree.html": "c2b8f9f29eadf3f20cc568ce6d5e92321ad248fa95a31d3acc363c7425af7fcc",
+    "herm.lua.txt": "7f7c525eb2b3716074167ff2ac6c963897b962e86dd3ab9dd33f9a7ccadb0cdb",
+    "wadsworth.lua.txt": "2ac2886ddc9d72bf825b4087b1a93d371c1f64ba7fffa913d2c3d60f02c39476",
+    "hermetic.lua.txt": "6d3f82f05b65453b0d13bce78b71ba54203640bb9962f204abefdc76a57cf36c"
+  },
+  "active_input_ring_parts": [
+    38,
+    76
+  ],
+  "active_input_ring_positions": 114,
+  "distinct_input_characters": 37,
+  "sample_string_lengths": [
+    92,
+    154,
+    92,
+    147,
+    113,
+    97,
+    151,
+    169,
+    78
+  ],
+  "claims": [
+    {
+      "file": "herm.lua.txt",
+      "needle": "state:reset()",
+      "line": 11,
+      "sha256": "7f7c525eb2b3716074167ff2ac6c963897b962e86dd3ab9dd33f9a7ccadb0cdb",
+      "scope": "The demo resets its shared wheel state for each listed sample."
+    },
+    {
+      "file": "herm.lua.txt",
+      "needle": "state:run(1, 2, message)",
+      "line": 12,
+      "sha256": "7f7c525eb2b3716074167ff2ac6c963897b962e86dd3ab9dd33f9a7ccadb0cdb",
+      "scope": "The demo drives ring1 and reads ring2."
+    },
+    {
+      "file": "herm.lua.txt",
+      "needle": "abc.ascii32",
+      "line": 8,
+      "sha256": "7f7c525eb2b3716074167ff2ac6c963897b962e86dd3ab9dd33f9a7ccadb0cdb",
+      "scope": "The output alphabet is referenced by this identifier; alphabets.lua was not fetched."
+    },
+    {
+      "file": "wadsworth.lua.txt",
+      "needle": ":find(character, 2 + offset, true)",
+      "line": 29,
+      "sha256": "2ac2886ddc9d72bf825b4087b1a93d371c1f64ba7fffa913d2c3d60f02c39476",
+      "scope": "Search starts after the current input-ring position."
+    },
+    {
+      "file": "wadsworth.lua.txt",
+      "needle": "mechanism.offset = mechanism.offset + shift",
+      "line": 40,
+      "sha256": "2ac2886ddc9d72bf825b4087b1a93d371c1f64ba7fffa913d2c3d60f02c39476",
+      "scope": "Both rings use one accumulated forward offset."
+    },
+    {
+      "file": "wadsworth.lua.txt",
+      "needle": "mechanism.offset % #mechanism[ring]",
+      "line": 28,
+      "sha256": "2ac2886ddc9d72bf825b4087b1a93d371c1f64ba7fffa913d2c3d60f02c39476",
+      "scope": "Readout uses that offset modulo the selected ring length."
+    },
+    {
+      "file": "hermetic.lua.txt",
+      "needle": "return {",
+      "line": 1,
+      "sha256": "6d3f82f05b65453b0d13bce78b71ba54203640bb9962f204abefdc76a57cf36c",
+      "scope": "Nine literal numbered English sample strings, not established Noita plaintext."
+    }
+  ],
+  "negative_claim_checks": 3,
+  "code_sha256": "a61f26cafac06208a4a29443ddc3cf92ab0f83b39b4cec2344da7947075105ec",
+  "bindings": {
+    "PROTOCOL.md": "16e0dae26fca7aba99e1f50573eea3ba595262015a3038ceeea22434224ff76b",
+    "web_failures.json": "a318cfe8412d77095919fd3b3da5702156a7b67b55d2a02390a1d65e4f30efca",
+    "requests.jsonl": "ed36537ac7453e039270c72b6ca5892beeef4964823c2079ea42b3ccefcf5ba1",
+    "fetch.py": "1d67657f408c048d58fc2a1b6192aa943bf1e2d5ef006c7676bf9d6ca3dd7b98",
+    "fetch_dependencies.py": "2fcc7fb9c2406f117217c43671f9af18c6ca122e011d50e329473b719de4b47f"
+  },
+  "scope": "Literal source inspection only; no Lua execution/import, ciphertext fitting, supplied plaintext promotion, key/language inference, general Wadsworth exclusion or solution. ascii32 definition unread."
+}

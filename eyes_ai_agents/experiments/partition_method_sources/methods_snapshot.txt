@@ -1,0 +1,375 @@
+Bayesian Inference for Zodiac and Other Homophonic Ciphers (https://aclanthology.org/P11-1025.pdf)
+citeturn173view0 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 9; Source: open({"ref_id":"turn172view0","lineno":217}); Total lines: 564
+L161@P2: Zodiac-408 cipher: Homophonic ciphers without spaces have been used extensively in the past to
+L162@P2: encrypt secret messages. One of the most famous
+L163@P2: homophonic ciphers in history was used by the infamous Zodiac serial killer in the 1960’s. The killer
+L164@P2: sent a series of encrypted messages to newspapers
+L165@P2: and claimed that solving the ciphers would reveal
+L166@P2: clues to his identity. The identity of the Zodiac killer
+L167@P2: remains unknown to date. However, the mystery
+L168@P2: surrounding this has sparked much interest among
+L169@P2: cryptanalysis experts and amateur enthusiasts.
+L170@P2: The Zodiac messages include two interesting ciphers: (1) a 408-symbol homophonic cipher without
+L171@P2: spaces (which was solved manually by hand), and
+L172@P2: (2) a similar looking 340-symbol cipher that has yet
+L173@P2: to be solved.
+L174@P2: Here is a sample of the Zodiac-408 cipher message:
+L175@P2: ...
+L176@P2: and the corresponding section from the original
+L177@P2: English plaintext message:
+L178@P2: I L I K E K I L L I N G P E O P L
+L179@P2: E B E C A U S E I T I S S O M U C
+L180@P2: H F U N I T I S M O R E F U N T H
+L181@P2: A N K I L L I N G W I L D G A M E
+L182@P2: I N T H E F O R R E S T B E C A U
+L183@P2: S E M A N I S T H E M O S T D A N
+L184@P2: G E R O U E A N A M A L O F A L L
+L185@P2: T O K I L L S O M E T H I N G G I
+L186@P2: ...
+L187@P2: Besides the difficulty with missing word boundaries and non-determinism associated with the key,
+L188@P2: the Zodiac-408 cipher poses several additional challenges which makes it harder to solve than any
+L189@P2: standard homophonic cipher. There are spelling
+L190@P2: mistakes in the original message (for example,
+L191@P2: the English word “PARADISE” is misspelt as
+L192@P2-3: 241“PARADICE”) which can divert a dictionary-based
+L193@P3: attack. Also, the last 18 characters of the plaintext
+L194@P3: message does not seem to make any sense (“EBEORIETEMETHHPITI”).
+L195@P3: Data: Figure 1 (bottom) displays the Zodiac-408
+L196@P3: cipher (consisting of 408 tokens, 54 symbol types)
+L197@P3: along with the original plaintext message. We run
+L198@P3: the new decipherment method (described in Section 3.1) and show that our approach can successfully solve the Zodiac-408 cipher.
+L199@P3: 3 Decipherment
+L200@P3: Given a ciphertext message c1...cn, the goal of decipherment is to uncover the hidden plaintext message p1...pn. The size of the keyspace (i.e., number of possible key mappings) that we have to navigate during decipherment is huge—a simple substitution cipher has a keyspace size of 26!, whereas a
+L201@P3: homophonic cipher such as the Zodiac-408 cipher
+L202@P3: has 2654 possible key mappings.
+L203@P3: Next, we describe a new Bayesian decipherment
+L204@P3: approach for tackling substitution ciphers.
+L205@P3: 3.1 Bayesian Decipherment
+L206@P3: Bayesian inference methods have become popular
+L207@P3: in natural language processing (Goldwater and Griffiths, 2007; Finkel et al., 2005; Blunsom et al., 2009;
+L208@P3: Chiang et al., 2010). Snyder et al. (2010) proposed
+L209@P3: a Bayesian approach in an archaeological decipherment scenario. These methods are attractive for their
+L210@P3: ability to manage uncertainty about model parameters and allow one to incorporate prior knowledge
+L211@P3: during inference. A common phenomenon observed
+L212@P3: while modeling natural language problems is sparsity. For simple letter substitution ciphers, the original substitution key exhibits a 1-to-1 correspondence
+L213@P3: between the plaintext letters and cipher types. It is
+L214@P3: not easy to model such information using conventional methods like EM. But we can easily specify priors that favor sparse distributions within the
+L215@P3: Bayesian framework.
+L216@P3: Here, we propose a novel approach for deciphering substitution ciphers using Bayesian inference.
+L217@P3: Rather than enumerating all possible keys (26! for
+L218@P3: a simple substitution cipher), our Bayesian framework requires us to sample only a small number of
+L219@P3: keys during the decipherment process.
+L220@P3: Probabilistic Decipherment: Our decipherment
+L221@P3: method follows a noisy-channel approach. We are
+L222@P3: faced with a ciphertext sequence c = c1...cn and
+L223@P3: we want to find the (English) letter sequence p =
+L224@P3: p1...pn that maximizes the probability P(p|c).
+L225@P3: We first formulate a generative story to model the
+L226@P3: process by which the ciphertext sequence is generated.
+L227@P3: 1. Generate an English plaintext sequence p =
+L228@P3: p1...pn, with probability P(p).
+L229@P3: 2. Substitute each plaintext letter pi with a ciphertext token ci
+L230@P3: , with probability P(ci|pi) in order
+L231@P3: to generate the ciphertext sequence c = c1...cn.
+L232@P3: We build a statistical English language model
+L233@P3: (LM) for the plaintext source model P(p), which
+L234@P3: assigns a probability to any English letter sequence.
+L235@P3: Our goal is to estimate the channel model parameters θ in order to maximize the probability of the
+L236@P3: observed ciphertext c:
+L237@P3: arg max
+L238@P3: θ
+L239@P3: P(c) = arg max
+L240@P3: θ
+L241@P3: X
+L242@P3: p
+L243@P3: Pθ(p, c) (1)
+L244@P3: = arg max
+L245@P3: θ
+L246@P3: X
+L247@P3: p
+L248@P3: P(p) · Pθ(c|p) (2)
+L249@P3: = arg max
+L250@P3: θ
+L251@P3: X
+L252@P3: p
+L253@P3: P(p) ·
+L254@P3: Yn
+L255@P3: i=1
+L256@P3: Pθ(ci|pi) (3)
+L257@P3: We estimate the parameters θ using Bayesian
+L258@P3: learning. In our decipherment framework, a Chinese
+L259@P3: Restaurant Process formulation is used to model
+L260@P3: both the source and channel. The detailed generative story using CRPs is shown below:
+L261@P3: 1. i ← 1
+L262@P3: 2. Generate the English plaintext letter p1, with
+L263@P3: probability P0(p1)
+L264@P3: 3. Substitute p1 with cipher token c1, with probability P0(c1|p1)
+L265@P3: 4. i ← i + 1
+L266@P3: 5. Generate English plaintext letter pi, with probability
+L267@P3: α · P0(pi|pi−1) + C
+L268@P3: i−1
+L269@P3: 1
+L270@P3: (pi−1, pi)
+L271@P3: α + C
+L272@P3: i−1
+L273@P3: 1
+L274@P3: (pi−1)
+L275@P3-4: 242Plaintext: D E C I P H E R M E N T I S T H E A N A L Y S I S O F D O C U M E N T S
+L276@P4: W R I T T E N I N A N C I E N T L A N G U A G E S W H E R E T H E ...
+L277@P4: Ciphertext: i n g c m p n q s n w f c v f p n o w o k t v c v h u i h g z s n w f v
+L278@P4: r q c f f n w c w o w g c n w f k o w a z o a n v r p n q n f p n ...
+L279@P4: Bayesian solution: D E C I P H E R M E N T I S T H E A N A L Y S I S O F D O C U M E N T S
+L280@P4: W R I T T E N I N A N C I E N T L A N G U A G E S W H E R E T H E ...
+L281@P4: Plaintext: D E C I P H E R M E N T I S T H E A N A L Y S I S
+L282@P4: O F D O C U M E N T S W R I T T E N I N ...
+L283@P4: Ciphertext: 79 57 62 93 95 68 44 77 22 74 59 97 32 86 85 56 82 67 59 67 84 52 86 73 11
+L284@P4: 99 10 45 90 13 61 27 98 71 49 19 60 80 88 85 20 55 59 32 91 ...
+L285@P4: Bayesian solution: D E C I P H E R M E N T I S T H E A N A L Y S I S
+L286@P4: O F D O C U M E N T S W R I T T E N I N ...
+L287@P4: Ciphertext:
+L288@P4: Plaintext:
+L289@P4: Bayesian solution (final decoding): I L I K E K I L L I N G P E O P L E B E C A U S E
+L290@P4: I T I S S O M U C H F U N I T I A M O R E F U N T
+L291@P4: H A N K I L L I N G W I L D G A M E I N T H E F O
+L292@P4: R R E S T B E C A U S E M A N I S T H E M O A T D
+L293@P4: A N G E R T U E A N A M A L O F A L L ...
+L294@P4: (with spaces shown): I L I K E K I L L I N G P E O P L E B E C A U S E
+L295@P4: I T I S S O M U C H F U N I T I A M O R E
+L296@P4: F U N T H A N K I L L I N G W I L D G A M E I N
+L297@P4: T H E F O R R E S T B E C A U S E M A N I S T H E
+L298@P4: M O A T D A N G E R T U E A N A M A L O F A L L ...
+L299@P4: Figure 1: Samples from the ciphertext sequence, corresponding English plaintext message and output from Bayesian
+L300@P4: decipherment (using word+3-gram LM) for three different ciphers: (a) Simple Substitution Cipher (top), (b) Homophonic Substitution Cipher with spaces (middle), and (c) Zodiac-408 Cipher (bottom).
+L301@P4-5: 2436. Substitute pi with cipher token ci
+L302@P5: , with probability
+L303@P5: β · P0(ci|pi) + C
+L304@P5: i−1
+L305@P5: 1
+L306@P5: (pi, ci)
+L307@P5: β + C
+L308@P5: i−1
+L309@P5: 1
+L310@P5: (pi)
+L311@P5: 7. With probability Pquit, quit; else go to Step 4.
+L312@P5: This defines the probability of any given derivation, i.e., any plaintext hypothesis corresponding to
+L313@P5: the given ciphertext sequence. The base distribution P0 represents prior knowledge about the model
+L314@P5: parameter distributions. For the plaintext source
+L315@P5: model, we use probabilities from an English language model and for the channel model, we specify a uniform distribution (i.e., a plaintext letter can
+L316@P5: be substituted with any given cipher type with equal
+L317@P5: probability). C
+L318@P5: i−1
+L319@P5: 1
+L320@P5: represents the count of events
+L321@P5: occurring before plaintext letter piin the derivation
+L322@P5: (we call this the “cache”). α and β represent Dirichlet prior hyperparameters over the source and channel models respectively. A large prior value implies
+L323@P5: that characters are generated from the base distribution P0, whereas a smaller value biases characters
+L324@P5: to be generated with reference to previous decisions
+L325@P5: inside the cache (favoring sparser distributions).
+L326@P5: Efficient inference via type sampling: We use a
+L327@P5: Gibbs sampling (Geman and Geman, 1984) method
+L328@P5: for performing inference on our model. We could
+L329@P5: follow a point-wise sampling strategy, where we
+L330@P5: sample plaintext letter choices for every cipher token, one at a time. But we already know that the
+L331@P5: substitution ciphers described here exhibit determinism in the deciphering direction,1
+L332@P5: i.e., although we
+L333@P5: have no idea about the key mappings themselves,
+L334@P5: we do know that there exists only a single plaintext
+L335@P5: letter mapping for every cipher symbol type in the
+L336@P5: true key. So sampling plaintext choices for every
+L337@P5: cipher token separately is not an efficient strategy—
+L338@P5: our sampler may spend too much time exploring invalid keys (which map the same cipher symbol to
+L339@P5: different plaintext letters).
+L340@P5: Instead, we use a type sampling technique similar
+L341@P5: to the one proposed by Liang et al. (2010). Under
+L342@P5: 1This assumption does not strictly apply to the Zodiac-408
+L343@P5: cipher where a few cipher symbols exhibit non-determinism in
+L344@P5: the decipherment direction as well.
+L345@P5: this scheme, we sample plaintext letter choices for
+L346@P5: each cipher symbol type. In every step, we sample
+L347@P5: a new plaintext letter for a cipher type and update
+L348@P5: the entire plaintext hypothesis (i.e., plaintext letters
+L349@P5: at all corresponding positions) to reflect this change.
+L350@P5: For example, if we sample a new choice pnew for
+L351@P5: a cipher symbol which occurs at positions 4, 10, 18,
+L352@P5: then we update plaintext letters p4, p10 and p18 with
+L353@P5: the new choice pnew.
+L354@P5: Using the property of exchangeability, we derive
+L355@P5: an incremental formula for re-scoring the probability of a new derivation based on the probability of
+L356@P5: the old derivation—when sampling at position i, we
+L357@P5: pretend that the area affected (within a context window around i) in the current plaintext hypothesis occurs at the end of the corpus, so that both the old
+L358@P5: and new derivations share the same cache.2 While
+L359@P5: we may make corpus-wide changes to a derivation
+L360@P5: in every sampling step, exchangeability allows us to
+L361@P5: perform scoring in an efficient manner.
+L362@P5: Combining letter n-gram language models with
+L363@P5: word dictionaries: Many existing probabilistic approaches use statistical letter n-gram language models of English to assign P(p) probabilities to plaintext hypotheses during decipherment. Other decryption techniques rely on word dictionaries (using
+L364@P5: words from an English dictionary) for attacking substitution ciphers.
+L365@P5: Unlike previous approaches, our decipherment
+L366@P5: method combines information from both sources—
+L367@P5: letter n-grams and word dictionaries. We build an
+L368@P5: interpolated word+n-gram LM and use it to assign
+L369@P5: P(p) probabilities to any plaintext letter sequence
+L370@P5: p1...pn.
+L371@P5: 3 The advantage is that it helps direct the
+L372@P5: sampler towards plaintext hypotheses that resemble
+L373@P5: natural language—high probability letter sequences
+L374@P5: which form valid words such as “H E L L O” instead of sequences like “‘T X H R T”. But in addition to this, using letter n-gram information makes
+L375@P5: 2The relevant context window that is affected when sampling at position i is determined by the word boundaries to the
+L376@P5: left and right of i.
+--------------------------------------------------------------------------------
+Solving Substitution Ciphers with Combined Language Models (https://aclanthology.org/C14-1218.pdf)
+citeturn173view1 [wordlim: 200] Crawled: 2 days ago; Content type: application/pdf; Number of pages: 12; Source: open({"ref_id":"turn172view1","lineno":132}); Total lines: 477
+L85@P2: approach achieves a near-zero error rate for ciphers as short as 128 characters.
+L86@P2: Nuhn et al. (2013) set the state of the art by employing beam search to solve substitution ciphers. Their
+L87@P2: method is inexact but fast, allowing them to incorporate higher-order (up to 6-gram) character language
+L88@P2: models. Our work differs in incorporating word-level information for the generation and scoring of
+L89@P2: candidate keys, which improves decipherment accuracy.
+L90@P2: 3 Key Scoring
+L91@P2: Previous work tend to employ either character-level language models or dictionary-type word lists. However, word-level language models have a potential of improving the accuracy and speed of decipherment.
+L92@P2: The information gained from word n-gram frequency is often implicitly used in manual decipherment.
+L93@P2: For example, a 150-year old cipher of Edgar Allan Poe was solved only after three-letter ciphertext
+L94@P2: words were replaced with high-frequency unigrams the, and, and not.
+L95@P2: 3 Similarly, a skilled cryptographer
+L96@P2: might guess that a repeated ‘XQ YWZ’ sequence deciphers as the high-frequency bigram “of the”. We
+L97@P2: incorporate this insight into our candidate key scoring function.
+L98@P2: On the other hand, our character-level language model helps guide the initial stages of the search
+L99@P2: process, when few or no words are discernible, towards English-like letter sequences. In addition, if
+L100@P2: the plaintext contains out-of-vocabulary (OOV) words, which do not occur in the training corpus, the
+L101@P2: character model will favor pronounceable letter sequences. For example, having identified most of the
+L102@P2: words in plaintext “village of XeYoviY and burned it”, our solver selects pecovic as the highest scoring
+L103@P2: word that fits the pattern, which in fact is the correct solution.
+L104@P2: In order to assign a score to a candidate key, we apply the key to the ciphertext, and compute the
+L105@P2: probability of the resulting letter sequence using a combined language model that incorporates both
+L106@P2: character-level and word-level information. With unigram, bigram, and trigram language models over
+L107@P2: both words and characters trained on a large corpus, n-gram models of different orders are combined by
+L108@P2: deleted interpolation (Jelinek and Mercer, 1980). The smoothed word trigram probability Pˆ is:
+L109@P2: Pˆ(wk|wk−2wk−1) = λ1P(wk) + λ2P(wk|wk−1) + λ3P(wk|wk−2wk−1),
+L110@P2: such that the λs sum to 1. The linear coefficients are determined by successively deleting each trigram
+L111@P2: from the training corpus and maximizing the likelihood of the rest of the corpus (Brants, 2000). The
+L112@P2: probability of text s = w1, w2, . . . , wn according to the smoothed word language model is:
+L113@P2: PW (s) = P(w
+L114@P2: n
+L115@P2: 1
+L116@P2: ) = Yn
+L117@P2: k=1
+L118@P2: Pˆ(wk|wk−2wk−1).
+L119@P2: The unigram, bigram, and trigram character language models are combined in a similar manner to yield
+L120@P2: PC(s). The final score is then computed as a linear combination of the log probabilities returned by both
+L121@P2: character and word components:
+L122@P2: score(s) = χ log PC(s) + (1 − χ) log PW (s),
+L123@P2: with the value of χ optimized on a development set. The score of a key is taken to be the score of the
+L124@P2: decipherment that it produces.
+L125@P2: The handling of the OOV words is an important feature of the key scoring algorithm. An incomplete
+L126@P2: decipherment typically contains many OOV words, which according to the above equations would result
+L127@P2: in probability PW (s) being zero. In order to avoid this problem, we replace all OOV words in a decipherment with a special UNKNOWN token for the computation of PW (s). Prior to deriving the word language
+L128@P2: models, a sentence consisting of a single UNKNOWN token is appended to the training corpus. As a result,
+L129@P2: word n-grams that include an UNKNOWN token are assigned very low probability, encouraging the solver
+L130@P2: to favor decipherments containing fewer OOV words.
+L131@P2: 3http://www.newswise.com/articles/edgar-allen-poe-cipher-solved
+L132@P2-3: 23164 Key Mutation
+L133@P3: The process of generating candidate keys can be viewed as constructing a search tree, where a modified
+L134@P3: key is represented as a child of an earlier key. The root of the tree contains the initial key, which is
+L135@P3: generated according to simple frequency analysis (i.e., by mapping the nth most common ciphertext
+L136@P3: character to the nth most common character in the training corpus). We repeatedly spawn new tree
+L137@P3: leaves by modifying the keys of current leaves, while ensuring that each node in the tree has a unique
+L138@P3: key. The fitness of each new key is evaluated by scoring the resulting decipherment, as described in
+L139@P3: Section 3. At the end of computation, we return the key with the highest score as the solution.
+L140@P3: There are an exponential number of possible keys, so it is important to generate new keys that are
+L141@P3: likely to achieve a higher score than the current key. We exploit this observation: any word n-gram can
+L142@P3: be represented as a pattern, or sequence, of repeated letters (Table 1). We identify the pattern represented
+L143@P3: by each word n-gram in the ciphertext, and find a set of pattern-equivalent n-grams from the training
+L144@P3: corpus. For each such n-gram, we generate a corresponding new key from the current key by performing
+L145@P3: a sequence of transpositions.
+L146@P3: Pattern p-equivalent n-grams
+L147@P3: ABCD said, from, have
+L148@P3: ABCC will, jazz, tree
+L149@P3: ABCA that, says, high
+L150@P3: ABCD EFG from you, said the
+L151@P3: ABCA ABD that the, says sam
+L152@P3: ABC DEEFGBCHICG the bookshelves
+L153@P3: Table 1: Examples of pattern-equivalent n-grams.
+L154@P3: Pattern-equivalence (abbreviated as p-equivalence) induces an equivalence relation between n-grams
+L155@P3: (Moore et al., 1999). Formally, two n-grams u and v are p-equivalent (u
+L156@P3: p
+L157@P3: ≡ v) if and only if they satisfy
+L158@P3: the following three conditions, where stands for the space character:
+L159@P3: 1. |u| = |v|
+L160@P3: 2. ∀i: ui = ⇔ vi =
+L161@P3: 3. ∀i, j: ui = uj ⇔ vi = vj
+L162@P3: For example, consider ciphertext ‘ZXCZ ZXV’. Adopting “that”, which is p-equivalent to ‘ZXCZ’, as a
+L163@P3: temporary decipherment of the first word, we generate a new key in which Z maps to t, X to h, and C to
+L164@P3: a. This is accomplished by three letter-pair transpositions in the parent key, producing a child key where
+L165@P3: ‘ZXCZ’ deciphers to “that”. Further keys are generated by matching ‘ZXCZ’ to other p-equivalent words,
+L166@P3: such as “says” and “high”. The process is repeated for the second word ‘ZXV’, and then for the entire
+L167@P3: bigram ‘ZXCZ ZXV’. Each such match induces a series of transpositions resulting in a new key. Leaf
+L168@P3: expansion is summarized in Figure 3.
+L169@P3: In order to avoid spending too much time expanding a single node, we limit the number of replacements for each n-gram in the current decipherment to the k most promising candidates, where k is a
+L170@P3: parameter optimized on a development set. Note that n-grams excluded in this way may still be included
+L171@P3: as part of a higher-order n-gram. For example, if the word birddog is omitted in favor of more promising
+L172@P3: candidates, it might be considered as a part of the bigram struggling birddog.
+L173@P3: Two distinct modes of ranking the candidate n-grams are used throughout the solving process. In the
+L174@P3: initial stage, n-grams are ranked according to the score computed using the method described in Section 3. Thus, the potential replacements for a given ciphertext n-gram are the highest scoring p-equivalent
+L175@P3: n-grams from the training corpus regardless of the form of the decipherment implied by the current key.
+L176@P3: Afterwards, candidates are ranked according to their Hamming distance to the current decipherment,
+L177@P3: with score used only to break ties. This two-stage approach is designed to exploit the fact that the solver
+L178@P3: typically gets closer to the correct decipherment as the search progresses.
+L179@P3-4: 23171: Root contains InitialKey
+L180@P4: 2: for m iterations do
+L181@P4: 3: recursively select optimal Path from Root
+L182@P4: 4: Leaf = last node of Path
+L183@P4: 5: BestLeaf = EXPAND(Leaf, CipherText)
+L184@P4: 6: append BestLeaf to Path
+L185@P4: 7: Max = Path node with the highest score
+L186@P4: 8: assign score of Max to all nodes in Path
+L187@P4: Figure 2: MCTS for decipherment.
+L188@P4: 5 Tree Search
+L189@P4: Nuhn and Ney (2013) show that finding the optimal decipherment with respect to a character bigram
+L190@P4: model is NP-hard. Since our scoring function incorporates a language model score, choosing an appropriate tree search technique is crucial in order to minimize the number of search errors, where the score
+L191@P4: of the returned solution is lower than the score of the actual plaintext. In this section we describe two
+L192@P4: search algorithms: an adaptation of Monte Carlo Tree Search (MCTS), and a version of beam search.
+L193@P4: 5.1 Monte Carlo Tree Search
+L194@P4: MCTS is a search algorithm for heuristic decision making. Starting from an initial state that acts as the
+L195@P4: root node, MCTS repeats these four steps: (1) selection – starting from the root, recursively pick a child
+L196@P4: until a leaf is reached; (2) expansion – add a set of child nodes to the leaf; (3) simulation – simulate
+L197@P4: the evaluation of the leaf node state; (4) backpropagation – recursively ascend to the root, updating the
+L198@P4: simulation result at all nodes on this path. This process continues until a state is found which passes a
+L199@P4: success threshold, or time runs out.
+L200@P4: Previous work with MCTS has focused on board games, including Hex (Arneson et al., 2010) and
+L201@P4: Go (Enzenberger et al., 2010), but it has also been employed for problems unrelated to game playing (Previti et al., 2011). Although originally designed for two-player games, MCTS has also been applied to single-agent search (Browne et al., 2012). Inspired by such single-agent MCTS methods (Schadd
+L202@P4: et al., 2008; Matsumoto et al., 2010; Méhat and Cazenave, 2010), we frame decipherment as a singleplayer game with a large branching factor, in which the simulation step is replaced with a heuristic
+L203@P4: scoring function. Since we have no way of verifying that the current decipherment is correct, we stop
+L204@P4: after performing m iterations. The value of m is determined on a development set.
+L205@P4: The function commonly used for comparing nodes in the tree is the upper-confidence bound (UCB)
+L206@P4: formula for single-player MCTS (Kocsis and Szepesvári, 2006). The formula augments our scoring
+L207@P4: function from Section 3 with an additional term:
+L208@P4: UCB(n) = score(n) + C
+L209@P4: r
+L210@P4: ln(v(p(n)))
+L211@P4: v(n)
+L212@P4: where p(n) is the parent of node n, and v(n) is the number of times that n has been visited. The second
+L213@P4: term favors nodes that have been visited relatively infrequently in comparison with their parents. The
+L214@P4: value of C is set on a development set.
+L215@P4: Figure 2 summarizes our implementation. Each iteration begins by finding a path through the tree that
+L216@P4: is currently optimal according to the UCB. The path begins at the root, includes a locally optimal child
+L217@P4: at each level, and ends with a leaf. The leaf is expanded using the function EXPAND shown in Figure 3.
+L218@P4: The highest-scoring of the generated children is then appended to the optimal path. If the score of the
+L219@P4: new leaf (not the UCB) is higher than the score of its parent, we backpropagate that score to all nodes
+L220@P4: along the path leading from the root. This encourages further exploration along all or part of this path.
+L221@P4: 5.2 Beam Search
+L222@P4: Beam search is a tree search algorithm that uses a size-limited list of nodes currently under consideration,
+L223@P4: which is referred to as the beam. If the beam is full, a new node can be added to it only if it has a higher
+L224@P4-5: 23181: function EXPAND(Leaf, CipherText)
+L225@P5: 2: for all word n-grams w in CipherText do
+L226@P5: 3: for k best w
+L227@P5: 0
+L228@P5: s.t. w
+L229@P5: 0
+L230@P5: p
+L231@P5: ≡ w do
+L232@P5: 4: NewLeaf = Modify(Leaf, w 7→ w
+L233@P5: 0
+L234@P5: )
+L235@P5: 5: if NewLeaf not in the tree then
+L236@P5: 6: add NewLeaf as a child of Leaf
+L237@P5: 7: if score(NewLeaf) > score(BestLeaf) then
+

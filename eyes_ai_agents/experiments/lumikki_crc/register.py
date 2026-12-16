@@ -1,0 +1,15 @@
+import csv,hashlib,io,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;ROOT=P.parents[1]
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+a=json.loads((P/'audit.json').read_text());r=json.loads((P/'report_corrected.json').read_text())
+assert a['status']=='PASS_NUMERIC_MISMATCH_AND_UNIQUE_BYTE_ORDER_MATCH' and a['corrected_report_sha256']==sha(P/'report_corrected.json') and a['original_report_sha256']==sha(P/'report.json') and a['producer_sha256']==sha(P/'run.py') and a['checker_sha256']==sha(P/'check.py') and r['correction_code_sha256']==sha(P/'correct_record.py') and r['bindings']['protocol_sha256']==sha(P/'PROTOCOL.md')
+assert not r['numeric_claim_reproduced'] and not r['original_unconditional_status_label_valid'] and a['logical_halves_checked']==300 and len(a['byte_matches'])==1 and a['damage_cases']==3
+ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes();assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N141'
+entry=['N142','Source-selected LUMIKKI CRC literal numeric mismatch and unique storage-byte-order match','OBSERVED','NUMERICclaimNOTreproduced:BZIP2ASCIIlumikkiCRC7486f6ac vsE1word0highacf68674;ISOCRC5bfc21b9alsoabsent300storedintegers. BigendianCRCbytes7486f6ac=storedlittleendianimmediateUNIQUEamong300logicalhalves/297MOVs/offset2220489;byte-orderrelationPOSTnumericcheckNOTrescuedintegerclaim. First64bitacf686745634505c independentlygreedypacks22originalglyphstorage tokens. IndependentGF2division/reflection/canonicalcheckvectors/all300cachedbytefields/N115bindings/3damagesPASS. Publicword-algorithm-locationselected/originalreverse-searchbudgetUNKNOWN/nointent-key-language-source-pvalue. OriginalrecorderUNCONDITIONALsuccesslabelWRONG/preserved;correct_record.py+report_correctedexplicitfailure/bytefact/hashreceipt. 2exploratory75metricqueries4postfreezeopens(2rendered2UNKNOWN)2cachedfinds;foreignauditscriptUNREAD/noexec;75metricSTILLunresolved/noN73retune. Full1036unchanged/noactualcipherfit/solution/buildauth. AuditSHA256'+sha(P/'audit.json')+'.','experiments/lumikki_crc/RESULTS.md','Original discovery/serialization provenance or separately frozen predictive consequence; not byte-order match as literal integer equality, original bad status as success, unknown reverse-search as pvalue, selected word as proven Finnish/plaintext/key or remote engine/hash statistics as local fact.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(entry);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins
+ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('N142 numeric mismatch/byte-order fact recorded; clue intent and puzzle unresolved.')

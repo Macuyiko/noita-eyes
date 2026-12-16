@@ -1,0 +1,27 @@
+{
+  "original_checker_sha256": "99e96aa1aee33b247c7a6ab94c7130d99f5f33ac8be39384ef932d23b9475e03",
+  "resolved_checker_sha256": "b7312e17facad0120d11a08afc7f92833e62acdaf27bb3308367e222e87febe5",
+  "resolver_sha256": "e916ecb9694a513bdf475ec98d3cf242b8fe54b10a0867674b5da65387bbb6ed",
+  "source_sha256": "85e79ba15f8ce99449206500a7cc94c63154d4de37d34b049a71cedaa7119a0a",
+  "source_header": [
+    "",
+    "en",
+    "ru",
+    "pt-br",
+    "es-es",
+    "de",
+    "fr-fr",
+    "it",
+    "pl",
+    "zh-cn",
+    "jp",
+    "ko",
+    "",
+    "NOTES \u2013 use \\n for newline",
+    "max length"
+  ],
+  "original_failure": "exit1 AssertionError at len(pool)==63; DictReader duplicate empty header replaces key column, selected0",
+  "exact_old": "reader=csv.DictReader(io.StringIO(content.decode('utf-8-sig'),newline=''));first=reader.fieldnames[0];pool={}\n    for row in reader:\n        key=row[first]\n        if re.search('book|tablet',key,re.I):assert key not in pool;pool[key]=row['en']",
+  "exact_new": "stream=io.StringIO(content.decode('utf-8-sig'),newline='');header=next(csv.reader(stream));assert header.count('en')==1;english=header.index('en');reader=csv.DictReader(stream,fieldnames=[f'column_{i}' for i in range(len(header))]);pool={}\n    for row in reader:\n        key=row['column_0']\n        if re.search('book|tablet',key,re.I):assert key not in pool;pool[key]=row[f'column_{english}']",
+  "changed_scope": "CSV fieldnames only; no source/model/normalization/result change"
+}

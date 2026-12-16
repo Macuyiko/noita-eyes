@@ -1,0 +1,342 @@
+Deck Cipher · Lymm37/eye-messages Wiki · GitHub (https://github.com/Lymm37/eye-messages/wiki/Deck-Cipher)
+citeturn169view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"turn167view2","lineno":108}); Total lines: 451
+L0: 【0†Skip to content】
+L1: ## Navigation Menu
+L2: 
+L3:   * Products
+L4: 
+L5:     *       * 【1†GitHub Repository hosting, code review, and collaboration】
+L6:       * 【2†Copilot AI coding agent for tasks, projects, and automated work】
+L7: 
+L8:     * Build & Ship
+L9:       * 【3†Actions CI/CD and automation】
+L10:       * 【4†Code Quality Quality analysis, fixes, and enforcement】
+L11:       * 【5†Codespaces Cloud development environments】
+L12:     * Secure
+L13:       * 【6†Code Security Vulnerability detection and remediation】
+L14:       * 【7†Secret Protection Secret scanning and leak prevention】
+L15: 
+L16: 【8†All Features】
+L17: 
+L18:   * Developers
+L19: 
+L20:     * Learn
+L21:       * 【9†Documentation†docs.github.com】
+L22:       * 【10†Training†learn.github.com】
+L23:       * 【11†Certifications†learn.github.com】
+L24: 
+L25:     * Build
+L26:       * 【12†Build with Copilot】
+L27:       * 【13†Customize Copilot†docs.github.com】
+L28:       * 【14†Integrations】
+L29:     * Explore
+L30:       * 【15†Trending repos】
+L31:       * 【16†GitHub Sponsors】
+L32:       * 【17†Developer articles】
+L33: 
+L34:     *       * 【18†Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place.†github.blog】
+L35: 
+L36:   * Businesses
+L37: 
+L38:     * By Stage
+L39:       * 【19†Enterprises】
+L40:       * 【20†Team】
+L41:       * 【21†Startups】
+L42:       * 【22†Nonprofits】
+L43:     * By Industry
+L44:       * 【23†Healthcare】
+L45:       * 【24†Financial services】
+L46:       * 【25†Manufacturing】
+L47:       * 【26†Government】
+L48:       * 【27†See all industries】
+L49: 
+L50:     * Evaluate GitHub
+L51:       * 【28†Why GitHub】
+L52:       * 【29†Customer Stories】
+L53:       * 【30†Business insights】
+L54:       * 【31†Trust Center】
+L55: 
+L56:     * Add-ons
+L57:       * 【32†GitHub Advanced Security Enterprise-grade code security】
+L58:       * 【33†Copilot for business Enterprise-grade AI features】
+L59:       * 【34†Premium Support Enterprise-grade 24/7 support】
+L60:   * Resources
+L61: 
+L62:     * Learn & Connect
+L63:       * 【9†Documentation†docs.github.com】
+L64:       * 【35†Resource center】
+L65:       * 【36†Blog†github.blog】
+L66:       * 【37†Events & webinars】
+L67:       * 【38†Community Forum】
+L68:       * 【29†Customer Stories】
+L69:       * 【14†Integrations】
+L70: 
+L71:     * Support
+L72:       * 【39†Customer support†help.github.com】
+L73:       * 【10†Training†learn.github.com】
+L74:       * 【40†GitHub Status†www.githubstatus.com】
+L75: 
+L76:     * Company
+L77:       * 【41†About】
+L78:       * 【42†Partners】
+L79:       * 【18†Changelog†github.blog】
+L80:     *       * 【43†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【44†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【45†Sign in】
+L87: 
+L88: 【46†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93: 
+L94:   1. 【47†Lymm37】
+L95:   2. 【48†eye-messages】
+L96: ## Repository navigation
+L97: 
+L98:   *   * 【48†Code】
+L99:   * 【49†Issues 1 (1)】
+L100:   * 【50†Pull requests】
+L101:   * 【51†Actions】
+L102:   * 【52†Projects】
+L103:   * 【53†Wiki】
+L104:   * 【54†Security and quality】
+L105:   * 【55†Insights】
+L106: 
+L107: More items
+L108: # Deck Cipher
+L109: 
+L110: 【56†Jump to bottom】
+L111: 
+L112: Lymm edited this page Nov 13, 2025 · 【57†3 revisions】
+L113: 
+L114: A deck cipher is a general implementation of a 【58†Group Autokey (GAK)】 cipher mechanism with a convenient physical interpretation. This is not to be confused with existing ciphers that happen to use decks, like the solitaire cipher, and instead is a specific type of deck-based mechanism, one which produces 【59†perfect】 【60†isomorphs】.
+L115: Start with a deck of $n$ cards, one card for each letter of your ciphertext alphabet. For example, for the eyes, it would be a deck of 83 cards. Each card has a distinct label, which could be just an index, or some other naming convention or letters for the cards, it doesn't particularly matter, as long as all the symbols are distinct. Also choose some canonical ordering of the deck to be used as the initial state for encryption.
+L116: The most natural choice for this is the standard sorted order, if the deck consists of indices from 0 to $n - 1$. Using a different initial state is equivalent to applying a substitution to the labels, so we can consider the initial state of the deck unshuffled without loss of generality.
+L117: Next, define a plaintext alphabet, consisting of some number of distinct symbols, e.g. A-Z or A-Z0-9. The plaintext alphabet needs to be less than or equal to the deck size in order for the cipher to be uniquely reversible, and it needs to be strictly less than the deck size if you want to deterministically 【61†avoid doubles】.
+L118: For each letter of the plaintext alphabet, assign a 【62†permutation】 of the deck, or a shuffle, which should be applied when that plaintext letter is used in a message. The only restriction on the shuffles that can be chosen is that starting from an unshuffled state, each plaintext letter needs to bring a unique card to the top of the deck. This is required for reversibility of the cipher.
+L119: Some kinds of shuffles that can be used include rotations (equivalent to "cutting the deck"), decimations (taking every $k$-th card), and swaps, and combinations of these. If you want to avoid doubles, all you need to do when choosing these shuffles is ensure that no plaintext letter causes a shuffle which leaves the top card of the deck unchanged, which is very easy to do.
+L120: To perform encryption of some plaintext message, start with the deck in the initial (unshuffled) state. At each step of encryption, look at the current plaintext letter, and apply the shuffle associated with that letter to the deck. Then use the label on the card that ended up at the top of the deck as the ciphertext output.
+L121: Keep the deck in this shuffled state (including the card on top that was used for the ciphertext output), and advance to the next plaintext letter, continuing the same process until the entire message is encrypted.
+L122: Over the course of encryption, the deck becomes more and more shuffled, scrambling the state in a way that makes it extremely difficult to decrypt without knowing exactly what shuffles were used. If the shuffles are chosen completely arbitrarily, this cipher method ends up being equivalent to a GAK cipher with the underlying group being the 【63†symmetric group of all permutations】 of the cards, $S_n$, with the hidden subgroup being $S_{n-1}$.
+L123: For an intuitive understanding of what makes it "hidden", consider that the top card of the deck is visible at each step as the ciphertext output. The remaining cards below that are in an unknown order unless you've been following the sequence of shuffles exactly, and these cards in an unknown order are the 【64†hidden state】 for this cipher.
+L124: There is something to be said about the massive key space of this cipher. If the shuffles are chosen completely randomly, there are $n!$ possible shuffles that can be chosen for each plaintext character. Really, this is restricted by a small amount because of the unique reversibility constraints, but the space is still enormous, especially considering the plaintext alphabet size may not be known for a puzzle where you are only given the ciphertext and no other information, like the eyes.
+L125: The number of keys is so large that it might as well be comparable to a one-time pad (aside from the fact that we have the same mechanism used 9 times, so of course it couldn't technically be called a one-time pad).
+L126: The good news is that there is considerable evidence that the permutations are not completely random, and there is actually a somewhat simple structure to them. The main evidence for this comes from the 【65†shared sections】 after a 【66†differing first character】.
+L127: In a GAK cipher, assuming that first character is actually part of the message, this seems to only be possible if the permutations associated with the plaintext letters in the cipher are all relatively close to each other, in terms of only being a few swaps away from each other from some shared base permutation.
+L128: ## Wiki pages Pages 55
+L129: 
+L130: [Input: Find a page or section…]
+L131: 
+L132:   * Loading 【53†Home】
+L133: 
+L134: ### Uh oh!
+L135: 
+L136: There was an error while loading. Please reload this page.
+L137: 
+L138:   * Loading 【67†Affine General Linear Group (AGL)】
+L139: 
+L140: ### Uh oh!
+L141: 
+L142: There was an error while loading. Please reload this page.
+L143: 
+L144:   * Loading 【68†Alberti Cipher】
+L145: 
+L146: ### Uh oh!
+L147: 
+L148: There was an error while loading. Please reload this page.
+L149: 
+L150:   * Loading 【69†Allomorphs】
+L151: ### Uh oh!
+L152: 
+L153: There was an error while loading. Please reload this page.
+L154: 
+L155:   * Loading 【70†Alphabet Chaining】
+L156: 
+L157: ### Uh oh!
+L158: 
+L159: There was an error while loading. Please reload this page.
+L160: 
+L161:   * Loading 【71†Chaining Conflict Rates】
+L162: 
+L163: ### Uh oh!
+L164: 
+L165: There was an error while loading. Please reload this page.
+L166: 
+L167:   * Loading 【72†Chaining Conflicts】
+L168: 
+L169: ### Uh oh!
+L170: 
+L171: There was an error while loading. Please reload this page.
+L172: 
+L173:   * Loading 【73†Ciphertext‐Autokey (CTAK)】
+L174: ### Uh oh!
+L175: 
+L176: There was an error while loading. Please reload this page.
+L177: 
+L178:   * Loading 【74†Cyclic Group】
+L179: 
+L180: ### Uh oh!
+L181: 
+L182: There was an error while loading. Please reload this page.
+L183: 
+L184:   * Loading 【75†Data】
+L185: 
+L186: ### Uh oh!
+L187: 
+L188: There was an error while loading. Please reload this page.
+L189: 
+L190:   * Loading 【76†Deck Cipher】
+L191: 
+L192:   * Loading 【77†Dihedral Group】
+L193: 
+L194: ### Uh oh!
+L195: 
+L196: There was an error while loading. Please reload this page.
+L197: 
+L198:   * Loading 【78†Explanation of Progress】
+L199: ### Uh oh!
+L200: 
+L201: There was an error while loading. Please reload this page.
+L202: 
+L203:   * Loading 【79†Extended Group Autokey (XGAK)】
+L204: 
+L205: ### Uh oh!
+L206: 
+L207: There was an error while loading. Please reload this page.
+L208: 
+L209:   * Loading 【80†Frequency Analysis】
+L210: 
+L211: ### Uh oh!
+L212: 
+L213: There was an error while loading. Please reload this page.
+L214: 
+L215:   * Loading 【81†Generation】
+L216: 
+L217: ### Uh oh!
+L218: 
+L219: There was an error while loading. Please reload this page.
+L220: 
+L221:   * Loading 【82†Graph Chaining】
+L222: ### Uh oh!
+L223: 
+L224: There was an error while loading. Please reload this page.
+L225: 
+L226:   * Loading 【83†Group Autokey (GAK)】
+L227: 
+L228: ### Uh oh!
+L229: 
+L230: There was an error while loading. Please reload this page.
+L231: 
+L232:   * Loading 【84†Group Ciphertext‐Autokey (GCTAK)】
+L233: 
+L234: ### Uh oh!
+L235: 
+L236: There was an error while loading. Please reload this page.
+L237: 
+L238:   * Loading 【85†Groups】
+L239: 
+L240: ### Uh oh!
+L241: 
+L242: There was an error while loading. Please reload this page.
+L243: 
+L244:   * Loading 【64†Hidden State】
+L245: ### Uh oh!
+L246: 
+L247: There was an error while loading. Please reload this page.
+L248: 
+L249:   * Loading 【86†Homophonic Substitution Cipher】
+L250: 
+L251: ### Uh oh!
+L252: 
+L253: There was an error while loading. Please reload this page.
+L254: 
+L255:   * Loading 【87†Isomorphic Cipher Hierarchy】
+L256: 
+L257: ### Uh oh!
+L258: 
+L259: There was an error while loading. Please reload this page.
+L260: 
+L261:   * Loading 【88†Isomorphs (Gap Patterns)】
+L262: 
+L263: ### Uh oh!
+L264: 
+L265: There was an error while loading. Please reload this page.
+L266: 
+L267:   * Loading 【89†Message Features】
+L268: ### Uh oh!
+L269: 
+L270: There was an error while loading. Please reload this page.
+L271: 
+L272:   * Loading 【66†Message Starts】
+L273: 
+L274: ### Uh oh!
+L275: 
+L276: There was an error while loading. Please reload this page.
+L277: 
+L278:   * Loading 【61†No Doubles】
+L279: 
+L280: ### Uh oh!
+L281: 
+L282: There was an error while loading. Please reload this page.
+L283: 
+L284:   * Loading 【59†Perfect Isomorphism】
+L285: 
+L286: ### Uh oh!
+L287: 
+L288: There was an error while loading. Please reload this page.
+L289: 
+L290:   * Loading 【62†Permutations】
+L291: ### Uh oh!
+L292: 
+L293: There was an error while loading. Please reload this page.
+L294: 
+L295:   * Loading 【90†Plaintext‐Autokey (PTAK)】
+L296: 
+L297: ### Uh oh!
+L298: 
+L299: There was an error while loading. Please reload this page.
+L300: 
+L301:   * Loading 【91†Progressive Cipher】
+L302: 
+L303: ### Uh oh!
+L304: 
+L305: There was an error while loading. Please reload this page.
+L306: 
+L307:   * Loading 【92†Proof of the condition for hidden subgroup irreducibility in GAK】
+L308: 
+L309: ### Uh oh!
+L310: 
+L311: There was an error while loading. Please reload this page.
+L312: 
+L313:   * Loading 【93†Proof that GAK can prevent doubles】
+L314: ### Uh oh!
+L315: 
+L316: There was an error while loading. Please reload this page.
+L317: 
+L318:   * Loading 【94†Proof that GAK has perfect isomorphism】
+L319: 
+L320: ### Uh oh!
+L321: 
+L322: There was an error while loading. Please reload this page.
+L323: 
+L324:   * Loading 【95†Proof that GAK is transitive】
+L325: 
+L326: ### Uh oh!
+L327: 
+L328: There was an error while loading. Please reload this page.
+L329: 
+L330:   * Loading 【96†Proof that GAK is uniquely reversible】
+L331: ### Uh oh!
+L332: 
+L333: There was an error while loading. Please reload this page.
+L334: 
+L335:   * Loading 【97†Proof that non‐associativity breaks perfect isomorphism】
+L336: 
+L337: ### Uh oh!
+L338: 
+

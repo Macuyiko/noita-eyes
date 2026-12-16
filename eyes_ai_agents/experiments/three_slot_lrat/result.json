@@ -1,0 +1,179 @@
+{
+  "status": "UNRESOLVED",
+  "upstream": "b30f400f4ee5c32b77ee566a7c006081b521534f",
+  "cadical_sha256": "8fda45ca59c2700bbfb12452349b5a36955f652715242396cdecc552e369b286",
+  "cases": {
+    "tiny_solve": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "eyes-direct-lrat-tiny-solve",
+        "--cpus=1",
+        "--memory=16g",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_binary_catalogue,target=/cases,readonly",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_lrat,target=/out",
+        "--entrypoint",
+        "/opt/painless/solvers/cadical/build/cadical",
+        "sha256:d5627a672498c456f2934819694930a30893bc676bc0ef11e63051c953730db9",
+        "--lrat",
+        "/out/tiny-unsat.cnf",
+        "/out/tiny.lrat"
+      ],
+      "exit": 20,
+      "seconds": 0.3677912000566721,
+      "markers": [
+        "UNSATISFIABLE"
+      ],
+      "log_sha256": "d6c3a347b8861ddbc7fc127d5f8aa533c18838eea6f0e273580bc3dd40055af2"
+    },
+    "tiny_check": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "eyes-direct-lrat-tiny-check",
+        "--cpus=1",
+        "--memory=16g",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_binary_catalogue,target=/cases,readonly",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_lrat,target=/out",
+        "--entrypoint",
+        "/out/lrat-trim",
+        "sha256:d5627a672498c456f2934819694930a30893bc676bc0ef11e63051c953730db9",
+        "/out/tiny-unsat.cnf",
+        "/out/tiny.lrat"
+      ],
+      "exit": 20,
+      "seconds": 0.4080359000945464,
+      "markers": [
+        "VERIFIED"
+      ],
+      "log_sha256": "63d8f9a38159f049b16e0fa3ce813af61ff8d9f6ee03514d386a3b0f23a3be5b"
+    },
+    "tiny_wrong": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "eyes-direct-lrat-tiny-wrong",
+        "--cpus=1",
+        "--memory=16g",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_binary_catalogue,target=/cases,readonly",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_lrat,target=/out",
+        "--entrypoint",
+        "/out/lrat-trim",
+        "sha256:d5627a672498c456f2934819694930a30893bc676bc0ef11e63051c953730db9",
+        "/out/tiny-sat.cnf",
+        "/out/tiny.lrat"
+      ],
+      "exit": 1,
+      "seconds": 0.37144299992360175,
+      "markers": [],
+      "log_sha256": "b5d4c10e4102c84e9621f8e7a769e50b41b4730f01dcb7a15ca16c520a21e852"
+    },
+    "tiny_sat": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "eyes-direct-lrat-tiny-sat",
+        "--cpus=1",
+        "--memory=16g",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_binary_catalogue,target=/cases,readonly",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_lrat,target=/out",
+        "--entrypoint",
+        "/opt/painless/solvers/cadical/build/cadical",
+        "sha256:d5627a672498c456f2934819694930a30893bc676bc0ef11e63051c953730db9",
+        "/out/tiny-sat.cnf"
+      ],
+      "exit": 10,
+      "seconds": 0.3768045000033453,
+      "markers": [
+        "SATISFIABLE"
+      ],
+      "log_sha256": "5ca08fa453a85b841cddec07a608708173e7989b420f1b774e7ffdea5fe6de9f"
+    },
+    "pinned": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "eyes-direct-lrat-pinned",
+        "--cpus=1",
+        "--memory=16g",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_binary_catalogue,target=/cases,readonly",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_lrat,target=/out",
+        "--entrypoint",
+        "/opt/painless/solvers/cadical/build/cadical",
+        "sha256:d5627a672498c456f2934819694930a30893bc676bc0ef11e63051c953730db9",
+        "/cases/path_TT_pinned.cnf"
+      ],
+      "exit": 10,
+      "seconds": 5.291205499903299,
+      "markers": [
+        "SATISFIABLE"
+      ],
+      "log_sha256": "02777a007bde926796a57e488b5cd909a266af5d0d4b1c15acbd6170bca6e5d3",
+      "verified_clauses": 1813857
+    },
+    "actual": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "eyes-direct-lrat-actual",
+        "--cpus=1",
+        "--memory=16g",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_binary_catalogue,target=/cases,readonly",
+        "--mount",
+        "type=bind,source=C:\\Users\\Seppe\\Desktop\\eyes-redo\\experiments\\three_slot_lrat,target=/out",
+        "--entrypoint",
+        "/opt/painless/solvers/cadical/build/cadical",
+        "sha256:d5627a672498c456f2934819694930a30893bc676bc0ef11e63051c953730db9",
+        "--lrat",
+        "/cases/path_TT_eyes.cnf",
+        "/out/path-tt.lrat"
+      ],
+      "exit": null,
+      "seconds": 153.27943770005368,
+      "markers": [],
+      "log_sha256": "98444a22af34d88e63b6ebc934222f0fcd35ea4f2d2464862e41a8b50a8587d7"
+    }
+  },
+  "hashes": {
+    "experiments/three_slot_binary_catalogue/result.json": "264d006dec3edacc2e295bc8f18d083ca8bf8626af80937dcae1ce08ff172279",
+    "experiments/three_slot_binary_catalogue/path_TT_eyes.cnf": "31fc8e56bdf82ac2164e9f94f847422147eb35c53ecc0d9278db9e910131658d",
+    "experiments/three_slot_binary_catalogue/path_TT_pinned.cnf": "7393e103a6c830f2d9fc85123fd963ed0e00763cc4e7cabc6eec214161b76e60",
+    "experiments/three_slot_lrat/lrat-trim": "d2a39f637388c50e5f88449734a71c04613ad513e3f6f5b1c79429bcdaeefa16",
+    "experiments/three_slot_lrat/PLAN.md": "4980ff8244e87219706a4324f13908ffe3d1351b59c73dd3dffe34af7f901ca8",
+    "experiments/three_slot_lrat/run.py": "8abba2fd19919875e737ace26658a5e1cbfc0bb26ea0c48c0b59111b1ab84d4c",
+    "experiments/three_slot_lrat/actual.log": "98444a22af34d88e63b6ebc934222f0fcd35ea4f2d2464862e41a8b50a8587d7",
+    "experiments/three_slot_lrat/pinned.log": "02777a007bde926796a57e488b5cd909a266af5d0d4b1c15acbd6170bca6e5d3",
+    "experiments/three_slot_lrat/tiny-check.log": "63d8f9a38159f049b16e0fa3ce813af61ff8d9f6ee03514d386a3b0f23a3be5b",
+    "experiments/three_slot_lrat/tiny-sat.log": "5ca08fa453a85b841cddec07a608708173e7989b420f1b774e7ffdea5fe6de9f",
+    "experiments/three_slot_lrat/tiny-solve.log": "d6c3a347b8861ddbc7fc127d5f8aa533c18838eea6f0e273580bc3dd40055af2",
+    "experiments/three_slot_lrat/tiny-wrong.log": "b5d4c10e4102c84e9621f8e7a769e50b41b4730f01dcb7a15ca16c520a21e852",
+    "experiments/three_slot_lrat/path-tt.lrat": "7a860eb3adf8875fa3b1cc292c4229d5689f813054b96120014ee930f23fa228",
+    "experiments/three_slot_lrat/tiny.lrat": "8cd7608dabe9d3657bb3270cd5a679a5b006f753f4eaf378ab90e9f7dc279370",
+    "experiments/three_slot_lrat/tiny-sat.cnf": "139098746dcb0c2fbf2ca679aa3685151ae36a54f2e527a67cb0cbac1606bed4",
+    "experiments/three_slot_lrat/tiny-unsat.cnf": "ac42a371b5a124286c410ed5dfa2e3be7ee7d5b1feac6f08e7e1715f0c3669a8",
+    "experiments/three_slot_lrat/upstream/lrat-trim.c": "fdd3c1574ce2caef9e2ab2c08cd1919d7153f46682f9ed4c760706ab2bfc9944"
+  }
+}

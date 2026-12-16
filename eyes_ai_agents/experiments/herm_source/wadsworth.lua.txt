@@ -1,0 +1,66 @@
+local operations = {}
+local mt = {__index=operations}
+
+
+--- Initialise a Wadsworth wheel cipher mechanism from [[rings]], an array of at least two strings. Each string
+--- represents a physical ring in the mechanism. At any point in time, the mechanism points at a single character
+--- in each ring. Rotating one ring, rotates other ones in ratio equal to ratios of their lengths. Consider:
+---
+--- 	w = wadsworth.create{"abcdef", "12345"}
+--- 	w:read(1)  --> "a"
+--- 	w:read(2)  --> "1"
+--- 	w:rotate_to(1, "a")
+--- 	w:read(1)  --> "a"
+--- 	w:read(2)  --> "2"
+local function create (rings)
+	rings.offset = 0
+	return setmetatable(rings, mt)
+end
+
+
+function operations.reset (mechanism)
+	mechanism.offset = 0
+end
+
+
+--- Rotate the [[ring]] to point at the next occurrence of [[character]] rotating other rings, too.
+function operations.rotate_to (mechanism, ring, character)
+	local offset = mechanism.offset % #mechanism[ring]
+	local first, last = mechanism[ring]:find(character, 2 + offset, true)
+	local shift = 0
+	if first then
+		shift = first - 1 - offset
+	else
+		first, last = mechanism[ring]:sub(1, 1 + offset):find(character, nil, true)
+		if not first then
+			error "character not found in ring at all"
+		end
+		shift = #mechanism[ring] - offset + first - 1
+	end
+	mechanism.offset = mechanism.offset + shift
+end
+
+
+--- Read the currently pointed at character from [[ring]].
+function operations.read (mechanism, ring)
+	local pos = 1 + mechanism.offset % #mechanism[ring]
+	return mechanism[ring]:sub(pos, pos)
+end
+
+
+--- Find each character from the [[text]] in the [[input]] ring, and read each resulting character from the
+--- [[output]] ring. This can be used for both deciphering cipher texts and enciphering plain text.
+---
+--- This operation does not reset the mechanism before or after.
+function operations.run (mechanism, input, output, text)
+	local result = ""
+	for i=1, #text do
+		local character = text:sub(i, i)
+		mechanism:rotate_to(input, character)
+		result = result .. mechanism:read(output)
+	end
+	return result
+end
+
+
+return setmetatable({create=create}, mt)

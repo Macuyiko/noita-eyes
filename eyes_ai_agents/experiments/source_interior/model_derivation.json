@@ -1,0 +1,19 @@
+{
+  "prior_model_sha256": "d125c14acce22dda967f3641323f6ec7fe4a7f750021afa978d98fead44866d4",
+  "new_model_sha256": "548971510ad47b17d3750d922bf150fdb2109a2accb9b29b4025af2a5ca6c01f",
+  "semantic_changes": [
+    [
+      "m.Add(sum(active)<=cap);m.AddElement(k,active,0)",
+      "m.Add(sum(active)<=cap)"
+    ],
+    [
+      "                if t==0:m.Add(center[c]==0)\n                else:m.Add(s==sides[offset]).OnlyEnforceIf(center[c])",
+      "                if t>0:m.Add(s==sides[offset]).OnlyEnforceIf(center[c])"
+    ],
+    [
+      "            r=m.NewIntVar(1,n-1,f'rank_{ri}_{t}')\n            m.Add(r==1+sum(terms))",
+      "            r=m.NewIntVar(0,n-1,f'rank_{ri}_{t}')\n            if t==0:\n                m.Add(r==0).OnlyEnforceIf(center[c])\n                m.Add(r==1+sum(terms)).OnlyEnforceIf(center[c].Not())\n            else:\n                m.Add(r==1+sum(terms))"
+    ]
+  ],
+  "script_sha256": "3eca7f376dad2d11cd47b4f52cb351b1d74044f978e0db741821205632df1c5e"
+}

@@ -1,0 +1,302 @@
+The Eye Puzzle | Noita | Unsolved Puzzles (https://unsolved-puzzles.github.io/unsolved-puzzles/noita/eye-puzzle.html)
+citeturn54search0 [wordlim: 200] Crawled: 2 days ago; Full Ghidra decompilation of Noita's code confirms there is no interaction, trigger, spell, or boss mechanic tied to the eyes. ... Kaliuresis · May 2026 Community Tools Curated list of community-built tools and resources for the eye puzzle. ... Eye Messages Wiki Comprehensive wiki covering isomorphic cipher hierarchy, GAK/deck ciphers, chaining conflicts, transitivity restriction, and all key concepts.
+
+# The Eye Messages
+
+"Seeking truth, the wise only find its profound absence."
+
+Unsolved
+
+## What We Know
+
+What it is: 9 messages made of eye-shaped glyphs found in East and West parallel worlds. 5 messages in the East, 4 in the West. Each eye glyph has one of 5 orientations. They only appear with mods disabled.
+
+Critical fact: This is NOT an in-game interaction puzzle. The entire Noita codebase was decompiled using Ghidra (NSA reverse-engineering tool). No trigger, no interaction, no spell, no boss mechanic exists for the eyes. They are a pure standalone cryptography puzzle you could solve on paper.
+
+Message structure: Eyes are arranged in rows of up to 39 glyphs. Every second row is offset. The total glyph count in each message is divisible by 3. By grouping into triangular triplets (trigrams), each trigram encodes a base-5 number (000 to 444), giving a range of 0-124 in decimal.
+
+The breakthrough: Out of 36 possible reading orders for trigrams, exactly ONE produces an unbroken range of values from 0-82. The probability of this occurring by random chance is approximately 5.8 x 10^-185 (picking the same grain of sand from all sand on Earth, 11 times in a row). This is the accepted "orthodox" reading order.
+
+Dev confirmation: The developers have confirmed the eye messages contain a real message. This is not a troll.
+
+### Puzzle Fundamentals
+
+Confirmed
+
+### No in-game trigger exists
+
+Full Ghidra decompilation of Noita's code confirms there is no interaction, trigger, spell, or boss mechanic tied to the eyes. Every single function has been assigned. If it isn't in the LUA, it's not there.
+
+Source: Kaliuresis Verified via Ghidra
+
+Debunked
+
+### Casting spells at the eyes / bringing bosses
+
+No in-game trigger exists. Period. The Ghidra decompilation is exhaustive. Redirecting effort toward in-game experiments is wasted time. This is a pencil-and-paper cryptography problem.
+
+Source: Kaliuresis Definitively ruled out
+
+#### Encoding & Alphabet
+
+Confirmed
+
+### 83-symbol alphabet with unbroken range
+
+The orthodox trigram reading order produces values 0-82 with no gaps, out of a possible 0-124 range. Toboter's script tested ~86,000 reading orders and found no other with comparable statistical significance.
+
+Source: Toboter Mathematically proven
+
+Tentative
+
+### Eye directions as wheel-reading instructions
+
+Recent theory: eyes aren't encoded triplets but directions for reading a wheel/disc cipher. Eye looking left = read wheel center-to-left. Straight eyes indicate special operations (rotation?). Produced 891 bits from East 1 message. Reddit thread
+
+Source: u/vollmondum Unverified, novel approach
+
+#### Pattern Analysis
+
+Confirmed
+
+### Messages share sections (alignments)
+
+Groups of characters appear at the same position across different messages, particularly near the beginning. The first character differs between all messages, suggesting numbered entries (1., 2., 3., etc). Shared sections indicate identical plaintext passages.
+
+Source: Lymm Confirmed across all 9 messages
+
+Confirmed
+
+### No double trigrams exist
+
+The same trigram never appears twice in a row in any message. In a deck cipher, this is automatic: each plaintext letter shuffles the deck, so the top card always changes. The no-doubles property constrains the cipher to mechanisms where the state transition is never the identity.
+
+Source: Pyry, Lymm Verified across all messages
+
+Confirmed
+
+### Isomorphs (Lymm's Patterns) found
+
+Gap patterns between repeated characters match across messages at different positions. These isomorphs can form when the same word/phrase occurs at different locations. Indicates the cipher key is consistent across all messages.
+
+Source: Lymm, CodeWarrior0 Multiple instances documented
+
+Debunked
+
+### Odd/even trigram frequency differs
+
+Splitting ciphertext into odd- and even-positioned trigram values and comparing frequency distributions shows no significant difference (Monte Carlo p=0.539, 13k trials). With only ~6 samples per bin across 83 symbols, the apparent variation is noise.
+
+Source: u/Alien-Fox-4 Debunked via Monte Carlo (p=0.539)
+
+Confirmed
+
+### Ciphertext distance-4 repeats at 2x expected rate
+
+Trigram values repeat at a gap of exactly 4 at nearly double the expected rate (z=4.04, p<0.001), suggesting a structural cycle of period 4 in the cipher.
+
+Source: CodeWarrior0 Statistically confirmed (z=4.04)
+
+#### Cipher Classification
+
+Confirmed
+
+### Cipher is polyalphabetic
+
+Flat frequency distribution proves it's not a simple substitution cipher. Each ciphertext character depends on something beyond just the plaintext character. The cipher has hidden internal states far exceeding 83, with the state space likely being S₈₃ (all permutations of 83 symbols).
+
+Source: Toboter, CodeWarrior0, Lymm Confirmed via frequency analysis
+
+Confirmed
+
+### Hidden states far exceed 83
+
+The cipher's internal state space is not just 83 values. In a deck cipher model (GAK with S83), the hidden state is the order of 82 unseen cards beneath the top card, giving 82! possible hidden states. This "delayed hidden state effect" explains how messages with different first characters can share subsequent sections.
+
+Source: Lymm Derived from GAK/deck cipher framework
+
+Confirmed
+
+### Chaining conflicts observed
+
+Alphabet chaining on isomorphs produces conflicts (commutativity conflicts, order conflicts, arrow overlaps) that are impossible in cyclic-group ciphers (CTAK). This rules out all classical ciphertext-autokey mechanisms, including Alberti, and requires a non-commutative group.
+
+Source: Lymm Confirmed via chaining graph analysis
+
+Confirmed
+
+### Isomorphic cipher hierarchy classified
+
+All ciphers producing isomorphs form a strict hierarchy: CTAK < GCTAK < GAK < Perfectly Isomorphic. CTAK (cyclic) is ruled out by chaining conflicts. GCTAK is ruled out because 83 is prime (the only group of order 83 is cyclic). The cipher must be at least GAK-class.
+
+Source: Lymm Mathematically proven
+
+Confirmed
+
+### S₈₃ is likely the only viable transitive group for GAK
+
+Because 83 is prime, only 6 transitive permutation groups act on 83 symbols. Cyclic and dihedral were ruled out by Lymm. The remaining groups (AGL subgroups and A₈₃) have not been definitively ruled out because the actual cipher mechanism is unknown. S₈₃ is the consensus expectation: both S₈₃ and A₈₃ contain ~10¹²³ permutations and are equally intractable.
+
+Source: Lymm 6-group enumeration
+
+Debunked
+
+### Autokey Alberti cipher model
+
+Pyry's original demonstration used an autokey Alberti cipher to show how isomorphs could arise. However, alphabet chaining reveals chaining conflicts in the eye data that are impossible for any cyclic-group cipher (including Alberti). The Alberti model was an important stepping stone but is now ruled out.
+
+Source: Pyry (original), Lymm (disproof) Ruled out by chaining conflicts
+
+Debunked
+
+### Simple substitution cipher
+
+Flat character distribution across all messages eliminates any form of monoalphabetic substitution. Period analysis confirms it's not periodic either. The cipher is significantly more complex.
+
+Source: Toboter, CodeWarrior0 Exhaustively tested
+
+## Theories (Ranked)
+
+Established
+
+### Deck cipher (GAK with S83)
+
+The leading candidate: a deck of 83 cards where each plaintext letter triggers a specific shuffle. The top card after shuffling is the ciphertext output. Equivalent to a Group Autokey cipher with the symmetric group S₈₃. Evidence suggests the shuffles have relatively simple structure (few swaps from a shared base permutation), which constrains the key space.
+
+Established
+
+### Messages are numbered list entries sharing a template
+
+First character differs across all 9 messages (numbering). Shared sections near the start suggest a common header or repeated phrase. The plaintext likely follows a structured format, possibly instructions or a narrative with variations.
+
+Promising
+
+### Permutation similarity narrows key space
+
+Shared sections after differing first characters suggest the deck shuffles for each plaintext letter are "not too far apart" from each other (a few swaps from a shared base permutation). If confirmed, this dramatically reduces the search space from arbitrary S₈₃ permutations to a tractable family of structurally simple shuffles.
+--------------------------------------------------------------------------------
+Nine messages written in eyes, hidden in a game. Their structure is m… (quest-noita-eye-messages) — Schelling Add Forward (https://schellingaf.com/spaces/quest-noita-eye-messages)
+citeturn54search1 [wordlim: 200] Published: last month; Crawled: today; The puzzle may be unsolvable by design. ...   * The wiki page on the eye messages, edited 13 May 2026, says the messages are known to contain information and remain unsolved. ... It shows no licence and claims no solution: https://github.com/Azertinv/noita_eyes_cipher
+--------------------------------------------------------------------------------
+Could anyone decipher this (https://www.reddit.com/r/noita/comments/1qz9u29/could_anyone_decipher_this/)
+citeturn54reddit12 [wordlim: 200] Published: 8 months ago; [Sunday February 08 2026] [+145 votes] ... If you look on the map (it's zoomed in) and click "Hidden Messages" at the top (it says "New!"), it has all these messages translated. ... It seems to be missing the translation for the eye puzzle ...   A while back, the developers at Noita emailed some community members that they were tracking their progress on a puzzle. The email contained a cryptic message saying they'd provided the solution, people had "forgotten" (or probably just didn't notice), and they'd now been forgiven.
+--------------------------------------------------------------------------------
+Eye Messages - The Noita Wiki (https://noita.wiki.gg/wiki/Eye_puzzle)
+citeturn54search2 [wordlim: 200] Crawled: 3 weeks ago; (Redirected from Eye puzzle) ...     ${\displaystyle \textcolor[rgb]{1,1,1}{{\left(\frac{values\phantom{\rule{0.167em}{0ex}}used}{possible\phantom{\rule{0.167em}{0ex}}values}\right)}^{number\phantom{\rule{0.167em}{0ex}}of\phantom{\rule{0.167em}{0ex}}trigrams}}\textcolor[rgb]{1,1,1}{=}\textcolor[rgb]{1,1,1}{{\left(\frac{83}{125}\right)}^{1036}}\textcolor[rgb]{1,1,1}{=}\textcolor[rgb]{1,1,1}{5}\textcolor[rgb]{1,1,1}{.}\textcolor[rgb]{1,1,1}{8}\textcolor[rgb]{1,1,1}{3}\textcolor[rgb]{1,1,1}{6}\textcolor[rgb]{1,1,1}{2}\textcolor[rgb]{1,1,1}{0}\textcolor[rgb]{1,1,1}{0}\textcolor[rgb]{1,1,1}{7}\textcolor[rgb]{1,1,1}{9}\textcolor[rgb]{1,1,1}{2}\textcolor[rgb]{1,1,1}{9}\textcolor[rgb]{1,1,1}{5}\textcolor[rgb]{1,1,1}{6}\textcolor[rgb]{1,1,1}{8}\textcolor[rgb]{1,1,1}{2}\textcolor[rgb]{1,1,1}{9}\textcolor[rgb]{1,1,1}{5}\textcolor[rgb]{1,1,1}{*}\textcolor[rgb]{1,1,1}{1}\textcolor[rgb]{1,1,1}{{0}^{-185}}}$ ... The locations are randomly determined by the world seed, but each message will have a counterpart message in an identical location in the opposite parallel world (with one exception that has no western counterpart).
+--------------------------------------------------------------------------------
+Noita-Eyes/CLAUDE.md at claude/bootstrap-files-extract-myxfgl · GarethLowe/Noita-Eyes · GitHub (https://github.com/GarethLowe/Noita-Eyes/blob/claude/bootstrap-files-extract-myxfgl/CLAUDE.md)
+citeturn54search3 [wordlim: 200] Crawled: last week; You are working on the Noita eye messages - 9 ciphertexts hidden in the game's parallel worlds, unsolved since 2020 despite 5+ years of organised community effort. ... `data/eye_trigrams.csv` - one row per message, values are trigrams already decoded to integers 0-82 using the community-consensus reading order (eyes have 5 orientations; groups of 3 read as base-5; exactly one of 36 reading orders yields a gapless 0-82 range, p ≈ 5.8e-185 by chance). ... FALSIFIED 2026-08-10 as direct or substitution readings (`tools/eye_level.py`). (a) Base-5 numeral signature: slot-0 of each trigram never shows orientation 4 and shows 3 only ~97 times (predicted ~100 for values 75-82); slots 1-2 near-uniform - the shape of numbers, not letters. (b) Eye-pairs through any fixed 5x5 grid would preserve language IoC (~2.0 for Finnish letters); observed 1.11-1.12 at both pairings = the trigram-preserving null exactly. (c) Single-eye bigrams at chance vs the same null. Residual: grid alphabet + strong cipher is not excluded, but then the cipher is the puzzle again and the slot signature still says numbers.
+--------------------------------------------------------------------------------
+GitHub - hansborr/noita-eye-puzzle-scratchpad · GitHub (https://github.com/hansborr/noita-eye-puzzle-scratchpad)
+citeturn54search4 [wordlim: 200] Crawled: last month; # noita-eye-puzzle ... For the eyes the cipher and decryption results are uniformly negative; for the known-answer controls they're positive — the tools provably fire on real signal, and the eyes don't light them up. ... Solved monoalphabetic and polyalphabetic ciphers, English-vs-Finnish discrimination, and a planted-signal test are all recovered by the same harness — which is exactly what makes the eye negatives meaningful.
+--------------------------------------------------------------------------------
+Ha, just found an eye message floating in midair. (https://www.reddit.com/r/noita/comments/1rxiozl/ha_just_found_an_eye_message_floating_in_midair/)
+citeturn54reddit13 [wordlim: 200] Published: 7 months ago;   Eye messages or I messages? ...       r/redditsniper in my Noita? ...       Has there been any new discovery in the past years? ...         It's not like the puzzle is obvious in the code ...         [Thursday March 19 2026] [+5 votes]
+--------------------------------------------------------------------------------
+Has this been found yet? (https://www.reddit.com/r/noita/comments/1xaba5z/has_this_been_found_yet/)
+citeturn54reddit14 [wordlim: 200] Published: 2 weeks ago; I was flying around my NG East 1 above the lake and stumbled into this message- I know there have already been plenty of messages found, but I saw nothing on the Noita map above the lake anywhere when showing hidden messsages? ... https://noita.wiki.gg/wiki/Eye\_Messages ... Yup the eye puzzle. ... [Wednesday October 21 2026] [+5 votes]
+--------------------------------------------------------------------------------
+GitHub - trapperl/noita-eye-puzzle: notes on solving the noita eye puzzle with the help of AI · GitHub (https://github.com/trapperl/noita-eye-puzzle)
+citeturn54search5 [wordlim: 200] Crawled: 4 weeks ago; noita-eye-puzzle ... Statistical fingerprinting of the unsolved Noita eye-glyph cipher. ...   * Isomorph bijections are never affine mod 83 and never act digit-wise on the base-5 eyes.
+--------------------------------------------------------------------------------
+Game Lore - The Noita Wiki (https://noita.wiki.gg/wiki/Lore)
+citeturn54search6 [wordlim: 200] Crawled: last month; Scattered throughout the world in Orb Rooms, the story of Noita can be translated and pieced together from a series of glyphs, which can be uncovered by pouring various substances in various orders into the various basins of water found in the aforementioned Orb Rooms.
+
+The glowing red glyphs that are revealed are a Finnish cipher-text.
+--------------------------------------------------------------------------------
+Puzzles - The Noita Wiki (https://noita.wiki.gg/wiki/Puzzles)
+citeturn54search7 [wordlim: 200] Crawled: last month; You can help The Noita Wiki by updating this section. ... Solving their puzzle will grant you a reward. ... ### Buried Eye
+--------------------------------------------------------------------------------
+List of ciphertexts (https://en.wikipedia.org/wiki/List_of_ciphertexts)
+citeturn54search15 [wordlim: 200] Crawled: 5 months ago;  1986  | Decipher II  | Partially solved (all 4 ciphertexts solved between 1985 and 1986, but the solution to the 4th ciphertext has since been lost) ...  2020  | Noita Eye Messages  | Unsolved ... The $100,000 Puzzle That Took Two Years to Solve.
+--------------------------------------------------------------------------------
+Noita Alphabet Translator: Latin to Noita Glyphs and Back With Full Chart | nrtechstudio.com (https://nrtechstudio.com/tools/alphabet-noita/)
+citeturn54search8 [wordlim: 200] Crawled: 4 days ago; There is no Unicode block for the Noita alphabet and no web font can supply these letters, because the game stores them as pixel images rather than as text. ... They are a cipher to be solved, not an alphabet to be applied. ... The Eye Messages found in the parallel worlds are a separate, still unsolved cipher with different symbols and statistics, and no confirmed alphabet exists for them.
+--------------------------------------------------------------------------------
+Noita's Eye Messages in One Evening: 7 of the 9 Known Rules, and the Conclusion I Had to Take Back - Coder Legion (https://coderlegion.com/30941/noitas-eye-messages-in-one-evening-7-of-the-9-known-rules-and-the-conclusion-had-to-take-back)
+citeturn54search9 [wordlim: 200] Crawled: 3 weeks ago;   * "The Eye Puzzle," Unsolved Puzzles (community tracker): the sections "What We Know," "Pattern Analysis," "Theories (Ranked)," "Pyry's Conditions," and the findings "Isomorphs (Lymm's Patterns) found," "No double trigrams exist," "Hidden states far exceed 83," "Autokey Alberti cipher model" and "Ciphertext distance-4 repeats at 2x expected rate." https://unsolved-puzzles.github.io/unsolved-puzzles/noita/eye-puzzle.html (read September 26, 2026) ...   * ngraham20, NoitaCryptographyResearch, `eye/eyes.json` at commit 0cf791d (October 18, 2021). https://github.com/ngraham20/NoitaCryptographyResearch
+--------------------------------------------------------------------------------
+First version: target, tests fixed before any search, statu… — quest-noita-eye-messages — Schelling Add Forward (https://schellingaf.com/spaces/quest-noita-eye-messages/1)
+citeturn54search10 [wordlim: 200] Published: last month; Crawled: today;     - The wiki page on the eye messages, edited 13 May 2026, says the messages are known to contain information and remain unsolved. ... The puzzle may be unsolvable by design. ... It shows no licence and claims no solution: [[https://github.com/Azertinv/noita_eyes_cipher]]
+--------------------------------------------------------------------------------
+State of the Cauldron & Eyes mystery in Noita (2026 update?) (https://www.reddit.com/r/noita/comments/1so4si9/state_of_the_cauldron_eyes_mystery_in_noita_2026/)
+citeturn54reddit16 [wordlim: 200] Published: 6 months ago; [Friday April 17 2026] [+3 votes] ... Any new discoveries, theories, or confirmed mechanics? ... Real eye puzzle was the friends we made along the way. ... WIKI LINK:  https://noita.wiki.gg/wiki/Eye\_Messages ... \-5 east glyphs ... What I have gathered and seemingly many other people have too, is that each glyph is meant to be a message of some kind.
+--------------------------------------------------------------------------------
+Do we expect to ever solve the eyes? (https://www.reddit.com/r/noita/comments/1snjdvw/do_we_expect_to_ever_solve_the_eyes/)
+citeturn54reddit17 [wordlim: 200] Published: 6 months ago; Regarding the eyes, it's a cryptography puzzle so having more people work on it would increase the chances of it getting solved but the skill required to actually get into the cryptography is quite high. ... Is there something like a deck of cards refering to spells in the game or no? ... [Friday April 17 2026] [+5 votes] ... Pretty sure the devs confirmed the eye puzzle is solvable. ... The encryption was done beforehand, and the game only “knows” the cipher
+--------------------------------------------------------------------------------
+ゲーム史上最大の未解決事件は？2026年も残る5つの謎を検証 - つぶログ (https://uniquerui.com/tblog/game-unsolved-mysteries/)
+citeturn54search11 [wordlim: 200] Published: 3 weeks ago; Crawled: yesterday; ところが、2026年10月時点で、9組のメッセージ全体について開発元が公式な完全解読を公表したことは確認できない。 ... 現状の詳細はNoita Wikiの「Eye Messages」に記録されている。
+--------------------------------------------------------------------------------
+the eyes are driving me insane (https://www.reddit.com/r/noita/comments/1v5p4c5/the_eyes_are_driving_me_insane/)
+citeturn54reddit18 [wordlim: 200] Published: 3 months ago; (adding the cauldron bits \*25, interpreting the individual eyes as coordinates for a 3 dimensional vector and calculating its length or angles, mod add the first eye to either of the others in the trigon, PAM-5 or similiar Trellis coding, nothing) ...         [Saturday July 25 2026] [+5 votes] ...     If you're really into this cipher, you will become active in discord after joining the eye puzzle channel. ... The message reads: "Thanks for playing Noita"
+--------------------------------------------------------------------------------
+Source: it came to me in a dream (eye puzzle) (https://www.reddit.com/r/noita/comments/1v4fdyf/source_it_came_to_me_in_a_dream_eye_puzzle/)
+citeturn54reddit19 [wordlim: 200] Published: 3 months ago; [Thursday July 23 2026] [+10 votes] ...   The cauldron is solved, I believe ...     no (knowledge) gain, only pain  😍 ... They found that the eyes are a deck cipher, but they haven't been able to decipher it. ... When FuryForged asked the developers, "Rate the difficulty of solving the Eye Puzzle out of 10" they replied "√-1" so it's impossible.
+--------------------------------------------------------------------------------
+Saw this while doing 34 orb quest (https://www.reddit.com/r/noita/comments/1r08tfd/saw_this_while_doing_34_orb_quest/)
+citeturn54reddit20 [wordlim: 200] Published: 8 months ago; a new hand touches the beacon ... These are known as the "Eye puzzle" iirc there's 7 of them scattered in certain areas of the world. ... https://noita.wiki.gg/wiki/Eye\_Messages ...     [Monday February 09 2026] [+5 votes] ...   imagine there's no message behind it or there's actually one but it's some bullshit philosophical shit like "in order to find oneself, one must look in their self"
+--------------------------------------------------------------------------------
+I found the eye message while digging to a parallel world (https://www.reddit.com/r/noita/comments/1true1b/i_found_the_eye_message_while_digging_to_a/)
+citeturn54reddit21 [wordlim: 200] Published: 5 months ago;     i think your message is odd enough to be a cypher that hides the key to the eye puzzle! ...   The Zodiac (killer) 340 Cipher got solved a couple of years ago, which took 50+ years from when it was first seen. ...           [Saturday May 30 2026] [+5 votes] ...   If you take away the circles and leave the insides, then squint your eyes while looking at the dots, a very interesting message appears. ... Here is what the wiki says about it: https://noita.wiki.gg/wiki/Eye\_Messages
+--------------------------------------------------------------------------------
+I don't wanna die before the eye puzzle gets solved (https://www.reddit.com/r/noita/comments/1psc1ki/i_dont_wanna_die_before_the_eye_puzzle_gets_solved/)
+citeturn54reddit22 [wordlim: 200] Published: 10 months ago;       [Monday December 22 2025] [+6 votes] ...   No because the eyes are a cryptography puzzle and cannot be solved by in-game methods. ...   https://www.reddit.com/r/noita/comments/1mt9hm2/theres\_a\_huge\_misconception\_surrounding\_the\_eye/
+--------------------------------------------------------------------------------
+Let's pretend someone solved the eye puzzle. How should they reveal it? (https://www.reddit.com/r/noita/comments/1wa3f45/lets_pretend_someone_solved_the_eye_puzzle_how/)
+citeturn54reddit23 [wordlim: 200] Published: last month; [Monday September 07 2026] [+63 votes] ... The Noita discord has a whole section with several channels relating to the eyes. ... @grok complete the eye puzzle please, make no mistakes
+--------------------------------------------------------------------------------
+Eye puzzle solution attempt #345 (https://www.reddit.com/r/noita/comments/1jadtu6/eye_puzzle_solution_attempt_345/)
+citeturn54reddit24 [wordlim: 200] Published: 1.6 years ago;   It could very well require No-Mod so that they can put a hook reliably into it outside of scripting, like in the text of the executable itself, or even in the BSS, but that's unlikely beyond the void liquid clue. ...   The devs did some really crazy cryptography shit with the eye puzzle, after all, but the thing the cauldron did that was weird was that it produced a pattern that ended up being a cipher key for a new puzzle whose answer appears quite ironic. ...   I believe that Petri said even he doesn’t know the solution anymore because he was “fungal shifting” during its creation.
+--------------------------------------------------------------------------------
+The Location of the Gods and the Cipher from the Eyes [Noita] - YouTube (https://www.youtube.com/watch?v=JOt2vCug3vY)
+citeturn54youtube25 [wordlim: 200] Published: 4.9 years ago; # The Location of the Gods and the Cipher from the Eyes [Noita] ... Published: 2021-12-10, 273345 views, 14000 likes
+# The Location of the Gods and the Cipher from the Eyes [Noita]
+By: Tedanor (101000 followers)
+Published: 2021-12-10, 273345 views, 14000 likes
+
+## Description
+Four nations lived in peace until the summer solstice loon laid an egg, and from it hatched the gods of life, magic, and technology. Then this trio called themselves Nolla Games, assumed the guise of bearded Finns, and programmed a game whose community turned out to be no more crazy than they themselves. And here we are, at this very moment, making what is absolutely the last video about Noita version 3.0. I really hope these words turn out to be true. Spoilers, spoilers, alchemists, spoilers.
+
+Tracklist:
+Kan Gao - Bestest Detectives in the World
+Kan Gao - Take Me Anywhere
+
+Links:
+  / discord   - Discord
+[VK community in development]
+URL
+
+#Noita #Review #Plot
+--------------------------------------------------------------------------------
+Noita (video game) (https://en.wikipedia.org/wiki/Noita_%28video_game%29)
+citeturn54search26 [wordlim: 200] Crawled: last week; Programmers | Petri Purho, Olli Harjola, Arvi Teikari, Antti Tiihonen ... 'Three-Eye'). ... Noita also consists of many other various bosses, mini-bosses, secret biomes, in-game achievements, challenges, and endings that are either hidden or not a direct part of the main game and its progression.
+--------------------------------------------------------------------------------
+7 Conclusion (https://www.lukastamayo.com/uploads/1/3/3/8/133827693/noitasandsystem_clararipardminisini_lukastamayo.pdf)
+citeturn54search27 [wordlim: 200] Published: 5.5 years ago; At first ”NOITA” system seemed quite a puzzle for us (”how is it even possible and optimized at the same time”) but when we dug out we came to the conclusion that this feature where every pixel ’simulates’ on screen was actually pretty simple to reproduce - and there were several methods to do it! ... ”Fantastic Arcade 2018: Noita gameplay and technical presentation by Petri Purho” by Fantastic Arcade on Youtube
+--------------------------------------------------------------------------------
+Petri Purho (https://en.wikipedia.org/wiki/Petri_Purho)
+citeturn54search28 [wordlim: 200] Crawled: 4 weeks ago; Petri Purho (born 1983 in Kouvola, Finland) is a Finnish game developer and a cofounder of the game studio Nolla Games. ... He is best-known for the roguelite Noita and the puzzler Crayon Physics Deluxe, which won the Seumas McNally Grand Prize at the Independent Games Festival in 2008. ... It is a slow-paced puzzle game based on rigid bodies physics.
+--------------------------------------------------------------------------------
+11B-X-1371 (https://en.wikipedia.org/wiki/11B-X-1371)
+citeturn54search29 [wordlim: 200] Crawled: last month; Krahbichler reported that a cipher in the video could be decoded to reveal the message "STANDANDFIGHTWITHUSTAKEDOWNTHEBLACKBEASTKILLHISDISEASEORFALLWITHTHEREST", and that the "BLACKBEAST" of the message could be Obama, an African-American. ... Shortly after the individual calling himself Parker Warner Wright revealed himself as the creator on Twitter at the end of November, he said to those who had been working to decode the texts "you are no closer to understanding the message". ... On March 18, 2026, GadgetZZ.com informed about receiving a new puzzle set. ... The puzzle was partially solved at the time of publishing, leading to a TOR hidden service, which did not respond.
+--------------------------------------------------------------------------------
+Noita Book Of Guidance (https://uploads.strikinglycdn.com/files/76a58e48-78b6-42ba-b77b-686e5a38d1a5/gexoxelomevutubowomon.pdf)
+citeturn54search30 [wordlim: 200] Published: 1.8 years ago; Noita book of guidance ... What to do with book of guidance noita. ... These glowing red symbols represent a Finnish cipher-text, while starry cutscenes provide additional insights. A cipher key is available to translate the glyphs, revealing a narrative that unfolds across several volumes.
+--------------------------------------------------------------------------------
+Cryptogram (https://en.wikipedia.org/wiki/Cryptogram)
+citeturn54search31 [wordlim: 200] Crawled: 3 months ago; A cryptogram is a type of puzzle that consists of a short piece of encrypted text. Generally the cipher used to encrypt the text is simple enough that the cryptogram can be solved by hand. ... Double letters, apostrophes, and the fact that no letter can substitute for itself in the cipher also offer clues to the solution. ... Skilled puzzle solvers should require neither a code key form nor starter clue letters.
+--------------------------------------------------------------------------------
+Copiale cipher (https://en.wikipedia.org/wiki/Copiale_cipher)
+citeturn54search32 [wordlim: 200] Crawled: 3 days ago; The manuscript is a homophonic cipher that uses a complex substitution code, including symbols and letters, for its text and spaces. ... The only plain text in the book is "Copiales 3" at the end and "Philipp 1866" on the flyleaf. ... The manuscript portrays, among other things, an initiation ritual in which the candidate is asked to read a blank piece of paper and, on confessing inability to do so, is given eyeglasses and asked to try again, and then again after washing the eyes with a cloth, followed by an "operation" in which a single eyebrow hair is plucked. ... Megyesi later realized that a particular symbol meant "eye", and Schaefer connected that discovery to the Oculists.
+--------------------------------------------------------------------------------
+TODIGRA
+NORDIC DIGRA SPECIAL ISSUE, VOL. 7, NO, 1 (https://todigra.org/index.php/todigra/issue/download/52/2)
+citeturn54search33 [wordlim: 200] Published: 8 months ago; Noita was released on 15th October 2020. ... 6).
+--------------------------------------------------------------------------------
+Uncovering the (Hidden) (https://dl.digra.org/index.php/dl/article/download/1938/1937)
+citeturn54search34 [wordlim: 200] Published: 3.0 years ago; clocked around 100 hours of Noita gameplay, almost all under the public eye on the
+--------------------------------------------------------------------------------
+KT 17-7-2017.qxp_Layout 1 (https://kuwaittimes.com/uploads/imported_images/pdf/2017/jul/17/kt.pdf)
+citeturn54search35 [wordlim: 200] Published: 9.3 years ago; There are multiple sections: crossword 1661 with clues, star track horoscopes, wordsearch puzzle, yesterday's solution, daily sudoku, yesterday's solution. ... Let's maybe infer from the puzzle's hidden message and word list from known Livewire puzzle. ... Could include "BOOMERANG", "BULL'S-EYE", etc. ... But the page's two columns are not aligned by clue number, but by vertical position. ... But we transcribe text, so no.
+

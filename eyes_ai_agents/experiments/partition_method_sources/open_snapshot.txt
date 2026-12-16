@@ -1,0 +1,369 @@
+Bayesian Inference for Zodiac and Other Homophonic Ciphers (https://aclanthology.org/P11-1025.pdf)
+citeturn172view0 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 9; Source: open({"ref_id":"https://aclanthology.org/P11-1025.pdf","lineno":null}); Total lines: 564
+L0@P0: Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics, pages 239–247,
+L1@P0: Portland, Oregon, June 19-24, 2011.
+L2@P0: c 2011 Association for Computational Linguistics
+L3@P0: Bayesian Inference for Zodiac and Other Homophonic Ciphers
+L4@P0: Sujith Ravi and Kevin Knight
+L5@P0: University of Southern California
+L6@P0: Information Sciences Institute
+L7@P0: Marina del Rey, California 90292
+L8@P0: {sravi,knight}@isi.edu
+L9@P0: Abstract
+L10@P0: We introduce a novel Bayesian approach for
+L11@P0: deciphering complex substitution ciphers. Our
+L12@P0: method uses a decipherment model which
+L13@P0: combines information from letter n-gram language models as well as word dictionaries.
+L14@P0: Bayesian inference is performed on our model
+L15@P0: using an efficient sampling technique. We
+L16@P0: evaluate the quality of the Bayesian decipherment output on simple and homophonic
+L17@P0: letter substitution ciphers and show that unlike a previous approach, our method consistently produces almost 100% accurate decipherments. The new method can be applied
+L18@P0: on more complex substitution ciphers and we
+L19@P0: demonstrate its utility by cracking the famous
+L20@P0: Zodiac-408 cipher in a fully automated fashion, which has never been done before.
+L21@P0: 1 Introduction
+L22@P0: Substitution ciphers have been used widely in the
+L23@P0: past to encrypt secrets behind messages. These
+L24@P0: ciphers replace (English) plaintext letters with cipher symbols in order to generate the ciphertext sequence.
+L25@P0: There exist many published works on automatic
+L26@P0: decipherment methods for solving simple lettersubstitution ciphers. Many existing methods use
+L27@P0: dictionary-based attacks employing huge word dictionaries to find plaintext patterns within the ciphertext (Peleg and Rosenfeld, 1979; Ganesan and
+L28@P0: Sherman, 1993; Jakobsen, 1995; Olson, 2007).
+L29@P0: Most of these methods are heuristic in nature and
+L30@P0: search for the best deterministic key during decipherment. Others follow a probabilistic decipherment approach. Knight et al. (2006) use the Expectation Maximization (EM) algorithm (Dempster et
+L31@P0: al., 1977) to search for the best probabilistic key using letter n-gram models. Ravi and Knight (2008)
+L32@P0: formulate decipherment as an integer programming
+L33@P0: problem and provide an exact method to solve simple substitution ciphers by using letter n-gram models along with deterministic key constraints. Corlett
+L34@P0: and Penn (2010) work with large ciphertexts containing thousands of characters and provide another
+L35@P0: exact decipherment method using an A* search algorithm. Diaconis (2008) presents an analysis of
+L36@P0: Markov Chain Monte Carlo (MCMC) sampling algorithms and shows an example application for solving simple substitution ciphers.
+L37@P0: Most work in this area has focused on solving
+L38@P0: simple substitution ciphers. But there are variants
+L39@P0: of substitution ciphers, such as homophonic ciphers,
+L40@P0: which display increasing levels of difficulty and
+L41@P0: present significant challenges for decipherment. The
+L42@P0: famous Zodiac serial killer used one such cipher system for communication. In 1969, the killer sent a
+L43@P0: three-part cipher message to newspapers claiming
+L44@P0: credit for recent shootings and crimes committed
+L45@P0: near the San Francisco area. The 408-character message (Zodiac-408) was manually decoded by hand in
+L46@P0: the 1960’s. Oranchak (2008) presents a method for
+L47@P0: solving the Zodiac-408 cipher automatically with a
+L48@P0: dictionary-based attack using a genetic algorithm.
+L49@P0: However, his method relies on using plaintext words
+L50@P0: from the known solution to solve the cipher, which
+L51@P0: departs from a strict decipherment scenario.
+L52@P0: In this paper, we introduce a novel method for
+L53@P0-1: 239solving substitution ciphers using Bayesian learning. Our novel contributions are as follows:
+L54@P1: • We present a new probabilistic decipherment
+L55@P1: approach using Bayesian inference with sparse
+L56@P1: priors, which can be used to solve different
+L57@P1: types of substitution ciphers.
+L58@P1: • Our new method combines information from
+L59@P1: word dictionaries along with letter n-gram
+L60@P1: models, providing a robust decipherment
+L61@P1: model which offsets the disadvantages faced by
+L62@P1: previous approaches.
+L63@P1: • We evaluate the Bayesian decipherment output
+L64@P1: on three different types of substitution ciphers
+L65@P1: and show that unlike a previous approach, our
+L66@P1: new method solves all the ciphers completely.
+L67@P1: • Using the Bayesian decipherment, we show for
+L68@P1: the first time a truly automated system that successfully solves the Zodiac-408 cipher.
+L69@P1: 2 Letter Substitution Ciphers
+L70@P1: We use natural language processing techniques to
+L71@P1: attack letter substitution ciphers. In a letter substitution cipher, every letter p in the natural language
+L72@P1: (plaintext) sequence is replaced by a cipher token c,
+L73@P1: according to some substitution key.
+L74@P1: For example, an English plaintext
+L75@P1: “H E L L O W O R L D ...”
+L76@P1: may be enciphered as:
+L77@P1: “N O E E I T I M E L ...”
+L78@P1: according to the key:
+L79@P1: p: ABCDEFGHIJKLMNOPQRSTUVWXYZ
+L80@P1: c: XYZLOHANBCDEFGIJKMPQRSTUVW
+L81@P1: where, “ ” represents the space character (word
+L82@P1: boundary) in the English and ciphertext messages.
+L83@P1: If the recipients of the ciphertext message have
+L84@P1: the substitution key, they can use it (in reverse) to
+L85@P1: recover the original plaintext. The sender can encrypt the message using one of many different cipher systems. The particular type of cipher system
+L86@P1: chosen determines the properties of the key. For example, the substitution key can be deterministic in
+L87@P1: both the encipherment and decipherment directions
+L88@P1: as shown in the above example—i.e., there is a 1-to1 correspondence between the plaintext letters and
+L89@P1: ciphertext symbols. Other types of keys exhibit nondeterminism either in the encipherment (or decipherment) or both directions.
+L90@P1: 2.1 Simple Substitution Ciphers
+L91@P1: The key used in a simple substitution cipher is deterministic in both the encipherment and decipherment
+L92@P1: directions, i.e., there is a 1-to-1 mapping between
+L93@P1: plaintext letters and ciphertext symbols. The example shown earlier depicts how a simple substitution
+L94@P1: cipher works.
+L95@P1: Data: In our experiments, we work with a 414-
+L96@P1: letter simple substitution cipher. We encrypt an
+L97@P1: original English plaintext message using a randomly
+L98@P1: generated simple substitution key to create the ciphertext. During the encipherment process, we preserve spaces between words and use this information
+L99@P1: for decipherment—i.e., plaintext character “ ” maps
+L100@P1: to ciphertext character “ ”. Figure 1 (top) shows
+L101@P1: a portion of the ciphertext along with the original
+L102@P1: plaintext used to create the cipher.
+L103@P1: 2.2 Homophonic Ciphers
+L104@P1: A homophonic cipher uses a substitution key that
+L105@P1: maps a plaintext letter to more than one cipher symbol.
+L106@P1: For example, the English plaintext:
+L107@P1: “H E L L O W O R L D ...”
+L108@P1: may be enciphered as:
+L109@P1: “65 82 51 84 05 60 54 42 51 45 ...”
+L110@P1: according to the key:
+L111@P1: A: 09 12 33 47 53 67 78 92
+L112@P1: B: 48 81
+L113@P1: ...
+L114@P1: E: 14 16 24 44 46 55 57 64 74 82 87
+L115@P1: ...
+L116@P1: L: 51 84
+L117@P1: ...
+L118@P1: Z: 02
+L119@P1: Here, “ ” represents the space character in both
+L120@P1: English and ciphertext. Notice the non-determinism
+L121@P1: involved in the enciphering direction—the English
+L122@P1-2: 240letter “L” is substituted using different symbols (51,
+L123@P2: 84) at different positions in the ciphertext.
+L124@P2: These ciphers are more complex than simple substitution ciphers. Homophonic ciphers are generated
+L125@P2: via a non-deterministic encipherment process—the
+L126@P2: key is 1-to-many in the enciphering direction. The
+L127@P2: number of potential cipher symbol substitutes for a
+L128@P2: particular plaintext letter is often proportional to the
+L129@P2: frequency of that letter in the plaintext language—
+L130@P2: for example, the English letter “E” is assigned more
+L131@P2: cipher symbols than “Z”. The objective of this is
+L132@P2: to flatten out the frequency distribution of ciphertext symbols, making a frequency-based cryptanalysis attack difficult.
+L133@P2: The substitution key is, however, deterministic in
+L134@P2: the decipherment direction—each ciphertext symbol
+L135@P2: maps to a single plaintext letter. Since the ciphertext
+L136@P2: can contain more than 26 types, we need a larger
+L137@P2: alphabet system—we use a numeric substitution alphabet in our experiments.
+L138@P2: Data: For our decipherment experiments
+L139@P2: on homophonic ciphers, we use the same
+L140@P2: 414-letter English plaintext used in Section 2.1. We encrypt this message using a
+L141@P2: homophonic substitution key (available from
+L142@P2: http://www.simonsingh.net/The Black Chamber/ho
+L143@P2: mophoniccipher.htm). As before, we preserve
+L144@P2: spaces between words in the ciphertext. Figure 1
+L145@P2: (middle) displays a section of the homophonic
+L146@P2: cipher (with spaces) and the original plaintext
+L147@P2: message used in our experiments.
+L148@P2: 2.3 Homophonic Ciphers without spaces
+L149@P2: (Zodiac-408 cipher)
+L150@P2: In the previous two cipher systems, the wordboundary information was preserved in the cipher.
+L151@P2: We now consider a more difficult homophonic cipher by removing space characters from the original
+L152@P2: plaintext.
+L153@P2: The English plaintext from the previous example
+L154@P2: now looks like this:
+L155@P2: “HELLOWORLD ...”
+L156@P2: and the corresponding ciphertext is:
+L157@P2: “65 82 51 84 05 60 54 42 51 45 ...”
+L158@P2: Without the word boundary information, typical
+L159@P2: dictionary-based decipherment attacks fail on such
+L160@P2: ciphers.
+L161@P2: Zodiac-408 cipher: Homophonic ciphers without spaces have been used extensively in the past to
+L162@P2: encrypt secret messages. One of the most famous
+L163@P2: homophonic ciphers in history was used by the infamous Zodiac serial killer in the 1960’s. The killer
+L164@P2: sent a series of encrypted messages to newspapers
+L165@P2: and claimed that solving the ciphers would reveal
+L166@P2: clues to his identity. The identity of the Zodiac killer
+L167@P2: remains unknown to date. However, the mystery
+L168@P2: surrounding this has sparked much interest among
+L169@P2: cryptanalysis experts and amateur enthusiasts.
+L170@P2: The Zodiac messages include two interesting ciphers: (1) a 408-symbol homophonic cipher without
+L171@P2: spaces (which was solved manually by hand), and
+L172@P2: (2) a similar looking 340-symbol cipher that has yet
+L173@P2: to be solved.
+L174@P2: Here is a sample of the Zodiac-408 cipher message:
+L175@P2: ...
+L176@P2: and the corresponding section from the original
+L177@P2: English plaintext message:
+L178@P2: I L I K E K I L L I N G P E O P L
+L179@P2: E B E C A U S E I T I S S O M U C
+L180@P2: H F U N I T I S M O R E F U N T H
+L181@P2: A N K I L L I N G W I L D G A M E
+L182@P2: I N T H E F O R R E S T B E C A U
+L183@P2: S E M A N I S T H E M O S T D A N
+L184@P2: G E R O U E A N A M A L O F A L L
+L185@P2: T O K I L L S O M E T H I N G G I
+L186@P2: ...
+L187@P2: Besides the difficulty with missing word boundaries and non-determinism associated with the key,
+L188@P2: the Zodiac-408 cipher poses several additional challenges which makes it harder to solve than any
+L189@P2: standard homophonic cipher. There are spelling
+L190@P2: mistakes in the original message (for example,
+L191@P2: the English word “PARADISE” is misspelt as
+L192@P2-3: 241“PARADICE”) which can divert a dictionary-based
+L193@P3: attack. Also, the last 18 characters of the plaintext
+L194@P3: message does not seem to make any sense (“EBEORIETEMETHHPITI”).
+L195@P3: Data: Figure 1 (bottom) displays the Zodiac-408
+L196@P3: cipher (consisting of 408 tokens, 54 symbol types)
+L197@P3: along with the original plaintext message. We run
+L198@P3: the new decipherment method (described in Section 3.1) and show that our approach can successfully solve the Zodiac-408 cipher.
+L199@P3: 3 Decipherment
+L200@P3: Given a ciphertext message c1...cn, the goal of decipherment is to uncover the hidden plaintext message p1...pn. The size of the keyspace (i.e., number of possible key mappings) that we have to navigate during decipherment is huge—a simple substitution cipher has a keyspace size of 26!, whereas a
+L201@P3: homophonic cipher such as the Zodiac-408 cipher
+L202@P3: has 2654 possible key mappings.
+L203@P3: Next, we describe a new Bayesian decipherment
+L204@P3: approach for tackling substitution ciphers.
+L205@P3: 3.1 Bayesian Decipherment
+L206@P3: Bayesian inference methods have become popular
+L207@P3: in natural language processing (Goldwater and Griffiths, 2007; Finkel et al., 2005; Blunsom et al., 2009;
+L208@P3: Chiang et al., 2010). Snyder et al. (2010) proposed
+L209@P3: a Bayesian approach in an archaeological decipherment scenario. These methods are attractive for their
+L210@P3: ability to manage uncertainty about model parameters and allow one to incorporate prior knowledge
+L211@P3: during inference. A common phenomenon observed
+L212@P3: while modeling natural language problems is sparsity. For simple letter substitution ciphers, the original substitution key exhibits a 1-to-1 correspondence
+L213@P3: between the plaintext letters and cipher types. It is
+L214@P3: not easy to model such information using conventional methods like EM. But we can easily specify priors that favor sparse distributions within the
+L215@P3: Bayesian framework.
+L216@P3: Here, we propose a novel approach for deciphering substitution ciphers using Bayesian inference.
+L217@P3: Rather than enumerating all possible keys (26! for
+--------------------------------------------------------------------------------
+Solving Substitution Ciphers with Combined Language Models (https://aclanthology.org/C14-1218.pdf)
+citeturn172view1 [wordlim: 200] Crawled: 2 days ago; Content type: application/pdf; Number of pages: 12; Source: open({"ref_id":"https://aclanthology.org/C14-1218.pdf","lineno":null}); Total lines: 477
+L0@P0: Proceedings of COLING 2014, the 25th International Conference on Computational Linguistics: Technical Papers,
+L1@P0: pages 2314–2325, Dublin, Ireland, August 23-29 2014.
+L2@P0: Solving Substitution Ciphers with Combined Language Models
+L3@P0: Bradley Hauer Ryan Hayward Grzegorz Kondrak
+L4@P0: Department of Computing Science
+L5@P0: University of Alberta
+L6@P0: Edmonton, AB, Canada
+L7@P0: {bmhauer,hayward,gkondrak}@ualberta.ca
+L8@P0: Abstract
+L9@P0: We propose a novel approach to deciphering short monoalphabetic ciphers that combines both
+L10@P0: character-level and word-level language models. We formulate decipherment as tree search, and
+L11@P0: use Monte Carlo Tree Search (MCTS) as a fast alternative to beam search. Our experiments
+L12@P0: show a significant improvement over the state of the art on a benchmark suite of short ciphers.
+L13@P0: Our approach can also handle ciphers without spaces and ciphers with noise, which allows us to
+L14@P0: explore its applications to unsupervised transliteration and deniable encryption.
+L15@P0: 1 Introduction
+L16@P0: Monoalphabetic substitution is a well-known method of enciphering a plaintext by converting it into a
+L17@P0: ciphertext of the same length using a key, which is equivalent to a permutation of the alphabet (Figure 1).
+L18@P0: The method is elegant and easy to use, requiring only the knowledge of a key whose length is no longer
+L19@P0: than the size of the alphabet. There are over 1026 possible 26-letter keys, so brute-force decryption is infeasible. Manual decipherment of substitution ciphers typically starts with frequency analysis, provided
+L20@P0: that the ciphertext is sufficiently long, followed by various heuristics (Singh, 1999).
+L21@P0: In this paper, we investigate the task of automatically solving substitution ciphers. Complete automation of the key discovery process remains an active area of research (Ravi and Knight, 2008; Corlett
+L22@P0: and Penn, 2010; Nuhn et al., 2013). The task is to recover the plaintext from the ciphertext without the
+L23@P0: key, given only a corpus representing the language of the plaintext. The key is a 1-1 mapping between
+L24@P0: plaintext and ciphertext alphabets, which are assumed to be of equal length. Without loss of generality,
+L25@P0: we assume that both alphabets are composed of the same set of symbols, so that the key is equivalent to a permutation of the alphabet. Accurate and efficient automated decipherment can be applied
+L26@P0: to other problems, such as optical character recognition (Nagy et al., 1987), decoding web pages that
+L27@P0: utilize an unknown encoding scheme (Corlett and Penn, 2010), cognate identification (Berg-Kirkpatrick
+L28@P0: and Klein, 2011), bilingual lexicon induction (Nuhn et al., 2012), machine translation without parallel
+L29@P0: training data (Ravi and Knight, 2011), and archaeological decipherment of lost languages (Snyder et al.,
+L30@P0: 2010).
+L31@P0: Our contribution is a novel approach to the problem that combines both character-level and word-level
+L32@P0: language models. We formulate decipherment as a tree search problem, and find solutions with beam
+L33@P0: search, which has previously been applied to decipherment by Nuhn et al. (2013), or Monte Carlo Tree
+L34@P0: Search (MCTS), an algorithm originally designed for games, which can provide accurate solutions in less
+L35@P0: time. We compare the speed and accuracy of both approaches. On a benchmark set of variable-length
+L36@P0: ciphers, we achieve significant improvement in terms of accuracy over the state of the art. Additional
+L37@P0: experiments demonstrate that our approach is robust with respect to the lack of word boundaries and the
+L38@P0: presence of noise. In particular, we use it to recover transliteration mappings between different scripts
+L39@P0: without parallel data, and to solve the Gold Bug riddle, a classic example of a substitution cipher. Finally,
+L40@P0: we investigate the feasibility of deniable encryption with monoalphabetic substitution ciphers.
+L41@P0: This work is licensed under a Creative Commons Attribution 4.0 International Licence. Page numbers and proceedings footer
+L42@P0: are added by the organizers. Licence details: http://creativecommons.org/licenses/by/4.0/
+L43@P0-1: 2314advise the mayor
+L44@P1: abcdefghijklmnopqrstuvwxyz
+L45@P1: OTNPQDUIEBSHJWXCGKRFMYAZLV
+L46@P1: OPYERQ FIQ JOLXK
+L47@P1: plaintext
+L48@P1: key
+L49@P1: ciphertext
+L50@P1: Figure 1: An example of encryption with a substitution cipher.
+L51@P1: The paper is organized as follows. After reviewing previous work on automated decipherment in Section 2, we describe our approach to combining character-level and word-level language models with
+L52@P1: respect to key scoring (Section 3), and key generation (Section 4). In Section 5, we introduce Monte
+L53@P1: Carlo Tree Search and its adaptation to decipherment. In Section 6, we discuss several evaluation experiments and their results. Section 7 is devoted to experiments in deniable encryption.
+L54@P1: 2 Related Work
+L55@P1: Kevin Knight has been the leading proponent of attacking decipherment problems with NLP techniques,
+L56@P1: as well as framing NLP problems as decipherment. Knight and Yamada (1999) introduce the topic to
+L57@P1: the NLP community by demonstrating how to decode unfamiliar writing scripts using phonetic models of known languages. Knight et al. (2006) explore unsupervised learning methods, including the
+L58@P1: expectation-maximization (EM) algorithm, for a variety of decipherment problems. Ravi and Knight
+L59@P1: (2009) formulate the problem of unsupervised transliteration as decipherment in order to reconstruct
+L60@P1: cross-lingual phoneme mapping tables, achieving approximately 50% character accuracy on U.S. names
+L61@P1: written in the Japanese Katakana script. Reddy and Knight (2011) apply various computational techniques to analyze an undeciphered medieval document. Knight et al. (2011) relate a successful decipherment of a nineteenth-century cipher, which was achieved by combining both manual and computational
+L62@P1: techniques.
+L63@P1: In the remainder of this section, we focus on the work specifically aimed at solving monoalphabetic
+L64@P1: substitution ciphers. Olson (2007) presents a method that improves on previous dictionary-based approaches by employing an array of selection heuristics. The solver attempts to match ciphertext words
+L65@P1: against a word list, producing candidate solutions which are then ranked by “trigram probabilities”. It
+L66@P1: is unclear how these probabilities are computed, but the resulting language model seems deficient. For
+L67@P1: example, given a ciphertext for plaintext “it was a bright cold day in april” (the opening of George Orwell’s novel Nineteen Eighty-Four), the solver1 produces “us far a youngs with had up about”. Our new
+L68@P1: approach, which employs word-level language models, correctly solves this cipher.
+L69@P1: Ravi and Knight (2008) formulate decipherment as an integer programming problem in which the
+L70@P1: objective function is defined by a low-order character language model; an integer program solver then
+L71@P1: finds the solution that is optimal with respect to the objective function. This method is slow, precluding
+L72@P1: the use of higher order language models. Our reimplementation of their 2-gram solver deciphers “it was
+L73@P1: a bright cold day in april” as “ae cor o blathe wind dof as oulan”. By contrast, our approach incorporates
+L74@P1: word-level information and so tends to avoid out-of-vocabulary words.
+L75@P1: Norvig (2009) describes a hill-climbing method that involves both word and character language models, but the models are only loosely combined; specifically, the word model is used to select the best
+L76@P1: solution from a small number of candidates identified by the character model. When applied to the cipher that corresponds to our example sentence from Orwell, the solver2
+L77@P1: returns “ache red tab scoville
+L78@P1: magenta i”.
+L79@P1: 1http://www.blisstonia.com/software/Decrypto (accessed August 1, 2013)
+L80@P1: 2http://norvig.com/ngrams (accessed June 2, 2014)
+L81@P1-2: 2315Corlett and Penn (2010) use fast heuristic A* search, which can handle much longer ciphers than the
+L82@P2: method of Ravi and Knight (2008), while still finding the optimal solution. The authors report results
+L83@P2: only on ciphers of at least 6000 characters, which are much easier to break than short ciphers. The
+L84@P2: ability to break shorter ciphers implies the ability to break longer ones, but the converse is not true. Our
+L85@P2: approach achieves a near-zero error rate for ciphers as short as 128 characters.
+L86@P2: Nuhn et al. (2013) set the state of the art by employing beam search to solve substitution ciphers. Their
+L87@P2: method is inexact but fast, allowing them to incorporate higher-order (up to 6-gram) character language
+L88@P2: models. Our work differs in incorporating word-level information for the generation and scoring of
+L89@P2: candidate keys, which improves decipherment accuracy.
+L90@P2: 3 Key Scoring
+L91@P2: Previous work tend to employ either character-level language models or dictionary-type word lists. However, word-level language models have a potential of improving the accuracy and speed of decipherment.
+L92@P2: The information gained from word n-gram frequency is often implicitly used in manual decipherment.
+L93@P2: For example, a 150-year old cipher of Edgar Allan Poe was solved only after three-letter ciphertext
+L94@P2: words were replaced with high-frequency unigrams the, and, and not.
+L95@P2: 3 Similarly, a skilled cryptographer
+L96@P2: might guess that a repeated ‘XQ YWZ’ sequence deciphers as the high-frequency bigram “of the”. We
+L97@P2: incorporate this insight into our candidate key scoring function.
+L98@P2: On the other hand, our character-level language model helps guide the initial stages of the search
+L99@P2: process, when few or no words are discernible, towards English-like letter sequences. In addition, if
+L100@P2: the plaintext contains out-of-vocabulary (OOV) words, which do not occur in the training corpus, the
+L101@P2: character model will favor pronounceable letter sequences. For example, having identified most of the
+L102@P2: words in plaintext “village of XeYoviY and burned it”, our solver selects pecovic as the highest scoring
+L103@P2: word that fits the pattern, which in fact is the correct solution.
+L104@P2: In order to assign a score to a candidate key, we apply the key to the ciphertext, and compute the
+L105@P2: probability of the resulting letter sequence using a combined language model that incorporates both
+L106@P2: character-level and word-level information. With unigram, bigram, and trigram language models over
+L107@P2: both words and characters trained on a large corpus, n-gram models of different orders are combined by
+L108@P2: deleted interpolation (Jelinek and Mercer, 1980). The smoothed word trigram probability Pˆ is:
+L109@P2: Pˆ(wk|wk−2wk−1) = λ1P(wk) + λ2P(wk|wk−1) + λ3P(wk|wk−2wk−1),
+L110@P2: such that the λs sum to 1. The linear coefficients are determined by successively deleting each trigram
+L111@P2: from the training corpus and maximizing the likelihood of the rest of the corpus (Brants, 2000). The
+L112@P2: probability of text s = w1, w2, . . . , wn according to the smoothed word language model is:
+L113@P2: PW (s) = P(w
+L114@P2: n
+L115@P2: 1
+L116@P2: ) = Yn
+L117@P2: k=1
+L118@P2: Pˆ(wk|wk−2wk−1).
+L119@P2: The unigram, bigram, and trigram character language models are combined in a similar manner to yield
+L120@P2: PC(s). The final score is then computed as a linear combination of the log probabilities returned by both
+L121@P2: character and word components:
+L122@P2: score(s) = χ log PC(s) + (1 − χ) log PW (s),
+L123@P2: with the value of χ optimized on a development set. The score of a key is taken to be the score of the
+L124@P2: decipherment that it produces.
+L125@P2: The handling of the OOV words is an important feature of the key scoring algorithm. An incomplete
+L126@P2: decipherment typically contains many OOV words, which according to the above equations would result
+L127@P2: in probability PW (s) being zero. In order to avoid this problem, we replace all OOV words in a decipherment with a special UNKNOWN token for the computation of PW (s). Prior to deriving the word language
+L128@P2: models, a sentence consisting of a single UNKNOWN token is appended to the training corpus. As a result,
+L129@P2: word n-grams that include an UNKNOWN token are assigned very low probability, encouraging the solver
+L130@P2: to favor decipherments containing fewer OOV words.
+L131@P2: 3http://www.newswise.com/articles/edgar-allen-poe-cipher-solved
+L132@P2-3: 23164 Key Mutation
+L133@P3: The process of generating candidate keys can be viewed as constructing a search tree, where a modified
+L134@P3: key is represented as a child of an earlier key. The root of the tree contains the initial key, which is
+L135@P3: generated according to simple frequency analysis (i.e., by mapping the nth most common ciphertext
+L136@P3: character to the nth most common character in the training corpus). We repeatedly spawn new tree
+L137@P3: leaves by modifying the keys of current leaves, while ensuring that each node in the tree has a unique
+L138@P3: key. The fitness of each new key is evaluated by scoring the resulting decipherment, as described in
+L139@P3: Section 3. At the end of computation, we return the key with the highest score as the solution.
+L140@P3: There are an exponential number of possible keys, so it is important to generate new keys that are
+L141@P3: likely to achieve a higher score than the current key. We exploit this observation: any word n-gram can
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn172view2 [wordlim: 200] Source: open({"ref_id":"https://dspace.ut.ee/items/806903ff-2f33-4676-a1be-5664bdb660b3","lineno":null}); 
+Failed to fetch https://dspace.ut.ee/items/806903ff-2f33-4676-a1be-5664bdb660b3: (400) Timeout fetching

@@ -1,0 +1,13 @@
+import csv,hashlib,io,json
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];OUT=HERE/'recovery';ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes()
+assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N117'
+a=json.loads((OUT/'audit.json').read_text());index=json.loads((OUT/'index.json').read_text());assert a['status']=='PASS' and not index['both_passed'] and [d['correct'] for d in a['details']]==[[26,24],[80,46]] and index['Noita_fits']==0
+entry=['N118','Fresh arbitrary-deck interacting-population unknown-key recovery capability','OBSERVED',
+'BOTHfreshEnglishspaceFAIL26/679+24/348and80/679+46/348;NOactual/othermode/controlfits.8192particles128epochs10kmoves/EACH10485760000proposals,82.722/80.567s/normalexit0reaped/no900or1000cap/retry/policychange. Truekeysbetterbothsplits(-974/-479vs-1821/-1801;-1042/-454vs-1830/-1668)postfreezeknown-source=>missedknownbetterstates/notexclusion/globalopt. Globalbestepochs69/83retained/bothfinalancestry1observationNOTcausality. Independent2054source+32864positiveconjugacycells3142412literalprefixcells4628stageprofilesALL32768finalprofilesALL2097152particleRNGbudgets/systematicparentsweightsancestry/globalwinner/bindings/3actualmutantsPASS. Notallrejectedmoves/intermediateprofiles. GlobalrenamingsEQUIVALENTnotnegativecontrols/noactualsignificanceclaim. RandomQ/F/carrierfreshN118/resources-proseexposed/full1036shapesheaders/679prefix348suffix/modelbodyresetMTFnotNoitafact/N117numericPASSnotrecovery. N08/N13/N14/N116unchanged/noQ/F/key/language/meaning/solution. AuditSHA256'+hashlib.sha256((OUT/'audit.json').read_bytes()).hexdigest()+'.',
+'experiments/population_rank/RESULTS_RECOVERY.md','Independent construction evidence or substantively different identifying inference with fresh unknown-key capability; not resampling ancestry alone as causal proof, extraepochs/particles to rewrite these frozen failures or equivalent renamings as negative evidence.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(entry);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins;ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('N118 failed capability recorded; no target/family exclusion, goal unfinished.')

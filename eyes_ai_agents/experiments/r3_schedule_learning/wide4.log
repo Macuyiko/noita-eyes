@@ -1,0 +1,108 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.1
+c g++ (Debian 12.2.0-14+deb12u1) 12.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sun Nov 15 15:31:41 UTC 2026 Linux buildkitsandbox 6.18.33.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 30 seconds real time (due to '-t 30')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'wide4.drat'
+c writing non-binary proof trace to 'wide4.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'wide4.cnf'
+c opening file to read 'wide4.cnf'
+c found 'p cnf 336525 785330' header
+c parsed 785330 clauses in 0.45 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant  irredundant
+c          MB    restarts       trail       variables
+c           level   conflicts       glue          remaining
+c 
+c *  0.45 135  0 0   0    0    0  0% 0 785330 336525 100%
+c {  0.46 140  0 0   0    0    0  0% 0 785330 336525 100%
+c i  0.48 145 4128 0   2  111   47  9% 2 785305 336524 100%
+c i  0.49 146 2300 0  10  180  106  6% 3 785305 336523 100%
+c -  0.54 148 1304 1  33  300  171  4% 3 785297 336523 100%
+c i  0.56 148 915 1  52  418  250  3% 3 785297 336251 100%
+c i  0.56 148 892 1  52  428  259  3% 3 785297 336143 100%
+c i  0.56 148 890 1  52  429  259  3% 3 785297 336141 100%
+c i  0.56 148 888 1  52  430  259  3% 3 785297 336139 100%
+c i  0.56 148 885 1  52  431  259  3% 3 785297 336137 100%
+c i  0.57 148 797 1  52  477  275  3% 3 785297 335919 100%
+c i  0.57 148 794 1  52  479  276  3% 3 785297 335528 100%
+c }  0.57 148 790 1  52  482  277  3% 3 785297 334610 99%
+c 0  0.58 148 790 1  52  482  277  3% 3 785297 334610 99%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file 'wide4.drat' closed
+c DRAT 2374 added clauses 91.73%
+c DRAT 214 deleted clauses 8.27%
+c DRAT 63041 bytes (0.06 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.45  348.44% parse
+c         0.12   89.26% search
+c         0.11   84.01% unstable
+c         0.01    5.23% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.13   22.26% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:               245        50.83 %  of conflicts
+c conflicts:                   482      3713.95    per second
+c decisions:                  9614     74078.64    per second
+c fixed:                      1915         0.57 %  of all variables
+c learned:                     426        88.38 %  per conflict
+c learned_lits:              21797       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  12873        59.06 %  learned literals
+c minishrunken:               2642        12.12 %  learned literals
+c otfs:                         63        13.07 %  of conflict
+c propagations:            1018584         7.85 M  per second
+c restarts:                     52         9.27    interval
+c subsumed:                    184         0.01 %  of all clauses
+c strengthened:                 37         0.00 %  of all clauses
+c trail reuses:                  0         0.00 %  of incremental calls
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.58    seconds
+c total real time since initialization:            3.11    seconds
+c maximum resident set size of process:          153.59    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

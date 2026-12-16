@@ -1,0 +1,15 @@
+# One seed and nine panel starts
+
+The sole target was the exposed nine-panel corpus. Both recipes use descending Fisher–Yates with glibc draws reduced modulo the current width. The fresh recipe shuffles nine ordered decks successively. The small-change recipe shuffles once, then draws a uniform-modulo slot among 83 and a second among the other 82, transposing the two positions of the previous starting deck. The reset is independent of the preceding panel's final deck. Panel order follows the corpus.
+
+The two timestamp ranges each cover seven days from UTC midnight on September 24, 2019 and October 15, 2020. All 82 strides were tested for each seed and framing. Metrics compare E4 and E5 at raw [1,25) with zero offset and [58,98) with offset +1. Twenty of the 24 opening pairs are literally equal. Each legal opening and offset score uses a single key throughout. The same budget was used for a globally renamed control and full-size plants with 37 unnamed heads. All winning keys were independently replayed by moving cards. The four plants recovered their generating seed and stride uniquely above the offset threshold of 16. Both target recipes and both renamed control recipes reached at most 10/40 on the offset passage.
+
+## Starting-position test independent of the shuffle table
+
+At a body reset, assume two literal openings are encoded with the same sequence of inputs under a common fixed-position update table. After any shared prefix of inputs, the same permutation has acted on both decks. Each common output card must therefore have occupied the same position in the two starting decks. This is necessary for ordinary GAK even when the update table and head count are unrestricted. With an external first cell, E1/W1 have 20 distinct common labels in their first 24 body cells and E4/E5 have 18 in their first 20. This deduction concerns exact prefixes. It does not turn scattered equal ciphertext cells into equal-input premises.
+
+Among all 36 pairs of fresh decks for each timestamp, the largest number of aligned cards anywhere was ten. This rules out both full repeated-opening interpretations under any common relabeling and any assignment of these decks to panels. With labels fixed, the longest prefixes for the nominal fresh panel order were two and three cells. For arbitrary assignment they were three and four cells. For the one-transposition schedule, 260,093 seeds pass the slot-equality conditions for both entire openings in nominal order. This count imposes no read-head legality, offset, or plaintext tests.
+
+In an ideal independent uniform pair of permutations the chance of at least k fixed positions is at most 1/k! by summing over k-position subsets. This is a reference model for interpreting the fixed-position requirement. It supplies no unsearched glibc verdicts.
+
+Run `node experiments/reserve_weak_overlap/panel_starts.cjs`. The JSON receipt includes source, corpus and winner key hashes. All coordinates are zero-based and header-inclusive. The table-independent test applies only to starts at the first body cell. The timestamp scan separately includes both first-cell framings.

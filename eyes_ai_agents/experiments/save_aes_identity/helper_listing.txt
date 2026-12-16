@@ -1,0 +1,71 @@
+0x42b210 55 push ebp
+0x42b211 8bec mov ebp, esp
+0x42b213 51 push ecx
+0x42b214 53 push ebx
+0x42b215 56 push esi
+0x42b216 83c102 add ecx, 2
+0x42b219 be04000000 mov esi, 4
+0x42b21e 8bff mov edi, edi
+0x42b220 8a5101 mov dl, byte ptr [ecx + 1]
+0x42b223 8d4904 lea ecx, [ecx + 4]
+0x42b226 8a79fc mov bh, byte ptr [ecx - 4]
+0x42b229 8af2 mov dh, dl
+0x42b22b 8a41fa mov al, byte ptr [ecx - 6]
+0x42b22e 32f7 xor dh, bh
+0x42b230 8a59fb mov bl, byte ptr [ecx - 5]
+0x42b233 b41b mov ah, 0x1b
+0x42b235 8845fe mov byte ptr [ebp - 2], al
+0x42b238 8855fd mov byte ptr [ebp - 3], dl
+0x42b23b 8ad6 mov dl, dh
+0x42b23d 32d0 xor dl, al
+0x42b23f 32d3 xor dl, bl
+0x42b241 8855ff mov byte ptr [ebp - 1], dl
+0x42b244 8ad0 mov dl, al
+0x42b246 32d3 xor dl, bl
+0x42b248 8ac2 mov al, dl
+0x42b24a 02d2 add dl, dl
+0x42b24c c0e807 shr al, 7
+0x42b24f f6ec imul ah
+0x42b251 b41b mov ah, 0x1b
+0x42b253 32c2 xor al, dl
+0x42b255 8ad3 mov dl, bl
+0x42b257 3245fe xor al, byte ptr [ebp - 2]
+0x42b25a 32d7 xor dl, bh
+0x42b25c 3245ff xor al, byte ptr [ebp - 1]
+0x42b25f 8841fa mov byte ptr [ecx - 6], al
+0x42b262 8ac2 mov al, dl
+0x42b264 c0e807 shr al, 7
+0x42b267 02d2 add dl, dl
+0x42b269 f6ec imul ah
+0x42b26b 32c2 xor al, dl
+0x42b26d b21b mov dl, 0x1b
+0x42b26f 32c3 xor al, bl
+0x42b271 8a5dff mov bl, byte ptr [ebp - 1]
+0x42b274 32c3 xor al, bl
+0x42b276 8841fb mov byte ptr [ecx - 5], al
+0x42b279 8ac6 mov al, dh
+0x42b27b c0e807 shr al, 7
+0x42b27e 02f6 add dh, dh
+0x42b280 f6ea imul dl
+0x42b282 8a55fd mov dl, byte ptr [ebp - 3]
+0x42b285 b41b mov ah, 0x1b
+0x42b287 3255fe xor dl, byte ptr [ebp - 2]
+0x42b28a 32c6 xor al, dh
+0x42b28c 32c7 xor al, bh
+0x42b28e 32c3 xor al, bl
+0x42b290 8841fc mov byte ptr [ecx - 4], al
+0x42b293 8ac2 mov al, dl
+0x42b295 c0e807 shr al, 7
+0x42b298 02d2 add dl, dl
+0x42b29a f6ec imul ah
+0x42b29c 32c2 xor al, dl
+0x42b29e 3245fd xor al, byte ptr [ebp - 3]
+0x42b2a1 32c3 xor al, bl
+0x42b2a3 8841fd mov byte ptr [ecx - 3], al
+0x42b2a6 4e dec esi
+0x42b2a7 0f8573ffffff jne 0x42b220
+0x42b2ad 5e pop esi
+0x42b2ae 5b pop ebx
+0x42b2af 8be5 mov esp, ebp
+0x42b2b1 5d pop ebp
+0x42b2b2 c3 ret 

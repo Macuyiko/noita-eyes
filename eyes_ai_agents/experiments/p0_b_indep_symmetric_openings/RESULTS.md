@@ -1,0 +1,21 @@
+# B-Independent Symmetric-Opening P0 Screen (W2[3]=SP, W2[4]=SP, E1[5]=SP; 1.76B Decks) (N1286)
+
+- **Corpus:** `data/corpus.json` (1,036 symbols, SHA-256 `6daf33645d33ccf0ebd2bbff2c66c8bd6df002ea8bcc5b9e60f94265ff337276`), zero-based, header-inclusive, half-open intervals.
+- **Motivation:** Closes a structural blind spot in all prior `B`-independent `P_0` screens (`N1268`, `N1270`, `N1275`, `N1276`, `N1283`, `N1285`), which tested `E1[3]=SP`, `E1[4]=SP`, `W2[5]=SP`, and `NOSP_6` (`F4`) but never tested shorter-`W2` or 4-vs-5+ openings:
+  - `S1 (W2_SP3)`: `W2[3]=49` is SPACE (2-letter first word in `W2..E5`, e.g., `"in "`/`"into "`, `"we "`/`"were "`, `"he "`/`"here "`, `"no "`/`"not "`, `"on "`/`"once "`).
+  - `S2 (W2_SP4)`: `W2[4]=75` is SPACE (3-letter first word in `W2..E5`, e.g., `"the "`/`"this "`, `"the "`/`"that "`, `"who "`/`"what "`, `"all "`/`"also "`, `"one "`/`"once "`).
+  - `S3 (E1_SP5)`: `E1[5]=13` is SPACE (4-letter first word in `E1/W1/E2`, 5+-letter in `W2..E5`, e.g., `"this "`/`"there "`, `"what "`/`"where "`).
+- **Scope:** `160M` seeds (`0..10M` + Unix `2017-01-01..2021-10-01`) x `11` major Petri/C++ PRNGs (`PM_FLR BWD/FWD`, `PM_MOD BWD`, `MSVC BWD/FWD`, `MSVC^12 BWD`, `GLIBC BWD/FWD`, `MINSTD_BWD`, `C++11 std::mt19937 BWD/FWD`) = `1,760,000,000` (`1.76B`) unique `P_0` decks x Plain `R^s` & exact `OMIT_PREV` `R^s` x `3` layouts (`SP0_A1`, `A0_SP26`, `ASCII-32`) x `shift_t0 in {0, 1}`, valid for **any** arbitrary unknown `B in S_83`.
+- **Mandatory Planted Calibrations:**
+  - `W2_SP3` (`"into "`/`"in "`, `code=22`): `found = True`
+  - `W2_SP4` (`"this "`/`"the "`, `code=31`): `found = True`
+  - `E1_SP5` (`"this "`/`"there"`, `code=41`): `found = True`
+- **Results (`241.6s` total on 24 threads):**
+  - Across all `11` PRNGs (`1.76B` decks):
+    - **`W2_SP4 + E1_SP5` (`code 31/131`, e.g., `"the "`/`"this "`):** **`0` hits!**
+    - **`E1_SP5 + W2_5+` (`code 41/141`, e.g., `"this "`/`"there "`):** **`0` hits!**
+    - **`W2_SP4 + E1_5+` (`code 32/132`):** only `2` raw hits (`MT19937_BWD`, both non-word random hits).
+    - **`W2_SP3` (`code 21/121/22/122/23/123`):** `8,672` total low-specificity 2-letter+3-letter coincidences (`~788` per `160M` PRNG, matching expected random rate; all inspected common pairs decode random symbols immediately post-word).
+  - **0 coherent symmetric-opening hits across `1.76B` decks.**
+- **Exact Exclusion Scope:** Excludes all `11` listed PRNGs on `0..10M` and Unix `2017-01-01..2021-10-01` under symmetric shorter-`W2` (`W2[3]=SP`, `W2[4]=SP`) and `E1[5]=SP` Plain/`OMIT_PREV` `R^s` openings (`SP0_A1`, `A0_SP26`, `ASCII-32`; `shift_t0 in {0, 1}`) for **any** arbitrary unknown `B in S_83`.
+- **Revisit Condition:** Reopen only for full `2^31`/`2^32` exhaustive state spaces (already included in upcoming `2^32` MSVC scan), unsearched PRNGs, or non-`R^s` opening steps.

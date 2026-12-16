@@ -1,0 +1,203 @@
+Bayesian Inference for Zodiac and Other Homophonic Ciphers (https://aclanthology.org/P11-1025.pdf)
+citeturn175view0 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 9; Source: open({"ref_id":"turn172view0","lineno":377}); Total lines: 564
+L313@P5: the given ciphertext sequence. The base distribution P0 represents prior knowledge about the model
+L314@P5: parameter distributions. For the plaintext source
+L315@P5: model, we use probabilities from an English language model and for the channel model, we specify a uniform distribution (i.e., a plaintext letter can
+L316@P5: be substituted with any given cipher type with equal
+L317@P5: probability). C
+L318@P5: i−1
+L319@P5: 1
+L320@P5: represents the count of events
+L321@P5: occurring before plaintext letter piin the derivation
+L322@P5: (we call this the “cache”). α and β represent Dirichlet prior hyperparameters over the source and channel models respectively. A large prior value implies
+L323@P5: that characters are generated from the base distribution P0, whereas a smaller value biases characters
+L324@P5: to be generated with reference to previous decisions
+L325@P5: inside the cache (favoring sparser distributions).
+L326@P5: Efficient inference via type sampling: We use a
+L327@P5: Gibbs sampling (Geman and Geman, 1984) method
+L328@P5: for performing inference on our model. We could
+L329@P5: follow a point-wise sampling strategy, where we
+L330@P5: sample plaintext letter choices for every cipher token, one at a time. But we already know that the
+L331@P5: substitution ciphers described here exhibit determinism in the deciphering direction,1
+L332@P5: i.e., although we
+L333@P5: have no idea about the key mappings themselves,
+L334@P5: we do know that there exists only a single plaintext
+L335@P5: letter mapping for every cipher symbol type in the
+L336@P5: true key. So sampling plaintext choices for every
+L337@P5: cipher token separately is not an efficient strategy—
+L338@P5: our sampler may spend too much time exploring invalid keys (which map the same cipher symbol to
+L339@P5: different plaintext letters).
+L340@P5: Instead, we use a type sampling technique similar
+L341@P5: to the one proposed by Liang et al. (2010). Under
+L342@P5: 1This assumption does not strictly apply to the Zodiac-408
+L343@P5: cipher where a few cipher symbols exhibit non-determinism in
+L344@P5: the decipherment direction as well.
+L345@P5: this scheme, we sample plaintext letter choices for
+L346@P5: each cipher symbol type. In every step, we sample
+L347@P5: a new plaintext letter for a cipher type and update
+L348@P5: the entire plaintext hypothesis (i.e., plaintext letters
+L349@P5: at all corresponding positions) to reflect this change.
+L350@P5: For example, if we sample a new choice pnew for
+L351@P5: a cipher symbol which occurs at positions 4, 10, 18,
+L352@P5: then we update plaintext letters p4, p10 and p18 with
+L353@P5: the new choice pnew.
+L354@P5: Using the property of exchangeability, we derive
+L355@P5: an incremental formula for re-scoring the probability of a new derivation based on the probability of
+L356@P5: the old derivation—when sampling at position i, we
+L357@P5: pretend that the area affected (within a context window around i) in the current plaintext hypothesis occurs at the end of the corpus, so that both the old
+L358@P5: and new derivations share the same cache.2 While
+L359@P5: we may make corpus-wide changes to a derivation
+L360@P5: in every sampling step, exchangeability allows us to
+L361@P5: perform scoring in an efficient manner.
+L362@P5: Combining letter n-gram language models with
+L363@P5: word dictionaries: Many existing probabilistic approaches use statistical letter n-gram language models of English to assign P(p) probabilities to plaintext hypotheses during decipherment. Other decryption techniques rely on word dictionaries (using
+L364@P5: words from an English dictionary) for attacking substitution ciphers.
+L365@P5: Unlike previous approaches, our decipherment
+L366@P5: method combines information from both sources—
+L367@P5: letter n-grams and word dictionaries. We build an
+L368@P5: interpolated word+n-gram LM and use it to assign
+L369@P5: P(p) probabilities to any plaintext letter sequence
+L370@P5: p1...pn.
+L371@P5: 3 The advantage is that it helps direct the
+L372@P5: sampler towards plaintext hypotheses that resemble
+L373@P5: natural language—high probability letter sequences
+L374@P5: which form valid words such as “H E L L O” instead of sequences like “‘T X H R T”. But in addition to this, using letter n-gram information makes
+L375@P5: 2The relevant context window that is affected when sampling at position i is determined by the word boundaries to the
+L376@P5: left and right of i.
+L377@P5: 3We set the interpolation weights for the word and n-gram
+L378@P5: LM as (0.9, 0.1). The word-based LM is constructed from a
+L379@P5: dictionary consisting of 9,881 frequently occurring words collected from Wikipedia articles. We train the letter n-gram LM
+L380@P5: on 50 million words of English text available from the Linguistic Data Consortium.
+L381@P5-6: 244our model robust against variations in the original plaintext (for example, unseen words or misspellings as in the case of Zodiac-408 cipher) which
+L382@P6: can easily throw off dictionary-based attacks. Also,
+L383@P6: it is hard for a point-wise (or type) sampler to “find
+L384@P6: words” starting from a random initial sample, but
+L385@P6: easier to “find n-grams”.
+L386@P6: Sampling for ciphers without spaces: For ciphers
+L387@P6: without spaces, dictionaries are hard to use because
+L388@P6: we do not know where words start and end. We introduce a new sampling operator which counters this
+L389@P6: problem and allows us to perform inference using
+L390@P6: the same decipherment model described earlier. In
+L391@P6: a first sampling pass, we sample from 26 plaintext
+L392@P6: letter choices (e.g., “A”, “B”, “C”, ...) for every cipher symbol type as before. We then run a second
+L393@P6: pass using a new sampling operator that iterates over
+L394@P6: adjacent plaintext letter pairs pi−1, piin the current
+L395@P6: hypothesis and samples from two choices—(1) add
+L396@P6: a word boundary (space character “ ”) between pi−1
+L397@P6: and pi, or (2) remove an existing space character between pi−1 and pi
+L398@P6: .
+L399@P6: For example, given the English plaintext hypothesis “... A B O Y ...”, there are two sampling choices for the letter pair A,B in the second
+L400@P6: step. If we decide to add a word boundary, our new
+L401@P6: plaintext hypothesis becomes “... A B O Y
+L402@P6: ...”.
+L403@P6: We compute the derivation probability of the new
+L404@P6: sample using the same efficient scoring procedure
+L405@P6: described earlier. The new strategy allows us to apply Bayesian decipherment even to ciphers without
+L406@P6: spaces. As a result, we now have a new decipherment method that consistently works for a range of
+L407@P6: different types of substitution ciphers.
+L408@P6: Decoding the ciphertext: After the sampling run
+L409@P6: has finished,4 we choose the final sample as our English plaintext decipherment output.
+L410@P6: 4
+L411@P6: For letter substitution decipherment we want to keep the
+L412@P6: language model probabilities fixed during training, and hence
+L413@P6: we set the prior on that model to be high (α = 104). We use
+L414@P6: a sparse prior for the channel (β = 0.01). We instantiate a key
+L415@P6: which matches frequently occurring plaintext letters to frequent
+L416@P6: cipher symbols and use this to generate an initial sample for the
+L417@P6: given ciphertext and run the sampler for 5000 iterations. We
+L418@P6: use a linear annealing schedule during sampling decreasing the
+L419@P6: temperature from 10 → 1.
+L420@P6: 4 Experiments and Results
+L421@P6: We run decipherment experiments on different types
+L422@P6: of letter substitution ciphers (described in Section 2). In particular, we work with the following
+L423@P6: three ciphers:
+L424@P6: (a) 414-letter Simple Substitution Cipher
+L425@P6: (b) 414-letter Homophonic Cipher (with spaces)
+L426@P6: (c) Zodiac-408 Cipher
+L427@P6: Methods: For each cipher, we run and compare the
+L428@P6: output from two different decipherment approaches:
+L429@P6: 1. EM Method using letter n-gram LMs following the approach of Knight et al. (2006). They
+L430@P6: use the EM algorithm to estimate the channel parameters θ during decipherment training.
+L431@P6: The given ciphertext c is then decoded by using the Viterbi algorithm to choose the plaintext decoding p that maximizes P(p)·Pθ(c|p)
+L432@P6: 3
+L433@P6: ,
+L434@P6: stretching the channel probabilities.
+L435@P6: 2. Bayesian Decipherment method using
+L436@P6: word+n-gram LMs (novel approach described
+L437@P6: in Section 3.1).
+L438@P6: Evaluation: We evaluate the quality of a particular
+L439@P6: decipherment as the percentage of cipher tokens that
+L440@P6: are decoded correctly.
+L441@P6: Results: Figure 2 compares the decipherment performance for the EM method with Bayesian decipherment (using type sampling and sparse priors)
+L442@P6: on three different types of substitution ciphers. Results show that our new approach (Bayesian) outperforms the EM method on all three ciphers, solving them completely. Even with a 3-gram letter LM,
+L443@P6: our method yields a +63% improvement in decipherment accuracy over EM on the homophonic cipher
+L444@P6: with spaces. We observe that the word+3-gram LM
+L445@P6: proves highly effective when tackling more complex
+L446@P6: ciphers and cracks the Zodiac-408 cipher. Figure 1
+L447@P6: shows samples from the Bayesian decipherment output for all three ciphers. For ciphers without spaces,
+L448@P6: our method automatically guesses the word boundaries for the plaintext hypothesis.
+L449@P6-7: 245Method LM Accuracy (%) on 414-letter
+L450@P7: Simple Substitution Cipher
+L451@P7: Accuracy (%) on 414-letter
+L452@P7: Homophonic Substitution
+L453@P7: Cipher (with spaces)
+L454@P7: Accuracy (%) on Zodiac408 Cipher
+L455@P7: 1. EM 2-gram 83.6 30.9
+L456@P7: 3-gram 99.3 32.6 0.3∗
+L457@P7: (
+L458@P7: ∗28.8 with 100 restarts)
+L459@P7: 2. Bayesian 3-gram 100.0 95.2 23.0
+L460@P7: word+2-gram 100.0 100.0
+L461@P7: word+3-gram 100.0 100.0 97.8
+L462@P7: Figure 2: Comparison of decipherment accuracies for EM versus Bayesian method when using different language
+L463@P7: models of English on the three substitution ciphers: (a) 414-letter Simple Substitution Cipher, (b) 414-letter Homophonic Substitution Cipher (with spaces), and (c) the famous Zodiac-408 Cipher.
+L464@P7: For the Zodiac-408 cipher, we compare the performance achieved by Bayesian decipherment under
+L465@P7: different settings:
+L466@P7: • Letter n-gram versus Word+n-gram LMs—
+L467@P7: Figure 2 shows that using a word+3-gram LM
+L468@P7: instead of a 3-gram LM results in +75% improvement in decipherment accuracy.
+L469@P7: • Sparse versus Non-sparse priors—We find that
+L470@P7: using a sparse prior for the channel model (β =
+L471@P7: 0.01 versus 1.0) helps for such problems and
+L472@P7: produces better decipherment results (97.8%
+L473@P7: versus 24.0% accuracy).
+L474@P7: • Type versus Point-wise sampling—Unlike
+L475@P7: point-wise sampling, type sampling quickly
+L476@P7: converges to better decipherment solutions.
+L477@P7: After 5000 sampling passes over the entire
+L478@P7: data, decipherment output from type sampling
+L479@P7: scores 97.8% accuracy compared to 14.5% for
+L480@P7: the point-wise sampling run.5
+L481@P7: We also perform experiments on shorter substitution ciphers. On a 98-letter simple substitution cipher, EM using 3-gram LM achieves 41% accuracy,
+L482@P7: whereas the method from Ravi and Knight (2009)
+L483@P7: scores 84% accuracy. Our Bayesian method performs the best in this case, achieving 100% with
+L484@P7: word+3-gram LM.
+L485@P7: 5 Conclusion
+L486@P7: In this work, we presented a novel Bayesian decipherment approach that can effectively solve a va5Both sampling runs were seeded with the same random initial sample.
+L487@P7: riety of substitution ciphers. Unlike previous approaches, our method combines information from
+L488@P7: letter n-gram language models and word dictionaries and provides a robust decipherment model. We
+L489@P7: empirically evaluated the method on different substitution ciphers and achieve perfect decipherments on
+L490@P7: all of them. Using Bayesian decipherment, we can
+L491@P7: successfully solve the Zodiac-408 cipher—the first
+L492@P7: time this is achieved by a fully automatic method in
+L493@P7: a strict decipherment scenario.
+L494@P7: For future work, there are other interesting decipherment tasks where our method can be applied.
+L495@P7: One challenge is to crack the unsolved Zodiac-340
+L496@P7: cipher, which presents a much harder problem than
+L497@P7: the solved version.
+L498@P7: Acknowledgements
+L499@P7: The authors would like to thank the reviewers for
+L500@P7: their comments. This research was supported by
+L501@P7: NSF grant IIS-0904684.
+L502@P7: References
+L503@P7: Phil Blunsom, Trevor Cohn, Chris Dyer, and Miles Osborne. 2009. A Gibbs sampler for phrasal synchronous grammar induction. In Proceedings of the
+L504@P7: Joint Conference of the 47th Annual Meeting of the
+L505@P7: ACL and the 4th International Joint Conference on
+L506@P7: Natural Language Processing of the Asian Federation of Natural Language Processing (ACL-IJCNLP),
+L507@P7: pages 782–790.
+L508@P7: David Chiang, Jonathan Graehl, Kevin Knight, Adam
+L509@P7: Pauls, and Sujith Ravi. 2010. Bayesian inference for
+L510@P7: finite-state transducers. In Proceedings of the Conference of the North American Chapter of the Association for Computational Linguistics - Human Language
+L511@P7: Technologies (NAACL/HLT), pages 447–455.
+L512@P7-8: 246Eric Corlett and Gerald Penn. 2010. An exact A* method
+

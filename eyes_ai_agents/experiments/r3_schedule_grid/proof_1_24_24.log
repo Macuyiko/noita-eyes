@@ -1,0 +1,114 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.1
+c g++ (Debian 12.2.0-14+deb12u1) 12.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sun Nov 15 15:31:41 UTC 2026 Linux buildkitsandbox 6.18.33.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 25 seconds real time (due to '-t 25')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'proof_1_24_24.drat'
+c writing non-binary proof trace to 'proof_1_24_24.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'proof_1_24_24.cnf'
+c opening file to read 'proof_1_24_24.cnf'
+c found 'p cnf 351290 820514' header
+c parsed 820514 clauses in 0.73 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant  irredundant
+c          MB    restarts       trail       variables
+c           level   conflicts       glue          remaining
+c 
+c *  0.73 141  0 0   0    0    0  0% 0 820514 351290 100%
+c {  0.74 146  0 0   0    0    0  0% 0 820514 351290 100%
+c -  0.81 153 2225 1  19  301  158  4% 3 820449 351290 100%
+c i  0.82 153 2050 1  25  324  172  3% 3 820446 351173 100%
+c }  0.89 154 651 1 107 1000  632  3% 4 820376 351173 100%
+c [  0.89 154  0 1 107 1000  632  0% 0 820376 351173 100%
+c O  0.89 154 20 1 107 1003  634  3% 2 820376 351173 100%
+c i  0.90 154  8 1 107 1044  654  2% 3 820374 351171 100%
+c i  0.95 154 15 1 107 1421  820  3% 4 820358 350906 100%
+c i  0.96 154 15 1 107 1444  827  3% 4 820355 350845 100%
+c -  1.11 190 15 2 107 1449  759  3% 4 810380 350845 100%
+c i  1.21 190 12 2 107 1996 1092  3% 5 810345 350691 100%
+c i  1.24 190 13 2 107 2130 1173  3% 5 810338 349512 99%
+c i  1.24 190 13 2 107 2133 1172  3% 5 810338 348898 99%
+c ]  1.24 190 13 2 107 2135 1172  3% 5 810338 346847 99%
+c 0  1.25 190 13 2 107 2135 1172  3% 5 810338 346847 99%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file 'proof_1_24_24.drat' closed
+c DRAT 15783 added clauses 43.69%
+c DRAT 20342 deleted clauses 56.31%
+c DRAT 801268 bytes (0.76 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.73  141.57% parse
+c         0.51   98.50% search
+c         0.36   68.82% stable
+c         0.14   27.97% unstable
+c         0.01    1.69% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.52   41.36% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:               948        44.40 %  of conflicts
+c conflicts:                  2135      4126.86    per second
+c decisions:                 24788     47914.15    per second
+c fixed:                      4443         1.26 %  of all variables
+c learned:                    1739        81.45 %  per conflict
+c learned_lits:              74415       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  35767        48.06 %  learned literals
+c minishrunken:              14987        20.14 %  learned literals
+c otfs:                        549        25.71 %  of conflict
+c propagations:            5306441        10.26 M  per second
+c reduced:                       4         0.19 %  per conflict
+c rephased:                      1      2135.00    interval
+c restarts:                    107        19.95    interval
+c stabilizing:                   1        50.16 %  of conflicts
+c subsumed:                    889         0.05 %  of all clauses
+c strengthened:                347         0.02 %  of all clauses
+c trail reuses:                  0         0.00 %  of incremental calls
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         1.25    seconds
+c total real time since initialization:            5.25    seconds
+c maximum resident set size of process:          189.02    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

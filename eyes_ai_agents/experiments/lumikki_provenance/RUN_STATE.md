@@ -1,0 +1,14 @@
+N143 terminal: currentprimaryscript130linesreadSTATIC/noexec; acceptanceexplicitly
+normalORbyte-reversed. BZIPparams matchN142;9x5x4=180nominaldescriptors8CRCmodels
+=1440pairs, NOTexecuted/originaldiscoverybudget. N142numeric/bytefactunchanged,
+sourceimplementationdoesNOToverlookendianness. Three source mutations rejected.
+
+UserpastedoriginalDiscordcontext:Stat_Quodisplayed25/26March2022reportsGoogle
+acf68674 ->unspecifiedreversehashdatabasehit ->laterKotus-sanalistanoadditional
+hits/PythonSOanswerlink. User-supplied/nottool-authenticated/timezoneunknown;
+Grandpaaskedmethod, notprovedindependentfinder. Originalsite/dictionaryversion/
+encoding/comparisoncode/knownhitcheckUNKNOWN; don'tinferendiannesscausednegative.
+SOandPHPusernoteexplainreverseconventionbutdon'tproveoriginaldatabaseusesPHP.
+4queries6uniqueopens+cachedread/allcapsclosed. Noactualfits/prediction/liveprocess.
+GoalACTIVE/UNSOLVED; nextneedsoriginalcomparisonprovenanceorafrozenindependent
+prediction, not repeatinghash/assumingFinnishSnowWhiteplaintextorintendedkey.

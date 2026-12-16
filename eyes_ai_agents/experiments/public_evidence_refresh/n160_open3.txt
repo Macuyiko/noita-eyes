@@ -1,0 +1,110 @@
+ (https://raw.githubusercontent.com/Azertinv/noita_eyes_cipher/master/cipher.py)
+citeturn59view0 [wordlim: 200] Crawled: 3 weeks ago; Content type: text/plain; Source: open({"ref_id":"https://raw.githubusercontent.com/Azertinv/noita_eyes_cipher/master/cipher.py","lineno":null}); Total lines: 69
+L0: #!/usr/bin/python3
+L1: 
+L2: import random
+L3: from IPython import embed
+L4: 
+L5: import scheduler
+L6: 
+L7: # scrambled cipher field
+L8: cipher_field = list(range(83))
+L9: random.seed(42)
+L10: random.shuffle(cipher_field)
+L11: cipher_field = bytes(cipher_field)
+L12: 
+L13: def autokeyer(field, value):
+L14:     field = list(field)
+L15:     field.remove(value)
+L16:     return bytes(field)
+L17: # takes an array of plaintexts and return the field that's shared between all of them
+L18: def get_plaintext_field(plaintexts):
+L19:     field = list(set(b"".join(plaintexts)))
+L20:     # is the plaintext field scrambled ?
+L21:     # random.seed(11111)
+L22:     # random.shuffle(field)
+L23:     # or sorted ?
+L24:     # field.sort()
+L25:     return bytes(field)
+L26: 
+L27: def normalize_plaintext(plaintext, plaintext_field):
+L28:     return bytes([plaintext_field.index(v) for v in plaintext])
+L29: def cipher_multiple(plaintexts, scheduler_fn, variation=1):
+L30:     # convert to bytes for ease of use
+L31:     plaintexts = [bytes(p, "ascii") for p in plaintexts]
+L32:     # generate the field shared between all the plaintexts
+L33:     plaintext_field = get_plaintext_field(plaintexts)
+L34:     # print("plaintext field size:", len(plaintext_field))
+L35:     # normalize all the plaintexts
+L36:     plaintexts = [normalize_plaintext(p, plaintext_field) for p in plaintexts]
+L37:     # encrypt each message
+L38:     return [cipher(p, plaintext_field, scheduler_fn, variation) for p in plaintexts]
+L39: # plaintext is normalized to plaintext_field
+L40: def cipher(plaintext, plaintext_field, scheduler_fn, variation):
+L41:     # default previous value of 0
+L42:     # FIXME maybe it's 42 maybes it's 1337 who cares at this point TrollDespair
+L43:     previous_value = 0
+L44:     result = []
+L45:     # always init the schedulers to get the same cipher
+L46:     scheduler.init_scheduler()
+L47:     for i, v in enumerate(plaintext):
+L48:         # field = autokeyer(cipher_field, previous_value)
+L49:         field = scheduler_fn(cipher_field, len(plaintext_field), i, variation)
+L50:         previous_value = field[v]
+L51:         result.append(previous_value)
+L52: 
+L53:     # get a human readable output
+L54:     result = bytes([x + 32 for x in result])
+L55:     return result
+L56: from plaintexts import plaintexts, plaintexts_lower, plaintexts_no_space
+L57: # ciphertexts = cipher_multiple(plaintexts, scheduler.multi_ring, 42)
+L58: # ciphertexts = cipher_multiple(plaintexts, scheduler.random_sorted, 5)
+L59: # for i, c in enumerate(ciphertexts):
+L60: #     print(c.decode())
+L61: 
+L62: ciphertexts_lower = cipher_multiple(plaintexts_lower, scheduler.multi_ring, 40)
+L63: for i, c in enumerate(ciphertexts_lower):
+L64:     print(c.decode())
+L65: 
+L66: # ciphertexts_no_space = cipher_multiple(plaintexts_no_space, scheduler.multi_ring)
+L67: # for i, c in enumerate(ciphertexts_no_space):
+L68: #     print(c.decode())
+--------------------------------------------------------------------------------
+ (https://raw.githubusercontent.com/Azertinv/noita_eyes_cipher/master/scheduler.py)
+citeturn59view1 [wordlim: 200] Crawled: 3 weeks ago; Content type: text/plain; Source: open({"ref_id":"https://raw.githubusercontent.com/Azertinv/noita_eyes_cipher/master/scheduler.py","lineno":null}); Total lines: 35
+L0: #!/usr/bin/python3
+L1: 
+L2: import random
+L3: from random import sample, shuffle
+L4: 
+L5: def init_scheduler():
+L6:     random.seed(42)
+L7: 
+L8: def rotate(l, x):
+L9:     x = x % len(l)
+L10:     return l[-x:] + l[:-x]
+L11: 
+L12: # !!!!!!!!!! exhibits isomorphs
+L13: def ring(field, k, index, _):
+L14:     return rotate(field, index)[:k]
+L15: # !!!!!!!!!! exhibits isomorphs
+L16: # some multiple show a lot less isomorphs than others
+L17: # 41 show shared section at different index which doesn't happen in the eyes
+L18: # 41 also exhibit repeated groups of 3 char
+L19: # may have something to do with the fact that 41*2 is 82, the max value in the cipher field
+L20: def multi_ring(field, k, index, variation):
+L21:     return rotate(field, index*variation)[:k]
+L22: 
+L23: # TODO
+L24: def primitive_root(field, k, index, variation):
+L25:     return rotate(field, (variation**index) % 83)[:k]
+L26: # doesn't exhibit shared isomorphs
+L27: def random_shuffled(field, k, index, _):
+L28:     field = sample(field, k)
+L29:     shuffle(field)
+L30:     return bytes(field)
+L31: 
+L32: # doesn't exhibit shared isomorphs
+L33: def random_sorted(field, k, index, _):
+L34:     return bytes(sample(field, k))
+

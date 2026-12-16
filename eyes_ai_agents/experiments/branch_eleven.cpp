@@ -1,0 +1,113 @@
+#include <bits/stdc++.h>
+using namespace std;
+using B=__uint128_t;
+struct Group{vector<array<int,3>> slots;vector<pair<int,int>> reads;};
+int bit(B z){return uint64_t(z)?__builtin_ctzll((uint64_t)z):64+__builtin_ctzll(z>>64);}
+int sizeb(B z){return __builtin_popcountll(z)+__builtin_popcountll(z>>64);}
+struct Search{
+ mt19937 gen;
+ vector<Group> g;
+ vector<int> blocks;
+ int cut,base,A[83],H[83],loc[10][83]; B good[240][3],dom[900],seen,occ[10];int who[83];
+ int dest(int j,int t){return j<base?(j+t+200*base)%base:base+(j-base+t+200*(83-base))%(83-base);}
+ bool aug(int i){
+  for(B z=dom[i]&~seen;z;z&=z-1){
+   int j=bit(z);B mask=B(1)<<j;if(seen&mask)continue;
+   seen|=mask;
+   if(who[j]<0||aug(who[j])){who[j]=i;return true;}
+  }return false;
+ }
+ int score(){
+  int i=0;base=0;
+  for(int z=0;z<blocks.size();z++){
+   if(z==cut){A[i-1]=base;base=i;}
+   H[i]=blocks[z];A[i]=i+1;i++;
+   if(blocks[z]==1){H[i]=0;A[i]=i+1;i++;}
+  }
+  A[82]=base;
+  for(int k=0;k<3;k++){
+   B lo=(B(1)<<base)-1,hi=(B(1)<<(83-base))-1,x=0;
+   for(int j=0;j<83;j++)if(H[dest(j,-80)]==k)x|=B(1)<<j;
+   B a=x&lo,b=x>>base;
+   for(int t=0;t<240;t++){
+    good[t][k]=a|(b<<base);
+    a=(a>>1)|((a&1)<<(base-1));b=(b>>1)|((b&1)<<(82-base));
+   }
+  }
+  int bad=0;
+  for(int i=0;i<g.size();i++){
+   B ok=(B(1)<<83)-1;
+   for(auto [t,b]:g[i].reads)ok&=good[80+t][b];
+   dom[i]=ok;
+   if(!ok)bad++;
+  }
+  if(bad>0)return bad+1;
+  fill(occ,occ+10,0);
+  B used=0;vector<int> hard,soft[10];
+  for(int i=0;i<g.size();i++){
+   if(g[i].slots.size()>1||any_of(g[i].reads.begin(),g[i].reads.end(),[](auto p){return p.second==2;}))hard.push_back(i);
+   else soft[g[i].slots[0][0]].push_back(i);
+  }
+  sort(hard.begin(),hard.end(),[&](int a,int b){return sizeb(dom[a])<sizeb(dom[b]);});
+  for(int i:hard){
+   bool pass=false;
+   for(B z=dom[i];z;z&=z-1){
+    int p=bit(z);B newuse=used;bool skip=false;
+    for(auto [t,b]:g[i].reads)if(b==2){
+     B m=B(1)<<dest(p,t);if(newuse&m)skip=true;newuse|=m;
+    }
+    for(auto [n,c,h]:g[i].slots){
+     B m=B(1)<<dest(p,h);
+     if(occ[n]&m)skip=true;
+     for(auto [nn,cc,hh]:g[i].slots)if(nn==n&&cc!=c&&dest(p,hh)==dest(p,h))skip=true;
+    }
+    if(skip)continue;
+    for(auto [n,c,h]:g[i].slots){loc[n][c]=dest(p,h);occ[n]|=B(1)<<loc[n][c];}
+    used=newuse;pass=true;break;
+   }
+   if(!pass)return 1;
+  }
+  for(int n=0;n<10;n++){
+   fill(who,who+83,-1);
+   for(int j:soft[n]){
+    dom[j]&=~occ[n];seen=0;if(!aug(j))return 1;
+   }
+   for(int j=0;j<83;j++)if(who[j]>=0)loc[n][g[who[j]].slots[0][1]]=j;
+  }
+  return 0;
+ }
+};
+int main(){
+ int k;cin>>k;vector<vector<Group>> data(k);
+ for(auto &v:data){int n;cin>>n;v.resize(n);for(auto &u:v){
+  int a,b;cin>>a>>b;u.slots.resize(a);u.reads.resize(b);
+  for(auto &[x,y,z]:u.slots)cin>>x>>y>>z;
+  for(auto &[t,z]:u.reads){cin>>t>>z;if(t< -80||t>=160)abort();}
+ }}
+ atomic<int> best(1000);
+ #pragma omp parallel for num_threads(8) schedule(dynamic)
+ for(int seed=0;seed<200;seed++){
+  if(!best)continue;
+  Search s;s.gen.seed(222300+seed);s.g=data[seed%k];auto &v=s.blocks;
+  v.resize(55);fill(v.begin(),v.begin()+28,1);fill(v.begin()+28,v.begin()+37,2);
+  shuffle(v.begin(),v.end(),s.gen);s.cut=2+s.gen()%26;
+  for(auto &row:s.loc)fill(row,row+83,-1);
+  int score=s.score();
+  for(int z=0;z<24999&&best;z++){
+   int a=s.gen()%55,b=s.gen()%55;
+   if(v[a]==v[b])continue;
+   swap(v[a],v[b]);int r=s.score();
+   if(r<best){
+    #pragma omp critical
+    if(r<best){
+     best=r;cerr<<seed<<" "<<z<<" "<<r<<endl;
+     ofstream f("tmp/branch_eleven_best.txt");f<<seed%k<<" "<<r<<endl;
+     for(auto x:s.A)f<<x<<" ";f<<endl;
+     for(auto x:s.H)f<<x<<" ";f<<endl;
+     for(auto &row:s.loc){for(auto x:row)f<<x<<" ";f<<endl;}
+    }
+   }
+   if(r<=score||s.gen()%1000<12)score=r;else swap(v[a],v[b]);
+  }
+ }
+}

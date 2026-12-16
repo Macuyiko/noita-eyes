@@ -1,0 +1,15 @@
+import csv,hashlib,io,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;ROOT=P.parents[1]
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+a=json.loads((P/'audit.json').read_text());assert a['status']=='PASS_N194_TRUE_HEAD_PLAIN_DIAGNOSTIC' and a['oracle_only'] and a['runtime_gate_passed'] and a['report_sha256']==sha(P/'report.json') and a['checker_sha256']==sha(P/'check.py') and a['helper_sha256']==sha(P/'audit_reference.py') and a['returned_oracle_keys']==a['actual_control_fits']==0 and a['known_source_clauses_checked']==5131728 and a['known_source_atmost_checked']==1028 and a['damage_cases']==4
+assert len(a['summary'])==4 and all(x['process_status']=='UNKNOWN_TIMEOUT' and x['requested_seconds']==30 and x['reaped'] and x['last_stage']=='SOLVE_ENTER' and x['stats']=='UNAVAILABLE' and x['base_formula_identical_to_N192'] for x in a['summary'])
+ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes();assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N193'
+scope='ORACLEONLY pairedN192same4sourceviews/postexposed/trueuSUPPLIED unknownG-A/plainMiniCard.solve([Z[u]])/NOlimited-budgetAPI. N192formula+process BYTEsame/baseformulahashesEXACTsame; freshworkersNOlearnedstate. ALL4UNKNOWN_TIMEOUT30sEACH/120.04746actualsecs/kill1REAPED/lastSOLVE_ENTER/statsUNAVAILABLE/0keys. Notjointrecovery/priorgate rescue/headirrelevance-or-hardness-proof/notcausalspeedcomparisonblind120vsoracle30. RuntimePASSzero/spin/plainnativePHPtrue-assumption871killreap/64Boolean128cards128fixedheadtiny45SAT83exhaustiveUNSAT/cleanbatch0. Independent2054physicalsourcecells5131728ALLknownclauses1028cards/exacthead-literal-input-basehash-stage-process/4damagesPASS/parent+checker0. Full1036solecorpus/679bodyprefix+9IV/348suffixoutsidejobs/t=fullpos-1/preexposed/ZEROactual-controljobs-fits/formulas/no exclusion-language-meaning-solution. AuditSHA256'+sha(P/'audit.json')+'.'
+row=['N194','Paired supplied-true-head plain-solver diagnostic with four conditional timeouts','OBSERVED',scope,'experiments/iv_true_head_plain/RESULTS.md','Different inference representation or independent construction information; not unchanged longer oracle budgets, supplied-head compatibility as unknown-top recovery, unequal-budget comparison as causal effect, or diagnostic timeout as head irrelevance/model exclusion.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(row);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins
+ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('Registered N194: supplied-head oracle-only timeouts; no actual fit or gate rescue.')

@@ -1,0 +1,91 @@
+"""Check prespecified stutter edits with a pair of rooted swaps at each edit."""
+import itertools,json,hashlib
+from pathlib import Path
+import z3
+here=Path(__file__).resolve().parent
+src=here.parent/'data/corpus.json'
+rows=json.loads(src.read_bytes())['full']
+
+def fit(a,b,edits,timeout=1200,block_geometry=False):
+    solver=z3.SolverFor('QF_BV')
+    solver.set(timeout=timeout)
+    def num(i):return z3.BitVecVal(i,7)
+    history=[[],[]]
+    vars=[]
+    arcs=[]
+    def origin(x,l):
+        for root,partner in reversed(history[l]):
+            x=z3.If(x==root,partner,z3.If(x==partner,root,x))
+        return x
+    observations=[]
+    for t,(x,y) in enumerate(zip(a,b)):
+        ca,cb=origin(num(x),0),origin(num(y),1)
+        if t not in edits:
+            observations.append((t,ca,None))
+            solver.add(ca==cb)
+            arcs=[]
+        else:
+            p,q=z3.BitVec(f'p{t}',7),z3.BitVec(f'q{t}',7)
+            # Both swaps are arcs of the same 83-cycle at this moment.
+            # Express partners and starts in one frame before either swap.
+            u,v=origin(p,0),origin(q,1)
+            solver.add(z3.ULT(p,num(83)),z3.ULT(q,num(83)),p!=num(x),q!=num(y),
+                       ca!=cb,u!=v,z3.Or(u!=cb,v!=ca))
+            if block_geometry:
+                arcs.extend([(ca,u),(cb,v)])
+                # Common conceptual deck does not swap at edited steps; every
+                # required successor advances exactly one on its same 83-cycle.
+                rank=z3.Function(f'rank{t}',z3.BitVecSort(7),z3.BitVecSort(7))
+                nodes=[n for arc in arcs for n in arc]
+                for first,second in itertools.combinations(nodes,2):
+                    solver.add((first==second)==(rank(first)==rank(second)))
+                for first,second in arcs:
+                    i,j=rank(first),rank(second)
+                    solver.add(z3.ULT(i,num(83)),j==z3.If(i==num(82),num(0),i+num(1)))
+            observations.extend([(t,ca,u),(t,cb,v)])
+            vars.extend([p,q])
+            history[0].append((num(x),p))
+            history[1].append((num(y),q))
+    # The ranks are in units of D in an unrotated deck. At shared-head
+    # steps the abstract read swaps with its clockwise neighbor. At edits
+    # both swaps are absorbed by the private charts; abstract ranks stand still.
+    last=max(edits)
+    observations=[(t,c,d) for t,c,d in observations if 25<=t<=last]
+    labels=list({v.get_id():v for _,c,d in observations for v in ([c] if d is None else [c,d])}.values())
+    base=z3.Function('circle_start',z3.BitVecSort(7),z3.BitVecSort(7))
+    ranks={x.get_id():base(x) for x in labels}
+    for x in labels:solver.add(z3.ULT(base(x),num(83)))
+    for x,y in itertools.combinations(labels,2):solver.add((x==y)==(base(x)==base(y)))
+    def following(v):return z3.If(v==num(82),num(0),v+num(1))
+    for t,c,d in observations:
+        i=ranks[c.get_id()]
+        j=following(i)
+        if d is not None:
+            solver.add(ranks[d.get_id()]==j)
+        else:
+            ranks={key:z3.If(val==i,j,z3.If(val==j,i,val)) for key,val in ranks.items()}
+    status=solver.check()
+    if status!=z3.sat:return [str(status)]
+    vals=[solver.model()[z].as_long() for z in vars]
+    maps=[list(range(83)),list(range(83))]
+    pos=0
+    for t,(x,y) in enumerate(zip(a,b)):
+        l,r=maps
+        assert (l[x]!=r[y])==(t in edits)
+        if t in edits:
+            p,q=vals[pos:pos+2];pos+=2
+            assert l[p]!=r[q] and not (l[p]==r[y] and r[q]==l[x])
+            l[x],l[p]=l[p],l[x];r[y],r[q]=r[q],r[y]
+    return [str(status),vals]
+
+if __name__=='__main__':
+    reference=here/'naugam_stutter_reunion.json'
+    candidates=[e for e,r in json.loads(reference.read_bytes())['results'] if r[0]=='sat']
+    out=[]
+    for edits in candidates:
+        r=fit(rows['E1'][:50],rows['W1'][:50],edits,timeout=20000,block_geometry=False)
+        print(edits,r[0],flush=True)
+        out.append((edits,r))
+    (here/'naugam_stutter_circle.json').write_text(json.dumps(dict(results=out,coords='full raw0 E1/W1[0:50) common [1:25); one moving oriented cycle from raw25 to last edit',
+        hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (src,reference,Path(__file__))})))
+

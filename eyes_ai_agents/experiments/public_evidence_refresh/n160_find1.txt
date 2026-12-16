@@ -1,0 +1,363 @@
+Noita-Eyes/CLAUDE.md at claude/bootstrap-files-extract-myxfgl · GarethLowe/Noita-Eyes · GitHub (https://github.com/GarethLowe/Noita-Eyes/blob/claude/bootstrap-files-extract-myxfgl/CLAUDE.md)
+citeturn56view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn55view0","pattern":"FALSIFIED"}); Total lines: 254
+L187: Statistically it is solid - reconfirmed 2026-08-10 after dedup (the raw count of 26 double-counts shared headers): 20 observed vs a constrained-reshuffle null of 9.95 +- 3.04, z = +3.31, p = 0.0017, clearing Bonferroni over 29 gaps. All 9 messages independently exceed expectation. Gaps 5-30 are all at chance - `tools/gap_spectrum.py`. The EFFECT is solid; its INTERPRETATION is open.
+L188: ## Community-reported findings (not independently verified here - treat as leads)
+L189:   * Frequency analysis on trigrams gives no workable result; simple substitution is dead.
+L190:   * Statistical arguments put the cipher's internal state count at ≥20, probably ~83; each ciphertext character depends on more than the plaintext character alone.
+L191:   * Weak evidence for a repeating key component of length 14.
+L192:   * Positional offset analysis gives promising evidence for an Alberti-type (rotating disk) construction.
+L193:   * No fixed-length partitioning of the messages works.
+L194:   * One of the byte sequences storing the eyes in the EXE is CRC-32 of "lumikki" (Finnish for Snow White). Other sequences show no such property.
+L195:   * 3D projections (octahedron etc.) and in-game-mechanic theories are considered dead ends.
+L196:   * Leading community candidate: a deck of 83 cards, each plaintext letter triggering a shuffle, top card as output = group autokey over S83. Shuffles believed to be few swaps from a shared base permutation. See hypothesis 4.
+L197:   * Physical layout: rows of at most 39 eyes, every second row offset, trigrams are triangular groups spanning paired rows (so a line is 13 or 26 trigrams). Tested as a source of the gap structure and NOT supported - gap 13 is p=0.68 after correction, gap 26 nothing.
+L198: ## Hypothesis queue (work in order, document each verdict)
+L199:   1. ~~Ciphertext autokey over Z83: c[i] = p[i] + f(c[i-1]) mod 83 for various f (identity, affine, table lookup).~~ FALSIFIED 2026-08-10 for all affine f. Constraint 3 leaves only the pure shift (proof: 83 is prime, so g(x)=x-f(x) is onto for every multiplier a≠1); the pure shift makes the plaintext the ciphertext first difference, whose IoC is 0.997 against a positive control at 3.92. Still open: non-affine f whose image avoids the plaintext support. See NOTEBOOK.md.
+L200:   2. Plaintext-chained autokey, c[i] = F(p[i], p[i-1]). THIS IS NOW THE LEADING HYPOTHESIS. Sub-case F = a+b is FALSIFIED (the plaintext follows from the single unknown p[0]; parity IoCs are 1.10/1.09 against a control at 2.75).
+L201: Sub-case c[i] = pi(p[i] + p[i-1]) is OPEN - it is the only tested model that reproduces the re-convergence in constraint 4, it is buildable in an afternoon (shuffle a table once, add the previous symbol, look it up), and it survives the IoC argument that killed H1 because here c[i]-c[i-1] = p[i]-p[i-2], a difference of plaintext symbols, which looks flat even when the plaintext is not.
+L202: Two measured problems (2026-08-10, real Finnish prose syllabary): it gives IoC 1.44 where the messages read 1.02, failing constraint 2; and zero adjacent repeats reduces to p[i] != p[i-2] always, where an 83-syllable Finnish alphabet yields ~26 per 1027. It keeps the lead only because nothing else explains re-convergence.
+L203: Next step is hill-climbing over S83 with a Finnish n-gram score and a shuffled-ciphertext control - but fix the IoC problem first, or the search is chasing a model that cannot produce the data.
+L204:   3. Period-4 repeating key component. CRUNCHED 2026-08-10, INCONCLUSIVE-LEANING-NEGATIVE (`tools/h6_hybrid.py`, real Finnish, 30 seeds). Best survivor: pt-chain + period-4 + collision fix (c[i] = p[i] + p[i-1] + k[i mod 4]; if equal to previous output, bump by 1) - the FIRST construction to pass constraints 1-4 at once (IoC 1.049, adj 0 by construction, re-converges 97%).
+L205: Fails the gap-4 magnitude: 1.28 vs observed 1.98 (CI low 1.73), because pt-chaining turns gap-4 into a pair-sum repeat, which is ~2x rarer than single-syllable repeats. Verse plaintext does not fix it (1.27). Exact tension: flattening IoC to 1.0 halves the gap-4 signal; keeping the signal leaves IoC ~1.17+. Needs plaintext repeating two-syllable units at distance 4 at ~2x prose rate - possible for a short formulaic message, unproven.
+L206: The ct-chained variant absorbs c3 with a lucky key (best 0.7/1027) but re-converges 0% - constraint 4 kills the whole ct branch.
+L207:   4. Abstract encodings (values as instructions, not symbols). TESTED 2026-08-10 (`tools/abstract_encodings.py`). Class A, fixed abstract maps (value -> cell/letter/rune in any fixed layout): monoalphabetic substitution, dead by constraint 2, no new test needed. Class B, cumulative readings (value rotates a hidden pointer, plaintext = running sum mod m): FALSIFIED at ring sizes 83/29/26/25/21, all |z| <= 0.91, against a positive control (difference-encoded Finnish) at z = +90.
+L208: Class C, spatial walks (eyes as 2D steps, message = path): NOT SUPPORTED - 17 direction schemes (15 compass+stay, pentagon, digit-pair), radius-of-gyration z range -0.99..+1.41, nothing near Bonferroni, controls fire at z = -8.6 (boxed drawing) and +13.3 (stroke tracing). Untested residue: turtle-style turn-relative movement; abstract reading + strong cipher (which reduces to the main queue).
+L209:   5. Eye-level / grid-alphabet readings (no trigrams). FALSIFIED 2026-08-10 as direct or substitution readings (`tools/eye_level.py`). (a) Base-5 numeral signature: slot-0 of each trigram never shows orientation 4 and shows 3 only ~97 times (predicted ~100 for values 75-82); slots 1-2 near-uniform - the shape of numbers, not letters. (b) Eye-pairs through any fixed 5x5 grid would preserve language IoC (~2.0 for Finnish letters); observed 1.11-1.12 at both pairings = the trigram-preserving null exactly.
+L210: (c) Single-eye bigrams at chance vs the same null. Residual: grid alphabet + strong cipher is not excluded, but then the cipher is the puzzle again and the slot signature still says numbers.
+L211:   6. ~~Alberti / progressive-shift disk: substitution alphabet rotates by a schedule (fixed increment, plaintext-driven, or ciphertext-driven), nonce sets initial rotation.~~ FALSIFIED 2026-08-10, all three schedules. Fixed increment gives 23-27 adjacent repeats against constraint 3's zero. Plaintext-driven rotation gives a gap spectrum of 0.00/0.07/0.51 at gaps 2-4 against the observed 0.48/0.78/1.98. Ciphertext-driven is violently periodic (IoC 2.62 vs 1.02).
+L212: The mixed schedule clears constraints 1-4 but is flat at gap 4. See NOTEBOOK.md.
+L213:   7. ~~Chained permutation state machine / the community's deck-of-83-cards theory~~ EFFECTIVELY FALSIFIED 2026-08-10 by the re-convergence argument (see constraint 4 below), independently of everything in this entry. Retained for the record:: each plaintext letter shuffles a deck and the top card is the output, i.e. a group autokey over S83. SEVERELY CONSTRAINED 2026-08-10, not falsified — this is the live hypothesis.
+L214: The framing survives, but every simple shuffle in it dies: slow shuffles (insert-at-depth, swap-with-depth, riffle) leave 3-10x too many short-range repeats; mechanisms that don't protect the top card give 10-11 adjacent repeats against zero; and everything that survives both has a flat gap spectrum and cannot produce the gap-4 excess.
+L215: Note the community's "shuffle always moves the top card" explanation of constraint 3 is correct but discriminates nothing - it is just sigma_p(0) != 0, true of nearly every candidate. The real target: a shuffle that mixes essentially completely in one step, yet whose 4-step composition fixes the top card about twice as often as chance without being the identity (zero of 20 gap-4 coincidences chain, where full state recurrence predicts ~19).
+L216: Next step is to characterise the shuffle group algebraically rather than guess mechanisms.
+L217:   8. Codebook: 83 values index words/syllables in a key text (orb room runes, in-game books). Finnish has ~50 common syllables; 83 symbols suits a syllabary better than a 29-letter alphabet - consider syllable-level plaintext models alongside letter-level.
+L218: ## Methodology traps found the hard way
+L219:   * Dedup before any repetition statistic. The positionally-shared header runs (constraint 4) inflate every n-gram and bigram statistic. Use `tools/dedup.py`, which strips runs of >=2 positional matches with an earlier message. This trap has now fired THREE times: a 4-long E1/W1 match manufactured a "significant" shift-invariant 4-gram repeat; the raw bigram battery read z=+9.8; and an eye-pair adjacency test read z=+2.94 (p=0.004) that dedup dissolved to z=+0.82.
+L220: No repetition statistic on raw messages, ever.
+L221:   * Null models must be applied to the ciphertext, then transformed - not to the derived sequence. Shuffling a derived difference sequence preserves its multiset, so an IoC test against it has sd = 0 and is vacuous.
+L222:   * Nulls must respect constraint 3. Plain shuffling admits adjacent repeats the real data cannot have. Use `shuffle_no_repeat`.
+L223:   * No negative result counts without a positive control on synthetic data where the hypothesis holds by construction (`tools/synth.py`). `tools/test_tools.py` asserts each battery separates its control from the real data.
+L224: ## Reading order - LARGELY SETTLED 2026-08-10
+L225: 
+L226: The raw eye stream IS recoverable from the decoded CSV: a trigram is a 3-digit base-5 number, so v = 25a+5b+c inverts. (An earlier entry wrongly called obtaining it the top data task.) Tested all 6 spatial digit orders x 3 eye offsets in `tools/reading_order.py`:
+L227:   * Only offset 0 gives ZERO adjacent repeats; shifted re-cuts land at chance (4-12).
+L228:   * Only offset 0 with digit order (0,1,2) gives the contiguous 0-82 alphabet.
+L229:   * The community selected on contiguity ALONE, so the repeat-free property is independent corroboration. The trigram consensus is right.
+L230:   * Shared runs summed over 36 pairs: 240 symbols aligned from the START, 0 from the END. Backwards reading would turn a header-plus-leading-ID into a footer-plus-trailing-ID; the data does not decide it, but forward is the natural construction.
+L231:   * Columnar/vertical reads at every width 2-40: none reaches zero adjacent repeats (best 5, chance baseline 12.0 +- 3.7, linear read 0). Vertical is NOT supported.
+L232: Residual caveat: this covers linear re-cuts, not every spatial traversal of the physical triangular layout.
+L233: ## Finnish plaintext model
+L234: 
+L235: `tools/finnish.py` builds letter and syllable statistics; cached table at `data/finnish_syllables.json` so results reproduce without the source text. Built from Seitseman veljesta (prose, Gutenberg 11940).
+L236: 
+L237: Do not use Kalevala as a plaintext control. Its syllable gap profile spikes at gap 8 (7.44x) and gap 4 (3.42x) - that is trochaic tetrameter, and it manufactures exactly the periodicity under investigation. Use prose.
+L238: Finnish prose syllables repeat at EVERY distance above 1 (a plateau at 1.3-1.8x chance), mild max at distance 4. Distance-1 repeats are strongly suppressed (0.33x). Any cipher that passes repeats through inherits the whole plateau; the messages sit at chance for gaps 5-8, so most plaintext repetition is destroyed.
+L239: ## Author prior
+L240: 
+L241: The messages were made by a small indie game developer, not a cryptographer. Weight the search accordingly: favour constructions buildable in an afternoon (a table shuffled once, modular addition, off-by-one and 1-based indexing, per-chunk processing) over anything requiring cryptographic sophistication. A mechanism that needs a carefully-constructed shuffle group is the wrong shape of answer regardless of how well it fits.
+L242: ## Cribs and priors
+L243:   * The shared headers are your cribs: whatever the mechanism, identical plaintext + identical state must reproduce those exact shared ciphertext runs, and the differing position 0 must not break them. Any mechanism that can't satisfy this is falsified immediately.
+L244:   * Plaintext language: Finnish first (Nolla is Finnish; "lumikki"), English second. Build/fetch a Finnish n-gram model (letter and syllable level) for scoring.
+L245:   * The E5 orphan (no W5) and the header-sharing group structure (E1/W1/E2 vs E4/W4/E5 vs E3 bridging) may reflect plaintext content groupings.
+L246: ## Working agreement
+L247:   * Keep a lab notebook at `NOTEBOOK.md`: date, hypothesis, method, result, verdict (SUPPORTED / FALSIFIED / INCONCLUSIVE). Negative results are deliverables - log them properly.
+L248:   * Every statistic gets a null model. Use permutation tests; report effect sizes and p-values. No eyeballing.
+L249:   * Small composable scripts in `tools/`, each runnable standalone with a docstring. Python 3, stdlib preferred, numpy acceptable. Write tests for any encoder/decoder pair (round-trip property tests).
+L250:   * For key searches: hill climbing / simulated annealing with n-gram scoring, multiple restarts, and a control run against shuffled ciphertext to calibrate what "signal" looks like.
+L251:   * Never claim a solve without: (a) a fully specified, reversible method, (b) the complete decrypt of all 9 messages, (c) coherent output in an identifiable language. Anything less is INCONCLUSIVE.
+L252:   * If a hypothesis is falsified, state exactly which constraint or test killed it before moving on.
+L253: You can’t perform that action at this time.
+--------------------------------------------------------------------------------
+GitHub - hansborr/noita-eye-puzzle-scratchpad · GitHub (https://github.com/hansborr/noita-eye-puzzle-scratchpad)
+citeturn56view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn55view1","pattern":"known-answer"}); Total lines: 324
+L212: The puzzle is unsolved: no primary developer source confirms it encodes recoverable plaintext, and decode remains blocked on missing key material (the letter→action assignment), a method disclosure, or known plaintext — not a fixed symbol→meaning table, since the cipher is polyalphabetic.
+L213: Nothing in this repo prints anything stronger than that.
+L214: ## The data is real
+L215: 
+L216: `src/data/corpus.rs` holds the nine eye messages with their provenance. A test re-derives the engine's base-7 decode from Xkeeper0's `[u32, u32]` integer pairs and checks it equals the ngraham20 transcription byte-for-byte for all nine messages — so the two independent community transcriptions agree. Transcription error is the single biggest risk in this kind of work, so the corpus is cross-checked rather than trusted. Raw inputs are vendored under `research/data/eye-messages/`.
+L217: It's well established (and already documented by the community) that the messages are hardcoded constants — the world seed only randomizes where the eyes appear, not what they say — and that the game's storage layer holds opaque integers with no symbol→meaning table. That second point shapes what this workbench can and can't do: the mapping that would actually turn glyphs into letters isn't in the game files, so it can't be datamined or recovered by cryptanalysis alone.
+L218: It would have to come from in-game lore or a developer source.
+L219: ## Two glyph layers
+L220: 
+L221: Two representations of the data are kept strictly distinct — conflating them is the classic way to manufacture a false signal:
+L222: 
+L223:   * the storage / engine layer — how the game stores the messages: base-7 over 64-bit integers, symbols `−1..5` with `5` as a row delimiter;
+L224:   * the reading layer — base-5 trigrams of the rendered orientations `0..4`, giving values `0..124`, of which 83 are actually used.
+L225: ## Running it
+L226: 
+L227:     cargo run -- demo              # the headline analysis on the verified nine-message corpus
+L228:     cargo run -- stats <sequence>  # frequency / entropy / IoC for rendered digits 0–4
+L229:     cargo run -- orders            # reading-order audit
+L230:     cargo run -- --help            # every subcommand and flag
+L231: The binary (`noita-eye`) exposes the whole structural battery, the null tests, the positive controls, and the cipher-attack/solve pipelines as subcommands. `cargo run -- --help` (or `cargo run -- <subcommand> --help`) lists them all.
+L232: ## Results
+L233: 
+L234: Every experiment pairs a measurement with a null model or a positive control. For the eyes the cipher and decryption results are uniformly negative; for the known-answer controls they're positive — the tools provably fire on real signal, and the eyes don't light them up. The full experiment-by-experiment detail, with all the numbers, lives in `CHANGELOG.md` and under `research/`. The highlights:
+L235:   * Structured, but not a simple cipher. Per-symbol frequency is flat (reproducing the community's IoC ≈ 1.066), which rules out monoalphabetic substitution. No period, lag, isomorph structure, alphabet-chaining, or candidate cipher (Caesar, Vigenère, incrementing-wheel, Chaocipher, S₈₃ deck) decrypts above chance.
+L236:   * One real positive structural result. Under the honeycomb reading order the trigram values are bounded and contiguous (0–82) — a 0/1000 result across five seeds whose analytic look-elsewhere-corrected bound stays astronomically small (~1e-182), so it survives the degrees-of-freedom correction analytically. And no trigram is ever immediately repeated: a genuine "forbidden-successor" constraint (add-one p ≈ 2e-4), not a side effect of flat frequencies.
+L237:   * The cipher family is narrowing. Taken together, the structural battery disfavors monoalphabetic, fixed-keystream additive, incrementing-wheel, and single global-transposition mechanisms, and favors a plaintext-dependent, self-modifying (autokey/Alberti-like) direction. This narrows what kind of cipher the eyes could be — it does not decode them.
+L238:   * The controls fire. Solved monoalphabetic and polyalphabetic ciphers, English-vs-Finnish discrimination, and a planted-signal test are all recovered by the same harness — which is exactly what makes the eye negatives meaningful.
+L239: The one real blocker is the unknown 83-symbol→meaning mapping. As noted above, it isn't in the game's storage layer, so it can't be datamined or recovered by cryptanalysis alone — it would need an in-game or developer source. Until then, decode attempts here are designed negatives, and this repo never reports anything stronger than "structured data of unknown meaning."
+L240: ## Layout
+L241: 
+L242: Source lives under `src/`, grouped by role directories, each a genuine module namespace (see `src/lib.rs`), so `src/analysis/orders/` is the module `crate::analysis::orders`.
+L243: Directory  | Role
+L244: --- | ---
+L245: `core/`  | glyph alphabet, the base-5 reading layer, external-ciphertext front door
+L246: `data/`  | the verified nine-message corpus + the engine base-7 decoder
+L247: `analysis/`  | encoding-agnostic statistics and structural analyses
+L248: `nulls/`  | matched-null distributions and the DoF-calibrated null driver
+L249: `ciphers/`  | candidate-cipher primitives (with round-trip-tested inverses)
+L250: `attack/`  | cipher attacks, language models, and the solve/keystream/ragbaby pipelines
+L251: `experiments/`  | the structural-battery experiment drivers
+L252: `report/`  | CLI report rendering and domain-error formatting
+L253: See `ARCHITECTURE.md` for the as-built design and the full module map.
+L254: ## Reusable pieces
+L255: 
+L256: Beyond the eye puzzle, the workbench is built to be pointed at other sequence-analysis questions:
+L257:   * a matched-null + DoF-calibrated null harness for asking "is this structure real or just noise?" of any symbol stream, with the look-elsewhere correction built in;
+L258:   * cipher crackers with controls — `solve`, `keystream`, and `ragbaby` each ship a matched null, a held-out fold, and a positive control, so a negative is trustworthy. Point them at your own ciphertext through the `ingest` front door;
+L259:   * the verified corpus + engine decoder as a clean, provenance-checked source for the nine messages.
+L260: ## Building and contributing
+L261: 
+L262:     make verify   # the correctness gate: fmt-check + clippy(-D) + filesize + tests + rustdoc(-D) + cargo-deny
+L263:     make check    # verify + blob-size + suppressions + cargo-machete + codespell + shellcheck + test-scripts + release build
+L264:     make test-scripts  # run scripts/tests/*.sh shell smoke tests
+L265:     make setup    # install the git pre-commit hook
+L266: `make verify` must be green before every commit; the pre-commit hook enforces it. The crate forbids `unsafe`, bans panics and unwraps in library and CLI code, documents every public item, and runs clippy `pedantic` as `-D warnings`; the supply chain is gated by `cargo-deny` and `cargo machete`. `make check` also runs the staged blob-size guard, suppression register audit, shellcheck, and the shell smoke tests in `scripts/tests/`. See `CONTRIBUTING.md` and `AGENTS.md` for the full working agreement.
+L267: ## Further reading
+L268: 
+L269:   * `research/README.md` — the research write-ups and sources.
+L270:   * `research/03-confirmed-vs-speculation.md` — a skeptic's scorecard of what's actually established versus still speculative.
+L271:   * `ARCHITECTURE.md` — the as-built design and module map.
+L272:   * `CHANGELOG.md` — the experiment-by-experiment history.
+L273: 
+L274: ## License
+L275: 
+L276: Licensed under either of
+L277: 
+L278:   * MIT license (【85†LICENSE-MIT】)
+L279:   * Apache License, Version 2.0 (【84†LICENSE-APACHE】)
+L280: 
+L281: at your option.
+L282: ### Contribution
+L283: 
+L284: Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+L285: 
+L286: ## About
+L287: 
+L288: No description, website, or topics provided.
+L289: 
+L290: ### Resources
+L291: 
+L292: 【57†Readme】
+L293: 
+L294: Apache-2.0, MIT licenses found
+L295: 
+L296: ### Contributing
+L297: 
+L298: 【58†Contributing】
+L299: 
+L300: 【59†Activity】
+L301: 
+L302: ### Stars
+L303: 
+--------------------------------------------------------------------------------
+GitHub - trapperl/noita-eye-puzzle: notes on solving the noita eye puzzle with the help of AI · GitHub (https://github.com/trapperl/noita-eye-puzzle)
+citeturn56view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn55view2","pattern":"Highlights"}); Total lines: 255
+L60:   * Resources
+L61: 
+L62:     * Learn & Connect
+L63:       * 【9†Documentation†docs.github.com】
+L64:       * 【35†Resource center】
+L65:       * 【36†Blog†github.blog】
+L66:       * 【37†Events & webinars】
+L67:       * 【38†Community Forum】
+L68:       * 【29†Customer Stories】
+L69:       * 【14†Integrations】
+L70: 
+L71:     * Support
+L72:       * 【39†Customer support†help.github.com】
+L73:       * 【10†Training†learn.github.com】
+L74:       * 【40†GitHub Status†www.githubstatus.com】
+L75: 
+L76:     * Company
+L77:       * 【41†About】
+L78:       * 【42†Partners】
+L79:       * 【18†Changelog†github.blog】
+L80:     *       * 【43†GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.†githubuniverse.com】
+L81: 
+L82:   * 【44†Pricing】
+L83: 
+L84: Search`/`
+L85: 
+L86: 【45†Sign in】
+L87: 
+L88: 【46†Sign up】
+L89: 
+L90: Appearance settings
+L91: 
+L92: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L93: 
+L94:   1. 【47†trapperl】
+L95:   2. 【48†noita-eye-puzzle】
+L96: ## Repository navigation
+L97: 
+L98:   *   * 【48†Code】
+L99:   * 【49†Issues】
+L100:   * 【50†Pull requests】
+L101:   * 【51†Actions】
+L102:   * 【52†Projects】
+L103:   * 【53†Security and quality】
+L104:   * 【54†Insights】
+L105: 
+L106: More items
+L107: 
+L108: 【55†Image: trapperl†avatars.githubusercontent.com】
+L109: 
+L110: 【48†noita-eye-puzzle】
+L111: 
+L112: Public
+L113: 
+L114:   * 【56†Notifications】You must be signed in to change notification settings
+L115:   * 【56†Fork 1 (1)】
+L116:   * 【56†Star 0 (0)】You must be signed in to star a repository
+L117: 
+L118: ## About
+L119: 
+L120: notes on solving the noita eye puzzle with the help of AI
+L121: ### Resources
+L122: 
+L123: 【57†Readme】
+L124: 
+L125: 【58†MIT license】
+L126: 
+L127: 【59†Activity】
+L128: 
+L129: ### Stars
+L130: 
+L131: 0 stars
+L132: 
+L133: ### Watchers
+L134: 
+L135: 0 watching
+L136: 
+L137: ### Forks
+L138: 
+L139: 【60†1 fork】
+L140: 
+L141: 【61†Report repository】
+L142: 
+L143: main
+L144: 
+L145: 【62†Branches】【63†Tags】
+L146: 
+L147: [Input: Go to file]
+L148: 
+L149: Go to file
+L150: 
+L151: Code
+L152: 
+L153: Open more actions menu
+L154: 
+L155: ## Latest commit
+L156: 
+L157: 
+L158: 
+L159: ## History
+L160: 
+L161: 7 Commits
+L162: ## Folders and files
+L163: 
+L164: Name  | Name  | Last commit message  | Last commit date
+L165: --- | --- | --- | ---
+L166: 【64†data】  | 【64†data】  |    |
+L167: 【65†harness】  | 【65†harness】  |    |
+L168: 【66†results】  | 【66†results】  |    |
+L169: 【67†.gitignore】  | 【67†.gitignore】  |    |
+L170: 【68†FINDINGS.md】  | 【68†FINDINGS.md】  |    |
+L171: 【69†LICENSE】  | 【69†LICENSE】  |    |
+L172: 【70†README.md】  | 【70†README.md】  |    |
+L173: 
+L174: ## Repository files navigation
+L175: 
+L176:   *   * 【71†README】
+L177:   * 【71†MIT license】
+L178: 
+L179: More items
+L180: # noita-eye-puzzle
+L181: 
+L182: Statistical fingerprinting of the unsolved Noita eye-glyph cipher. Instead of guessing keys, this project enciphers real text with candidate cipher machines and compares the resulting statistics with the nine eye messages. It did not solve the puzzle. It did establish several constraints that any solution must satisfy and excluded several mechanism families, including the cut-based deck ciphers that had been the leading candidate.
+L183: 
+L184: Read 【68†FINDINGS.md】 for the results. Highlights:
+L185:   * Same-position coincidence between unrelated messages is exactly chance: a reused keystream over letters is excluded.
+L186:   * Cut-based (rotating) deck ciphers are excluded: after East 4 and East 5 diverge they re-match at 55% for twenty positions, and every rotating mechanism re-matches at 0%.
+L187:   * Isomorph bijections are never affine mod 83 and never act digit-wise on the base-5 eyes.
+L188:   * The community's distance-4 significance (z = 4.04) double-counts shared prefixes; the deduplicated value is z = 3.65. The tail claims at distances 9 and 17 do not survive.
+L189:   * The first symbol of each message is outside the cipher.
+L190:   * A non-rotating deck that moves one card per letter is the only shape not excluded.
+L191: ## Layout
+L192: 
+L193:   * `data/` the community trigram transcription (see `data/SOURCES.md` for attribution)
+L194:   * `harness/structure.py` every model-free number in FINDINGS.md section 2
+L195:   * `harness/mech*.py`, `resync.py`, `robust.py`, `refine.py`, `joint.py` mechanism families and the two fingerprint scorers
+L196:   * `results/` outputs of every run cited in FINDINGS.md
+L197: ## Reproduce
+L198: Python 3, no third-party packages.
+L199: 
+L200:     `cd harness
+L201:     python3 structure.py                 # section 2 numbers, seconds
+L202:     sh fetch_corpus.sh                   # English/Finnish plaintext from GITenberg mirrors
+L203:     python3 mech2.py en nospace          # first family, distance-curve score (~4 min)
+L204:     python3 resync.py en nospace         # re-match fingerprint
+L205:     python3 joint.py en nospace          # both fingerprints together (reads ../results/rs_*.txt)
+L206:     python3 robust.py en nospace         # key-stability of the surviving family
+L207:     python3 mech3.py en nospace          # second family
+L208:     python3 mech4.py en nospace          # two-deck family
+L209:     python3 mech5.py en nospace          # conditional-alphabet family (small-state bound)
+L210:     gcc -O2 -o sweep sweep.c -lm && ./sweep ../corpus/en.idx ../corpus/en.meta ../corpus/target.txt > ../results/sweep_en.txt
+L211:                                          # 565k-config layout sweep (~5 min); run python3 export_corpus.py first
+L212:     python3 sweep_verify.py en nospace 300   # independent re-scoring of the top sweep configs
+L213:     python3 perturb.py fi space 60           # match counts after 1/2/4-letter changes vs E1/W1 and E4/E5
+L214:     pip install ortools && python3 cpsat_search.py synth fi 40 3 7 1 60 300   # CP-SAT key search, synthetic calibration
+L215:     `
+L216: Each script takes a language (`en`, `fi`) and `space` or `nospace` for whether the plaintext keeps word spaces.
+L217: ## Credits
+L218: 
+L219: Trigram transcription and the orthodox reading order are the work of the Noita eye-message community (see the 【72†Unsolved Puzzles page†unsolved-puzzles.github.io】 and the repositories by ngraham20 and SirCapybar). Analysis and harness by trapperl with Claude Code.
+L220: 
+L221: ## About
+L222: 
+L223: notes on solving the noita eye puzzle with the help of AI
+L224: 
+L225: ### Resources
+L226: 
+L227: 【57†Readme】
+L228: 
+L229: 【58†MIT license】
+L230: 
+L231: 【59†Activity】
+L232: 
+L233: ### Stars
+L234: 
+L235: 0 stars
+L236: 
+L237: ### Watchers
+L238: 
+L239: 0 watching
+L240: 
+L241: ### Forks
+L242: 
+L243: 【60†1 fork】
+L244: 
+L245: 【61†Report repository】
+L246: ## Releases
+L247: 
+L248: ## Packages
+L249: 
+L250: ## Contributors
+L251: 
+L252: ## Languages
+L253: 
+L254: You can’t perform that action at this time.
+

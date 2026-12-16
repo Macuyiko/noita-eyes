@@ -1,0 +1,127 @@
+[1mUSAGE: solver [options] input.cnf[0m
+Options:
+
+  [32m-help                         [0m               Prints this help
+                                               (default: [32m0[0m)
+  [32m-details                      [0m<std::string>  Get detailed information about a specific category
+                                               (default: [32m[0m)
+  [32m-input.cnf                    [0m<std::string>  Input CNF file
+                                               (default: [32m[0m)
+  [32m-c                            [0m<int>          Number of solver threads to launch (0 = std::thread::hardware_concurrency)
+                                               (default: [32m0[0m)
+  [32m-t                            [0m<int>          Timeout in seconds
+                                               (default: [32m-1[0m)
+  [32m-v                            [0m<int>          Verbosity level
+                                               (default: [32m0[0m)
+  [32m-test                         [0m               Use Test working strategy
+                                               (default: [32m0[0m)
+  [32m-no-model                     [0m               Disable model output
+                                               (default: [32m0[0m)
+  [32m-dist                         [0m               Enable distributed solving, thus initializes MPI
+                                               (default: [32m0[0m)
+[34mPortfolio[0m
+  [32m-solver                       [0m<std::string>  Portfolio of solvers
+                                               (default: [32mkcl[0m)
+  [32m-prs                          [0m               Use PortfolioPRS
+                                               (default: [32m0[0m)
+  [32m-mallob                       [0m               Emulate Mallob's Sharing Strategy In PortfolioSimple
+                                               (default: [32m0[0m)
+  [32m-ls-after-sbva                [0m<int>          (PortfolioSBVA) Local search solvers after SBVA
+                                               (default: [32m2[0m)
+  [32m-max-div-noise                [0m<int>          Maximum noise for random engine in diversification
+                                               (default: [32m1000[0m)
+  [32m-ga-init                      [0m<int>          Use GaspiInitializer for phase initialization. (0) disabled, (n) all id where (id %% n) == 0
+                                               (default: [32m0[0m)
+  [32m-ga-seed                      [0m<int>          The seed to use in the random engine
+                                               (default: [32m0[0m)
+  [32m-ga-pop-size                  [0m<int>          The number of candidates in each generation
+                                               (default: [32m50[0m)
+  [32m-ga-max-gen                   [0m<int>          The maximum number of generations (iterations) to run
+                                               (default: [32m100[0m)
+  [32m-ga-mut-rate                  [0m<float>        The mutation rate (probability), chances to randomly assign a genome
+                                               (default: [32m0.88[0m)
+  [32m-ga-cross-rate                [0m<float>        The crossover rate (probability), i.e chances to create a crossover point
+                                               (default: [32m0.5[0m)
+[34mSolving[0m
+  [32m-glc-split-heur               [0m<int>          Split heuristic
+                                               (default: [32m1[0m)
+  [32m-default-clsbuff-size         [0m<int>          Default ClauseBuffer size
+                                               (default: [32m1000[0m)
+  [32m-ls-flips                     [0m<int>          Number of local search flips
+                                               (default: [32m-1[0m)
+[34mPreprocessing[0m
+[36m>> PRS options
+  [32m-prs-circuit-var              [0m<int>          PRS circuit variable limit
+                                               (default: [32m100000[0m)
+  [32m-prs-gauss-var                [0m<int>          PRS Gauss variable limit
+                                               (default: [32m100000[0m)
+  [32m-prs-card-var                 [0m<int>          PRS cardinality variable limit
+                                               (default: [32m100000[0m)
+  [32m-prs-circuit-cls              [0m<int>          PRS circuit clause limit
+                                               (default: [32m1000000[0m)
+  [32m-prs-gauss-cls-size           [0m<int>          PRS Gauss clause size limit
+                                               (default: [32m6[0m)
+  [32m-prs-gauss-cls                [0m<int>          PRS Gauss clause limit
+                                               (default: [32m1000000[0m)
+  [32m-prs-bin-cls                  [0m<int>          PRS binary clause limit
+                                               (default: [32m10000000[0m)
+  [32m-prs-card-cls                 [0m<int>          PRS cardinality clause limit
+                                               (default: [32m1000000[0m)
+[36m>> SBVA
+  [32m-sbva-timeout                 [0m<int>          SBVA timeout
+                                               (default: [32m500[0m)
+  [32m-sbva-count                   [0m<int>          SBVA threads count
+                                               (default: [32m12[0m)
+  [32m-sbva-max-clause              [0m<int>          SBVA maximum clause count
+                                               (default: [32m10000000[0m)
+  [32m-sbva-max-add                 [0m<int>          SBVA maximum additions (0 = unlimited)
+                                               (default: [32m0[0m)
+  [32m-no-sbva-shuffle              [0m               Disable SBVA shuffle
+                                               (default: [32m0[0m)
+[34mSharing[0m
+  [32m-max-cls-size                 [0m<int>          Maximum size of clauses to be added in ClauseDatabase
+                                               (default: [32m60[0m)
+  [32m-init-sleep                   [0m<int>          Initial sleep time in microseconds for a Sharer
+                                               (default: [32m10000[0m)
+  [32m-shr-strat                    [0m<int>          Strategy selection for local sharing (ongoing re-organization)
+                                               (default: [32m1[0m)
+  [32m-gshr-strat                   [0m<int>          Global sharing strategy
+                                               (default: [32m-1[0m)
+  [32m-shr-sleep                    [0m<int>          Sleep time for sharer after each round
+                                               (default: [32m500000[0m)
+  [32m-gshr-sleep                   [0m<int>          Sleep time for sharer after each round of global sharing
+                                               (default: [32m600000[0m)
+  [32m-one-sharer                   [0m               Use only one sharer
+                                               (default: [32m0[0m)
+  [32m-gshr-lit                     [0m<int>          Number of literals shared globally
+                                               (default: [32m2000[0m)
+  [32m-shr-lit-per-prod             [0m<int>          Number of literals shared per producer. It is mainly used for local sharing
+                                               (default: [32m1500[0m)
+  [32m-simple-limit                 [0m<int>          Simple share clause size limit
+                                               (default: [32m10[0m)
+  [32m-importDB                     [0m<std::string>  Solver import dabatase type
+                                               (default: [32md[0m)
+  [32m-importDB-cap                 [0m<unsigned>     Solver import dabatase capacity
+                                               (default: [32m10000[0m)
+  [32m-lshrDB                       [0m<std::string>  Local Sharing Strategy import dabatase type
+                                               (default: [32md[0m)
+  [32m-gshrDB                       [0m<std::string>  Global Sharing Strategy import dabatase type
+                                               (default: [32mm[0m)
+[36m>> Hordesat
+  [32m-horde-initial-lbd            [0m<unsigned>     Initial LBD value for producers
+                                               (default: [32m2[0m)
+  [32m-horde-init-round             [0m<unsigned>     Rounds before HordesatSharingAlt starts
+                                               (default: [32m1[0m)
+[36m>> Mallob
+  [32m-mallob-shr-per-sec           [0m<int>          Number of shares per second
+                                               (default: [32m2[0m)
+  [32m-mallob-gshr-max-lit          [0m<int>          Maximum number of literals shared globally
+                                               (default: [32m250000[0m)
+  [32m-mallob-reshare-period-us     [0m<int>          Reshare period in microseconds for ExactFilter
+                                               (default: [32m15000000[0m)
+  [32m-mallob-lbd-limit             [0m<int>          Mallob LBD limit
+                                               (default: [32m60[0m)
+  [32m-mallob-size-limit            [0m<int>          Mallob size limit
+                                               (default: [32m60[0m)
+  [32m-max-mallob-comp              [0m<float>        Maximum Mallob compensation
+                                               (default: [32m5[0m)

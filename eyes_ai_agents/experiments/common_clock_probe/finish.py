@@ -1,0 +1,9 @@
+import hashlib,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+cal=json.loads((P/'calibration_audit.json').read_text());target=json.loads((P/'target_audit.json').read_text());clock=json.loads((P/'clock_equivalence.json').read_text())
+for a in (cal,target):assert a['checker_sha256']==sha(P/'check.py') and a['worker_sha256']==sha(P/'worker.py') and a['inputs_sha256']==sha(P/'inputs.json')
+assert cal['calibration_gate'] and target['status']=='INCONCLUSIVE_NO_ZERO_PREFIX_KEY_FOUND' and target['summaries'][0]['prefix_errors']==59 and target['damage_cases']==3
+for j in range(16):assert not (P/('control_'+str(j)+'_fit.json')).exists()
+assert clock['inputs_sha256']==sha(P/'inputs.json') and clock['code_sha256']==sha(P/'clock_equivalence.py')
+out={'status':'INCONCLUSIVE_COMMON_CLOCK_ACTUAL_PROBE','actual_fits':1,'calibration_fits':2,'limited_K26_calibration_passed':True,'actual_prefix_errors':59,'actual_suffix_supported':158,'controls_prepared':16,'control_fits':0,'control_rank':None,'native_assignments':3*97088,'last_assignment_duals':cal['last_assignment_duals']+target['last_assignment_duals'],'dual_inequalities':cal['dual_inequalities']+target['dual_inequalities'],'source_physical_cells':2072,'actual_full_symbols':1036,'calibration_audit_sha256':sha(P/'calibration_audit.json'),'target_audit_sha256':sha(P/'target_audit.json'),'clock_equivalence_sha256':sha(P/'clock_equivalence.json'),'inputs_sha256':sha(P/'inputs.json'),'finish_sha256':sha(Path(__file__)),'scope':'Fixed common-clock arbitrary-support model, finite no-zero-prefix search. One actual fit; no family exclusion, controls rank, language fit, historical key or solution. Nonzero common linear steps are model-coordinate equivalents, not extra searches.'};(P/'audit.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))

@@ -1,0 +1,65 @@
+{
+  "schema": "rs02-bounded-source-review-v1",
+  "source_line_coordinates": "one-based inclusive source-line intervals, not ciphertext positions",
+  "usable_Noita_constraints": [],
+  "Eyes_creator_authenticated": false,
+  "inherited_cipher_premises": [],
+  "claims": [
+    {
+      "id": "C01",
+      "classification": "VERIFIED_SOURCE_ONLY",
+      "finding": "CardCreator expands CSV counts into a vector, then invokes std::random_shuffle twice.",
+      "boundary": "This file does not identify the implementation of the library's default random source, Noita's initial composition, cipher state or seed-to-key pipeline. Do not substitute ceng::Park-Miller for an implementation-defined library shuffle.",
+      "contexts": [{"source": "S1-1", "first_line": 146, "last_line": 178, "needles": ["LoadCSVFile( filename, temp );", "for( int j = 0; j < count_i; ++j )", "std::random_shuffle( m_deck.begin(), m_deck.end() );"]}]
+    },
+    {
+      "id": "C02",
+      "classification": "VERIFIED_SOURCE_ONLY",
+      "finding": "MemoBinTester loads mnemonica.txt, packs three Boolean card-color features with weights 1/2/4, wraps indices by memo_deck.size(), and searches ordered triples for zero duplicate codes over eight shifts.",
+      "boundary": "The loaded data file was not acquired in this budget; its exact length, contents and Tamariz provenance were not independently checked. Modulo 52 is conditional on a 52-entry file. Eight distinct codes over eight tested shifts is not global 52-position identification or a cipher.",
+      "contexts": [
+        {"source": "S2-1", "first_line": 30, "last_line": 70, "needles": ["if( substr == \"ri\" ) return false;", "p0 = p0 % (int)memo_deck.size();", "int b2 = memo_deck[p1] ? 2 : 0;", "int b3 = memo_deck[p2] ? 4 : 0;"]},
+        {"source": "S2-1", "first_line": 102, "last_line": 180, "needles": ["VectorLoadFromTxtFile( memo_deck, \"mnemonica.txt\" );", "for( int e = 0; e < 8; ++e )", "GetAsNum( redblack_deck, i + e, j + e, k + e );", "if( duplicates == 0 )"]}
+      ]
+    },
+    {
+      "id": "C03",
+      "classification": "VERIFIED_SOURCE_ONLY",
+      "finding": "CardBackGenerator's TrianglesLine draws two triangles per inner-loop iteration, rows outside columns, and offsets even rows by half a width when configured. A local CLGMRandom uses config.seed, whose UI default is 1234.",
+      "boundary": "This is decorative geometry and color generation. It does not authenticate Noita's glyph grouping, reading order, key or PRNG use. No alternate corpus is generated.",
+      "contexts": [{"source": "S3-1", "first_line": 86, "last_line": 206, "needles": ["1234", "ceng::CLGMRandom randomizer;", "randomizer.SetSeed( config.seed );", "for( int iy = 0; iy < count_height + 1; iy++ )", "if( config.offsetted && iy % 2 == 0 )", "x += 0.5f * width;", "// 2 at a time", "t.vert[2].Set( x + width * 1.5f, y );"]}]
+    },
+    {
+      "id": "C04",
+      "classification": "VERIFIED_SOURCE_ONLY",
+      "finding": "poro implements global and local Park-Miller-style Schrage updates with constants 16807/127773/2836/2147483647 and default Random dispatch to Global_LGMRandom when neither optional macro is defined. Integer wrappers use high-low+1 scaling.",
+      "boundary": "The optional defines are commented in this source snapshot, but external build definitions were not inspected. Inclusive range semantics assume a valid generator state. These source routines do not show use in Eyes or the default algorithm inside std::random_shuffle.",
+      "contexts": [
+        {"source": "S4-1", "first_line": 72, "last_line": 137, "needles": ["Algorithm ripped from Newran02C", "iseed = 16807 * lo - 2836 * hi;", "if (iseed <= 0) iseed += 2147483647L;", "// #define CENG_USE_C_RAND", "// #define CENG_USE_FAST_RAND", "return ceng::Global_LGMRandom::Random( low, high );"]},
+        {"source": "S4-2", "first_line": 138, "last_line": 179, "needles": ["return low+(int)((double)(high-low + 1)*(double)Next() );"]}
+      ]
+    },
+    {
+      "id": "C05",
+      "classification": "VERIFIED_SOURCE_ONLY",
+      "finding": "poro's initializer seeds std::rand, Global_LGMRandom and fastrand from time(NULL); an explicit SetRandomSeeds seeds all three from one integer. Fast seeding uses seed ^ 13 - 1 and the recurrence 214013*s+2531011.",
+      "boundary": "C++ precedence makes that XOR expression seed ^ 12; this does not authenticate a Noita seed. The recurrence stores signed int, so portable wraparound semantics cannot be assumed across compilers/overflow modes. Snapshot metadata and copyright are not authenticated Eyes authorship.",
+      "contexts": [
+        {"source": "S4-1", "first_line": 33, "last_line": 59, "needles": ["srand ( (unsigned int)time(NULL) );", "void SetRandomSeeds( int random_seed )", "Global_LGMRandom::SetSeed( (double)random_seed );"]},
+        {"source": "S4-1", "first_line": 109, "last_line": 120, "needles": ["static int g_seed;", "g_seed = seed ^ 13 - 1;", "g_seed = (214013*g_seed+2531011);", "return (g_seed>>16)&0x7FFF;"]},
+        {"source": "S4-2", "first_line": 187, "last_line": 224, "needles": ["mSeed = in_seed ^ 13 - 1;", "int mSeed;"]}
+      ]
+    },
+    {
+      "id": "C06",
+      "classification": "REVIEW_BOUNDARY_ONLY",
+      "finding": "The two user-supplied RS02 reports contain concrete code leads, but also other-lab cipher premises and historical counts not established in this repository.",
+      "boundary": "No proven common reset, global position-schedule/abelian exclusion, rare-event generator, Finnish plaintext or creator attribution is imported. Their 145-constant references are not adopted over N11/N12's local 150-word storage record. Broad absence/history/authorship claims across 23 repositories were not re-audited here.",
+      "contexts": [
+        {"source": "DOC_PORO", "first_line": 47, "last_line": 55, "needles": ["Position schedules are already excluded for the cipher, per BRIEF."]},
+        {"source": "DOC_OTHER", "first_line": 49, "last_line": 52, "needles": ["fresh key-defined state per message"]},
+        {"source": "DOC_OTHER", "first_line": 74, "last_line": 77, "needles": ["lab's leading member"]}
+      ]
+    }
+  ]
+}

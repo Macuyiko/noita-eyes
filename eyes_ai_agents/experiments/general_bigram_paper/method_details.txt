@@ -1,0 +1,701 @@
+Solving a 750-Letter General Bigram Substitution Challenge  (https://dspace.ut.ee/bitstreams/c2e6dc31-5d2a-4245-949c-e26aa2a514be/download)
+citeturn180view0 [wordlim: 200] Crawled: 6 months ago; Content type: application/pdf; Source: open({"ref_id":"turn179view0","lineno":348}); Total lines: 701
+L233: ● 4.5 million potentially copyrighted English
+L234: books
+L235: ● All
+L236: English
+L237: Reddit
+L238: comments
+L239: and
+L240: submissions
+L241: ● All of the English Wikipedia from a dump
+L242: as of 2019-02-25.
+L243: ● All English Project Gutenberg books
+L244: In addition, Louie developed a novel n-gram
+L245: format designed to efficiently handle large
+L246: datasets. The process begins by calculating 4-
+L247: gram frequencies from the corpus. From these, the
+L248: top 100,000 4-grams (as an example, based on a
+L249: chosen metric) are selected. A new table is then
+L250: created, structured as a two-dimensional array
+L251: (100,000 × 100,000) with 8-bit values (log
+L252: probabilities), requiring approximately 10 GB of
+L253: storage.
+L254: ● All of the English subtitles of every movie
+L255: ever released
+L256: ● All lyrics of all available English songs
+L257: ever produced
+L258: ● 7 billion words from Usenet posts
+L259: ● 34 million sentences from online news
+L260: stories
+L261: This table is indexed using a 4-gram lookup
+L262: table,
+L263: which
+L264: maps
+L265: each
+L266: 4-gram
+L267: to
+L268: the
+L269: corresponding values in the main table. The main
+L270: table is structured as an array (4g(x₁, x₂, x₃, x₄),
+L271: 4g(x₅, x₆, x₇, x₈)). If a given 4-gram has a
+L272: frequency of zero, its associated 8-gram value is
+L273: automatically set to zero. This acts as a low-level
+L274: filter, ensuring that higher n-gram sizes, which are
+L275: inherently more sparse, are managed effectively.
+L276: ● 135 million online reviews from Amazon,
+L277: Tripadvisor, and Yelp
+L278: ● 4.4 million Yahoo Answers exchanges
+L279: ● Louie’s own re-creation of the OpenAI
+L280: GPT-2 data model
+L281: Another benefit of this system was leveraged
+L282: by Jarl in AZdecrypt. If the target computer does
+L283: not have enough RAM available, the table size
+L284: (100,000 for example) can be adjusted on load
+L285: time. This allows the n-gram format to work on
+L286: less powerful machines, albeit with diminished
+L287: capacities.
+L288: As handling such enormous quantities of data
+L289: requires a large amount of memory, Louie
+L290: 135
+L291: 100% solution, it was close enough that it was
+L292: aceepted.
+L293: 5
+L294: The 750-letter challenge
+L295: Louie’s n-gram system is also valuable for
+L296: lower n-gram sizes. For example, 6-grams can
+L297: now be made to be much more cache-friendly and
+L298: therefore run much faster on mainstream
+L299: computers where the letter n-gram table does not
+L300: entirely fit in the L3 cache (the L3 cache is the
+L301: largest cache in current CPU architectures).
+L302: The next bigram challenge Klaus created was
+L303: based on a plaintext consisting of 750 letters. The
+L304: ciphertext is provided in the following (Schmeh,
+L305: 2019e):
+L306: The
+L307: resulting
+L308: body
+L309: of
+L310: text
+L311: provided
+L312: 2,062,507,743,806 samples of 8,178,871,377
+L313: unique 8-grams. The subgram structure reduced
+L314: the final file to 3,631,818,052 “valid” English 8-
+L315: grams, which could be comfortably loaded into 14
+L316: GB of memory (instead of 195 GB for a naïve
+L317: implementation). Jarl and Louie also tried larger
+L318: models, close to 64 GB, but they observed
+L319: reduced convergence and slower performance.
+L320: This happened because many of the 264 = 456976
+L321: existing 4-grams (such as XZQQ) don’t appear at
+L322: all, while others (such as XAIB or LMAO) make
+L323: their way into the raw text data via foreign
+L324: languages or internet slang. This distorts English
+L325: 4-gram frequencies if one begins including much
+L326: beyond 100,000 4-grams. As a consequence, 14
+L327: GB turned out to be the best memory size.
+L328: YYXFTVUJKXMYWODAWFZPSAPPVDW
+L329: NEXAJXFPPRXKCMFBZIXDLTCVIBSKLZO
+L330: XIUKPEMUXFEMDUOGPCRRMWZSVBNM
+L331: YYSHLWCIAJJWORCFCHKYRXYYJVUPAG
+L332: JHBZAJZPCJSEWZSEWZCJLFWOFHSAEMX
+L333: ZZUJHLNGNNMYYIXUVNMYYIXBWAOK
+L334: YJRYCHUBMNOQTXAPCRRMWPPWZAML
+L335: LPCXFEMWFITKYPGISZEKJMOMUXAERE
+L336: KWGQTEOXILBUGGNTCYOYAHUUQZNK
+L337: YBJADXIAFICRWCRFPPGZIEEBZHUIWKR
+L338: KERRLZWFGQNAJRJQNTPYKBPEKBDLNG
+L339: DYXPVAZSSKUVHUBBDLXAWFZUPNHZC
+L340: CRXGOLFZUHUGNVWDYRRSAJHTRZUXA
+L341: XPKMYYYCHRXZDUQSLFDYKJIAZIDLGQ
+L342: NAQXBVWRSWGXPPAJMPDUPPVWAVNA
+L343: ORHUUWNBLNFMBSSAPPDVGCGCWFWY
+L344: DYZEWOPETHDLMUZURXKJHMKJYUBV
+L345: OJWYDYUGCYZPZIDLXFLWPCFSEXZRWF
+L346: ERWFIXDTYYWUVJPNAJZURXTFHZOAX
+L347: ALZXITHDLBSKLZOXIUKJPYYSHLWCIAJ
+L348: XFZURLVWUNPCHUPTXZHCAJANBWLPK
+L349: MHUVCWRKXKMBVCXCTHUHMNCQXVB
+L350: TCNGADRHPCKWUGRRKBRQXFPGWAMU
+L351: DYIXDLKJJSDUOGQTRRKBXILBUGBBIPD
+L352: LXZZUWAOSDLYYZPYAZSVBKBGCJPUJX
+L353: LLHDYIAKBVBZENMVCRWFA
+L354: Again, Jarl and Louie solved the challenge
+L355: (Schmeh, 2019f). They needed about a week.
+L356: Here is the plaintext they found:
+L357: To apply hill climbing, AZdecrypt first created
+L358: two new symbols for every unique bigram based
+L359: on
+L360: the
+L361: following
+L362: coding
+L363: method:
+L364: JOININGTHEJOINTS = 1 2 3 4 3 4 5 6 7 8 1 2 3
+L365: 4 6 9. Then it changed the key (i.e., the
+L366: substitution table) one symbol at a time. Bigram
+L367: homophones (i.e., several ciphertext bigrams
+L368: decrypting to the same plaintext bigram) were
+L369: allowed but punished (i.e., they led to a lower
+L370: result of the scoring function). After a few days of
+L371: optimization, the program was able to consistently
+L372: solve the 1346-letter challenge (the one already
+L373: solved) in less than five minutes even without
+L374: requiring a crib.
+L375: After this success, Jarl felt confident and
+L376: applied AZdecrypt on the 1000-letter challenge.
+L377: He started it running before going to work. When
+L378: he came back, the software had returned a 70-80%
+L379: accurate decryption in about 4 hours. He shared
+L380: this result with Louie. They cleaned it up and
+L381: submitted it to Klaus. Even though it wasn’t a
+L382: IN THE FOLLOWING YEAR FOSTER
+L383: ACQUIRED THE RIGHT TO USE THE NAME
+L384: MARLBOROUGH AND THE MODEL
+L385: DESIGNATION NINE HUNDRED WHICH
+L386: HAD ORIGINALLY BEEN USED FOR AN
+L387: OPEN OPERATING SYSTEM PRESENTED
+L388: IN NINETEEN NINETY BY NORWEGIAN
+L389: SOFTWARE DESIGNER PETER IDE THE
+L390: MARLBOROUGH NINE HUNDRED WHICH
+L391: 136
+L392: noticed after it had been running for about 14
+L393: hours. At this point it had become fairly clear that
+L394: the message the program found was fairly single-
+L395: topic, so he emailed it to Jarl, believing it was
+L396: possible that at least some portion of it was
+L397: correct. Then two hours later, the program refined
+L398: the result to a 69.49% letter-accurate solution.
+L399: Louie helped Jarl crib several portions that
+L400: were completely unconstrained (with no repeated
+L401: symbols anywhere in the ciphertext). After a few
+L402: messages back and forth, the two were able to
+L403: clean up the solution to a satisfactory result they
+L404: felt confident in. Nevertheless, there were still a
+L405: few portions they could not be completely sure of.
+L406: The “Peter Ide” portion could easily be “Peak
+L407: Code” or something similar. There was not
+L408: enough symbol reuse to know for sure.
+L409: WAS PRODUCED IN A GERMAN FACTORY
+L410: IN PROBABLY OVER FOUR THOUSAND
+L411: STYLES IS FAR LESS WELL KNOWN THAN
+L412: THE LION GAMMA THREE AND THERE
+L413: ARE SOME AMBIGUITIES AND
+L414: INCONSISTENCIES REGARDING ITS
+L415: PRODUCTION NEVERTHELESS IT IS
+L416: CONSIDERED A MODERN CLASSIC AND
+L417: STATE OF MASTERPIECE CARS
+L418: CONNINGHAM THEN DESIGNED A NEW
+L419: DISCUS CONCEPT FOR THE
+L420: THUNDERBIRD HARDWARE TRYING TO
+L421: SOME DESIGN FEATURES FROM THE
+L422: MARLBOROUGH NINE HUNDRED THESE
+L423: INCLUDE AN IMPROVED KEYBOARD A
+L424: NEW COLOR DISPLAY AND ADDITIONAL
+L425: INPUT DEVICES IN TWO THOUSAND ONE
+L426: THE NEW MODEL WAS INTRODUCED TO
+L427: THE PRESS AT THE INFORMATION
+L428: TECHNOLOGY CONVENTION IN NEW
+L429: YORK
+L430: Jarl and Louie contacted Klaus with their work
+L431: thus far, and Klaus confirmed the correctness of
+L432: the solution, which meant that the world record in
+L433: solving
+L434: short
+L435: general
+L436: bigram
+L437: substitution
+L438: ciphertexts had been improved to a ciphertext
+L439: length of 750 letters.
+L440: The plaintext originates from a non-English
+L441: Wikipedia article, translated into English using
+L442: DeepL. During the process, Klaus altered all
+L443: names, locations, technical terms, and numerical
+L444: data. As a result, the plaintext became entirely
+L445: unique and had never been published before,
+L446: rendering it untraceable through online searches.
+L447: 6
+L448: Solution
+L449: The main differences between their approach to
+L450: the 750 versus the 1000 bigram challenge was a
+L451: slightly more powerful 8-gram model, using more
+L452: aggressive
+L453: annealing
+L454: parameters,
+L455: some
+L456: generalized convergence improvements that Jarl
+L457: added to his program, and a new version of Peter
+L458: Norvig’s word-gram model for automated word
+L459: division that Louie recently rewrote.
+L460: 7
+L461: The 600-letter challenge
+L462: The program first produced a number of pretty
+L463: convincing “phantom solves”, including one that
+L464: began:
+L465: “AT
+L466: THE
+L467: FESTIVAL
+L468: OF
+L469: THE
+L470: BULLS…”, which scored nearly as well as the
+L471: eventual solution. Louie spent a day fruitlessly
+L472: trying to solve the challenge using various
+L473: strategies along with this false crib.
+L474: In March 2020, Klaus presented a new general
+L475: bigram challenge, which as of this writing remains
+L476: unsolved. It consists of 600 letters (Schmeh,
+L477: 2020):
+L478: After several days of no progress, Louie
+L479: switched to a development version of his 8-gram
+L480: file that now additionally included all the Twitter
+L481: (now known as X) data and also some other new
+L482: extremely large data sources. This model was
+L483: generally a few percent better in solve accuracy
+L484: given enough computing time.
+L485: After six hours, the program found a solution
+L486: that was 55.93% letter-accurate, which Louie only
+L487: UGBZAEHINYQLBPZLNFTLUEBMULTLSL
+L488: ZPBZPZKPOVUGYSQPNYHLRYFHATQKR
+L489: HTZEHPDQUUGYSUJOVYTUGYVRHAJNF
+L490: TLUEXFRUEOOJTZOSLUPZEICVADYMYL
+L491: CRBZXOUGSVDJOIDYRHTZOSWZROYNKJ
+L492: RMEIXOREOVNFTLUESAMNDJHIIWJGKR
+L493: YFUBTIQPULBPRMJORECJCYWZZPQRXX
+L494: VNOSZLBLNYJMPLYNOVLCLKIOGUKUKF
+L495: SAKAQRSVQXUJIOANYSWZSDKUKFLNR
+L496: MEIRJYVEOLXLKMEYKERHXZPBZXOZX
+L497: 137
+L498: The hill-climber will then cause havoc within this
+L499: zero space and the 12-grams will lose their
+L500: strength since they cannot properly discriminate.”
+L501: QPCRKSYOSVHNTLIXKRYFUBTIMGWIZL
+L502: OSONRMIDKYNYLCFFOMTTLLJHWTADH
+L503: LYNRHMZADOGMUKBWZZPPQBZBZNOC
+L504: RHINYNFTLUEYNOVBZNOQPGCQMRHTZI
+L505: DKYNYCRBZXOUGSVTTQPOSDYXOMQK
+L506: KVNEALUYVRMUFPYNXZAVLRHTZNYQ
+L507: XMFYVUCMZSAJMBZZPXPBZMNVFUCJT
+L508: NYQXGHEITPPYFWKUZFPZQUDEVLDBO
+L509: MGRUEKFSCYTVNANLDRMNBYVUTFNUJ
+L510: MUMMEOIXIISDVNZPMNRYRCTFUGZPD
+L511: NUTLXJNSSVNCRJC
+L512: The plaintext is in English. Can a reader break
+L513: this challenge? If so, they will set a new world
+L514: record.
+L515: 8
+L516: Conclusion and outlook
+L517: The main conclusion of our paper is that it is
+L518: possible to solve a 750-character general
+L519: substitution cryptogram using hill climbing. To
+L520: prove this required significant effort from two of
+L521: the authors. Their work suggests that solving
+L522: shorter cryptograms of this kind is likely going to
+L523: be even more challenging.
+L524: The difficulty of breaking general bigram
+L525: substitutions has to be contrasted with the Playfair
+L526: cipher, which is a special case of the general
+L527: bigram substitution (Dunin and Schmeh, 2023).
+L528: As mentioned, a Playfair ciphertext with only 26
+L529: letters of ciphertext can be solved. Comparing that
+L530: with the difficulty of solving the general bigram
+L531: substitution,  we can conclude that the latter is by
+L532: two orders of magnitude more secure than the
+L533: Playfair. It is noteworthy that an even shorter
+L534: Playfair ciphertext is solvable with other
+L535: techniques such as a dictionary attack, but this is
+L536: not applicable on the general bigram substitution,
+L537: provided that the substitution table is generated at
+L538: random. On the other hand, a general bigram
+L539: substitution requires a large table and is therefore
+L540: considerably more difficult to handle than a
+L541: Playfair.
+L542: While the 750-letter challenge was solved, as
+L543: of this writing in 2025, the 600-letter variant has
+L544: remained unbroken for four years. This suggests
+L545: that the limit may have been reached. A detailed
+L546: evaluation of this question based on confidence
+L547: limits (Kubáček 1994) is not within the scope of
+L548: this work.
+L549: It is worth noting that previous challenges of
+L550: this nature were solved with hill climbing with
+L551: scoring functions based on 4-gram or 5-gram
+L552: frequencies. In contrast, the cryptanalysis of the
+L553: 1000-character and the 750-character ciphertexts
+L554: relied on 8-gram frequencies. This indicates that
+L555: hill climbing becomes increasingly effective as
+L556: the value of n in n-gram statistics rises. However,
+L557: while 9-grams (nine-character blocks) instead of
+L558: 8-grams might offer even greater potential,
+L559: finding sufficient amounts of text to produce
+L560: meaningful statistics remains a significant
+L561: challenge.
+L562: The authors of this work have no proof that the
+L563: conjecture “the greater n, the more powerful are
+L564: n-gram frequency statistics” is correct for hill
+L565: climbing and in case it is, why. If a reader knows
+L566: more about a visible proof, we would be interested
+--------------------------------------------------------------------------------
+AZdecrypt 1.22 – Zodiac Cipher Mailings & Discussion – Zodiac Discussion Forum (https://forum.zodiackillerciphers.com/community/zodiac-cipher-mailings-discussion/azdecrypt-1-19b/)
+citeturn180view1 [wordlim: 200] Crawled: last month; Content type: text/html; Source: open({"ref_id":"https://forum.zodiackillerciphers.com/community/zodiac-cipher-mailings-discussion/azdecrypt-1-19b/","lineno":null}); Total lines: 452
+L0:   * 【0†Log In】
+L1: 
+L2: # Zodiac Discussion Forum
+L3: 
+L4:   * 【1†Forums】
+L5:   * 【2†Members】
+L6:   * 【3†Recent Posts】
+L7: 
+L8: [Input]
+L9: 
+L10: Notifications
+L11: 
+L12: Clear all
+L13: # AZdecrypt 1.22
+L14: 
+L15: Page 1 / 20 [Select] 【4†Next】
+L16: 
+L17: Zodiac Cipher Mailings & Discussion
+L18: 
+L19: 【5†Last Post】 by 【6†Jarlve】 4 years ago
+L20: 
+L21: 297 Posts
+L22: 
+L23: 23 Users
+L24: 
+L25: 17 Reactions
+L26: 
+L27: 136.1 K Views
+L28: 
+L29: 【7†RSS】
+L30: 
+L31: 【8†Image: Jarlve】
+L32: 
+L33:  【6†Jarlve】
+L34: 
+L35: (@jarlve)
+L36: 
+L37: Posts: 2550
+L38: 
+L39: Famed Member
+L40: 
+L41: Topic starter
+L42: 
+L43: 
+L44: 
+L45: 【9†Image†i.imgur.com】
+L46: 
+L47: Newest download (20/02/2023) AZdecrypt 1.22: 【10†https://drive.google.com/file/d/1OMgHA-bm06adGossu4bMu2tcdgzTe3N4/view?usp=sharing†drive.google.com】 (333 MB download)
+L48: 
+L49: – 64-bit Windows application.
+L50: Source included with download.
+L51: 
+L52: Additional n-gram files:
+L53: 
+L54: – 7-grams_english_beijinghouse_v6: 【11†https://drive.google.com/file/d/1lvh3Ih … sp=sharing†drive.google.com】 (418 MB download)
+L55: – 8-grams_english_beijinghouse_v6: 【12†https://drive.google.com/file/d/1v9xvmK … sp=sharing†drive.google.com】 (5 GB download)
+L56: – 8-grams_english_jarlve_reddit: 【13†https://drive.google.com/file/d/1V1N0dp … sp=sharing†drive.google.com】 (1 GB download)
+L57: 
+L58: Quickstart guide:
+L59: To get started, open the program and click on Open file (or copy-paste a cipher into the input window) and then click on solve and your cipher will be solved.
+L60: 
+L61: It comes with a library of built in dimension, manipulation, text and transposition functions. As well as various statistics and formatting options like converting from numbers to characters and vice versa. Support for custom n-gram alphabets and batch solving, look at “Ciphers/Batch/” for examples. No help file, help yourself or ask here.
+L62: If you find any bugs or have suggestions I would greatly appreciate the feedback.
+L63: 
+L64: 【14†Image†i.ibb.co】
+L65: 
+L66: AZdecrypt
+L67: 
+L68: 
+L69: 
+L70: Posted : November 30, 2016 4:13 pm
+L71: 
+L72: 【15†Image: smokie treats】
+L73: 
+L74:  【16†smokie treats】
+L75: 
+L76: (@smokie-treats)
+L77: 
+L78: Posts: 1626
+L79: 
+L80: Noble Member
+L81: 
+L82: 
+L83: 
+L84: Hey Jarlve, nice to hear from you. I am looking forward to trying out your new program. Thank you for doing that.
+L85: 
+L86: 
+L87: 
+L88: Posted : November 30, 2016 10:18 pm
+L89: 
+L90: 【17†Image†secure.gravatar.com】
+L91: 
+L92:  【18†Mr lowe】
+L93: 
+L94: (@mr-lowe)
+L95: 
+L96: Posts: 1197
+L97: 
+L98: Noble Member
+L99: Hey jarlve..great to see you. I hope your keeping well . Cheers.
+L100: 
+L101: 
+L102: 
+L103: Posted : November 30, 2016 11:53 pm
+L104: 
+L105: 【8†Image: Jarlve】
+L106: 
+L107:  【6†Jarlve】
+L108: 
+L109: (@jarlve)
+L110: 
+L111: Posts: 2550
+L112: 
+L113: Famed Member
+L114: 
+L115: Topic starter
+L116: 
+L117: 
+L118: 
+L119: Thanks smokie and Mr lowe, have a nice day all.
+L120: 
+L121: AZdecrypt
+L122: 
+L123: 
+L124: 
+L125: Posted : December 1, 2016 3:46 pm
+L126: 
+L127: 【19†Image†secure.gravatar.com】
+L128: 
+L129:  【20†Largo】
+L130: 
+L131: (@largo)
+L132: 
+L133: Posts: 454
+L134: 
+L135: Honorable Member
+L136: 
+L137: 
+L138: 
+L139: Hi Jarlve,
+L140: it’s great that you are back! I have read so many of your postings and learned a lot from you (and all the other skilled people here).
+L141: I am working on a library in python to test my ideas (analyzing stuff, transposition e.t.c.) for a long time now. AZdecrypt is a very important tool for my work on the cipher and I use it regularly. Thank you for developing and sharing it!
+L142: Today I have tried out you new version. I really like the shiny new gui! I hope that I will find a bit more time tomorrow to test it more detailed so that I can give you some feedback.
+L143: By the way: What would you say which score "threshold" could be used to differentiate between a "non solve" and a "this could be a real cipher" for a 340 character cipher? (Sorry for my broken english…) Usually I don’t look any closer at results below 20800. Everything above 21000 catches my interest. Would you agree or is my approach too simple?
+L144: 
+L145: Regards
+L146: Largo
+L147: 
+L148: 
+L149: 
+L150: Posted : December 2, 2016 12:48 am
+L151: 
+L152: 【8†Image: Jarlve】
+L153: 
+L154:  【6†Jarlve】
+L155: 
+L156: (@jarlve)
+L157: 
+L158: Posts: 2550
+L159: 
+L160: Famed Member
+L161: 
+L162: Topic starter
+L163: > By the way: What would you say which score "threshold" could be used to differentiate between a "non solve" and a "this could be a real cipher" for a 340 character cipher? (Sorry for my broken english…) Usually I don’t look any closer at results below 20800. Everything above 21000 catches my interest. Would you agree or is my approach too simple?
+L164: I agree. It is mainly the multiplicity that creates the score threshold. Higher multiplicity loosens the constraints. Other factors are the ngrams log frequencies, ngram size and solver settings.
+L165: 
+L166: AZdecrypt
+L167: 
+L168: 
+L169: 
+L170: Posted : December 2, 2016 1:33 pm
+L171: 
+L172: 【21†Image: Marclean】
+L173: 
+L174:  【22†Marclean】
+L175: 
+L176: (@marcelo-leandro)
+L177: 
+L178: Posts: 782
+L179: 
+L180: Prominent Member
+L181: Wow, cool !! 【23†Image: Very Happy】
+L182: Great, there’s a lot of what I need. I’m learning to work with him now.
+L183: But it is best to see that you are well and that Mr. Jarlve has not given up.
+L184: Marcelo 【24†Image: Smile】
+L185: 
+L186: https://zodiacode1933.blogspot.com/
+L187: 
+L188: 
+L189: 
+L190: Posted : December 3, 2016 4:58 pm
+L191: 
+L192: 【8†Image: Jarlve】
+L193: 
+L194:  【6†Jarlve】
+L195: 
+L196: (@jarlve)
+L197: 
+L198: Posts: 2550
+L199: 
+L200: Famed Member
+L201: 
+L202: Topic starter
+L203: 
+L204: 
+L205: 
+L206: Thanks Marclean, take care and I hope you enjoy the program.
+L207: 
+L208: AZdecrypt
+L209: 
+L210: 
+L211: 
+L212: Posted : December 3, 2016 6:06 pm
+L213: 
+L214: 【21†Image: Marclean】
+L215:  【22†Marclean】
+L216: 
+L217: (@marcelo-leandro)
+L218: 
+L219: Posts: 782
+L220: 
+L221: Prominent Member
+L222: Mr Jarvle,
+L223: Forgive me if I missed something about the cipher manipulation possibilities,
+L224: I learned several schemas in the program, looking for n-grams.
+L225: I wonder if it is possible to manipulate in the form of "circle", in which the rows and columns walk together, I say in independent movements (clock and counter-clockwise) between the "circles" mounted from the columns and lines ?? !!
+L226: (I imagine that in offset this is possible, but at least in the ways that I have been trying I have not been able to)
+L227: This program is great.
+L228: Already grateful
+L229: Marcelo 【24†Image: Smile】
+L230: 
+L231: https://zodiacode1933.blogspot.com/
+L232: 
+L233: 
+L234: 
+L235: Posted : January 17, 2017 6:25 am
+L236: 
+L237: 【17†Image†secure.gravatar.com】
+L238: 
+L239:  【18†Mr lowe】
+L240: 
+L241: (@mr-lowe)
+L242: 
+L243: Posts: 1197
+L244: 
+L245: Noble Member
+L246: Hi Marclean if you have real difficult patterns you want to try, have a go at this programme. its simple to use for one offs but a bit time consuming..
+L247: 【25†http://zodiackillerciphers.com/zodiac-pattern-drawer†zodiackillerciphers.com】
+L248: Once you have the pattern you want, save to notebook and drop the numbers onto AZdecrypt.. ps AZdecrypt can also convert numbers to symbols if needed.
+L249: 
+L250: 
+L251: 
+L252: Posted : January 17, 2017 11:19 am
+L253: 
+L254: 【8†Image: Jarlve】
+L255: 
+L256:  【6†Jarlve】
+L257: 
+L258: (@jarlve)
+L259: 
+L260: Posts: 2550
+L261: 
+L262: Famed Member
+L263: 
+L264: Topic starter
+L265: 
+L266: 
+L267: Hey Marclean,
+L268: 
+L269: Do you mean a spiral pattern like this? Or could you draw an image of what you mean? Thanks for using AZdecrypt.
+L270: 
+L271:     >---v
+L272:     >--v|
+L273:     |>v||
+L274:     |^-<|
+L275:     ^---<
+L276: 
+L277:     12345
+L278:     67896
+L279:     54507
+L280:     43218
+L281:     32109
+L282: 
+L283: 
+L284: AZdecrypt
+L285: 
+L286: 
+L287: 
+L288: Posted : January 17, 2017 7:17 pm
+L289: 
+L290: 【21†Image: Marclean】
+L291: 
+L292:  【22†Marclean】
+L293: 
+L294: (@marcelo-leandro)
+L295: 
+L296: Posts: 782
+L297: 
+L298: Prominent Member
+L299: Hello Mr Lowe and Mr Jarlve
+L300: Yes, I have used this program, but to build independent CIPHERs, perhaps because of my lack of skill, it is very difficult.
+L301: What I have imagined are motions in the original cipher or in my "z289" theorem, are left and right movements (or no movement) independently between the "rings" formed by the rows and columns, from the outermost to the innermost ring, Like gears, (I imagined this by thinking of the z408 construct, in which the author created his symbols from letters on a typewriter, I thought that ‘it is possible that in the second cipher he looked at a clock and also by the obvious circle symbol Crossed).
+L302: I have done these movements, imagine how combinations of a safe
+L303: Example 2 for left, 3 for right etc.
+L304: Below is a sample drawing
+L305: But every combination of the manual way I’ve been doing has taken days of analysis. One way or another, AZ and ZK have been great for the amateur analysis I’ve done.
+L306: I’m grateful 【24†Image: Smile】
+L307: Marcelo
+L308: https://zodiacode1933.blogspot.com/
+L309: 
+L310: 
+L311: 
+L312: Posted : January 17, 2017 7:31 pm
+L313: 
+L314: 【21†Image: Marclean】
+L315: 
+L316:  【22†Marclean】
+L317: 
+L318: (@marcelo-leandro)
+L319: 
+L320: Posts: 782
+L321: 
+L322: Prominent Member
+L323: 
+L324: 
+L325: 
+L326: Exemple
+L327: Ring one
+L328: 
+L329:     >------ v
+L330:     -       -
+L331:     -       -
+L332:     ^------ <
+L333: 
+L334: 
+L335: Ring two
+L336: 
+L337: 
+L338:     v----<
+L339:     -    -
+L340:     >--- ^
+L341: 
+L342: Marcelo 【24†Image: Smile】
+L343: 
+L344: https://zodiacode1933.blogspot.com/
+L345: 
+L346: 
+L347: 
+L348: Posted : January 17, 2017 11:26 pm
+L349: 
+L350: 【21†Image: Marclean】
+L351: 
+L352:  【22†Marclean】
+L353: 
+L354: (@marcelo-leandro)
+L355: 
+L356: Posts: 782
+L357: 
+L358: Prominent Member
+L359: This example I think is clearer,
+L360: I moved the outer band (blue)formed by the rows and columns clockwise house. Keep the rest as original
+

@@ -1,0 +1,14 @@
+import csv,hashlib,io,json
+from pathlib import Path
+P=Path(__file__).resolve().parent;ROOT=P.parents[1]
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+a=json.loads((P/'audit.json').read_text());assert a['status']=='PASS_N193_LIMITED_RUNTIME_FAILURE_AUDIT' and not a['runtime_gate_passed'] and a['report_sha256']==sha(P/'report.json') and a['checker_sha256']==sha(P/'check_failure.py') and a['query_checker_sha256']==sha(P/'query_audit.py') and a['process_schema_checker_sha256']==sha(P/'check.py') and a['full_source_fits']==a['actual_control_fits']==a['supplied_head_oracle_fits']==0 and a['hard_limited_returncode']==3221225477 and a['completed_tiny_queries']==95 and a['damage_cases']==4
+ledger=ROOT/'ledger.csv';manifest=ROOT/'SHA256SUMS.txt';before=ledger.read_bytes();pins=manifest.read_bytes();assert list(csv.DictReader(io.StringIO(before.decode())))[-1]['id']=='N192'
+scope='N192MODEL/formula+process BYTEsame NEWall83headassumptions ascendingroundrobin/advisory256conflicts/whole120sunchanged. RUNTIMEgateFAIL hardPHP limited worker nativeexit3221225477(0xc0000005)2.91339s/notparentkill/reaped/lastSOLVE_ENTER/noLIMITED_PROBE-result-END/rootcauseUNKNOWN. Native1/7budgetreturnNOTvalidated; zeroquantumPythonSkipnotconf_budget0. Easybatchclean0:64Boolean128cards32tiny16SAT16oracleUNSAT/95completedheadqueries/ZERO None returns=>NOTexhausted-budgetcapability. Independent12288projection/2054sourcephysical/hash-input-process-queryorders-assumptions-counters/4damagesPASS/checker0. ALL4source+4actual-control+2trueheadoracleworkersUNRUN/no retry/key-meaning-language-exclusion-solution. SyntheticUNKNOWN-retentionunitNOTnativeprobe. Full1036solecorpus/679bodyprefix+9IV/348suffixoutsidejobs/t=fullpos-1/preexposed/N191N192failurespreserved. AuditSHA256'+sha(P/'audit.json')+'.'
+row=['N193','Explicit unknown-top assumptions blocked by hard limited-budget native runtime failure','OBSERVED',scope,'experiments/iv_head_schedule/RESULTS.md','Separately validated different runtime or explicitly conditional stable-plain true-head diagnostic; not easy-query success as budget-return validation, attribution to unobserved C++ operation, resuming failed limited workers or oracle success as primary recovery.']
+buf=io.StringIO(newline='');csv.writer(buf,lineterminator='\r\n').writerow(row);after=before+buf.getvalue().encode();old=hashlib.sha256(before).hexdigest().encode();new=hashlib.sha256(after).hexdigest().encode();updated=[];count=0
+for line in pins.splitlines(keepends=True):
+    if line.rstrip().endswith(b'  ledger.csv'):assert line.startswith(old+b'  ');line=new+line[64:];count+=1
+    updated.append(line)
+assert count==1 and ledger.read_bytes()==before and manifest.read_bytes()==pins
+ledger.write_bytes(after);manifest.write_bytes(b''.join(updated));print('Registered N193: hard limited-runtime failure; all full fits/oracles UNRUN.')

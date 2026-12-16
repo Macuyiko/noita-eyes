@@ -1,0 +1,42 @@
+--- Ensure that [[maybe_character]] is a byte value of an ASCII character.
+local function byte (maybe_character)
+	if type(maybe_character) == "string" then
+		return string.byte(maybe_character)
+	end
+	if type(maybe_character) == "number" then
+		return maybe_character
+	end
+	return nil
+end
+
+
+--- Create a new alphabet with [[definition]] containing terms [[definition.first]], [[definition.last]], and/or
+--- [[definition.length]].
+local function new (definition)
+	local first = byte(definition.first) or 0
+	local last = byte(definition.last) or first + (byte(definition.length) or 1) - 1
+	local bet = ""
+	for i=first, last do
+		bet = bet .. string.char(i)
+	end
+	if bet == "" then
+		return nil
+	end
+	return bet
+end
+
+
+--- Ensure [[str]] has only letters that are part of [[alphabet]].
+local function normalize (alphabet, str)
+	return (str:gsub("[^" .. alphabet .. "]", ""))
+end
+
+
+local alphabets = {
+	new = new,
+	normalize = normalize,
+	english = new{first="a", last="z"},
+	ENGLISH = new{first="A", last="Z"},
+	ascii32 = new{first=32, length=83},
+}
+return alphabets

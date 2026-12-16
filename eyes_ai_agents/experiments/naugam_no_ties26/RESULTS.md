@@ -1,0 +1,13 @@
+# Contiguous width 26 without plaintext equalities
+
+Under Naugam's ordinary common reset the nine panels cannot be produced using a contiguous read window of width 26 or less. All 1,036 ciphertext cells, including the first of each panel, were used. The initial 83-label permutation, swap distance D and right rotation S are shared. Every tick can freely select any slot in the window. No language, crib, repeat alignment or general ban on ciphertext doubles is required. A shifted window is equivalent by relabelling positions. Narrow windows embed in width 26.
+
+The ciphertext had prior exposure. This is a deterministic compatibility test on the complete corpus with no held-out prediction. A fresh positive control used all nine lengths, random read slots, and a shuffled key at D=19, S=8. Given the offsets and one true initial slot, the search recovered the entire planted permutation. Independent Python replay verified every cell against the actual planted inputs.
+
+## Coverage
+
+N1032's first-card masks, column zero only, screen all nonzero D and all S without plaintext ties. Reflection of slots p to (25-p) mod 83 maps (D,S) to (-D,-S) and preserves the window. The checker verifies the reflected masks across the full table. S=0 exposes only cards initially in the window or its D-translate, at most 52. All 83 labels occur. With D=0, a label starting at p must satisfy (p+tS) mod 83 < 26 at every observed occurrence time t. The checker records a blocking label for every nonzero S.
+
+This leaves 2,302 representative triples of distance, step and initial position of ciphertext label 77. Successive bounded passes closed 2,053, 74, 5 and 7 branches. A prefix-driven replay search closed none and timed out on the plant. For the 163 remaining triples, the solver split on a card's possible initial positions or its possible positions when emitted. It retained the union of surviving possibilities before starting another split. This closed 156 branches with budgets of 140 probes and 300 tree nodes. All seven remaining branches closed at budgets of 1,200 probes and 6,000 nodes. An alternate physical transition implementation that explicitly enumerates the head reproduced all seven final contradictions and recovered the plant. The two implementations share the search and matching routines.
+
+The stage outputs retain budget-limited branches until a later conclusive result. check.py verifies coverage, ciphertext identity, pure rotations, rechecks and planted-key replay. result.json pins inputs, keys and outputs. This is a computational exclusion without a standalone SAT proof certificate. Width 37, scattered read slots spanning more than 26 positions, and different panel initializations lie outside it.

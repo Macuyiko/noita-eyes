@@ -1,0 +1,100 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.1
+c g++ (Debian 12.2.0-14+deb12u1) 12.2.0 -Wall -Wextra -O3 -DNDEBUG
+c Sun Nov 15 15:31:41 UTC 2026 Linux buildkitsandbox 6.18.33.2-microsoft-standard-WSL2 x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'cert1.drat'
+c writing non-binary proof trace to 'cert1.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'cert1.cnf'
+c opening file to read 'cert1.cnf'
+c found 'p cnf 78274 158828' header
+c parsed 158828 clauses in 0.12 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail       variables
+c          level   conflicts       glue         remaining
+c 
+c *  0.12 32  0 0   0    0    0  0% 0 158828 78274 100%
+c {  0.12 34  0 0   0    0    0  0% 0 158828 78274 100%
+c i  0.13 35 2433 0  38  279  179  7% 3 158806 78198 100%
+c -  0.14 36 2258 1  43  300  145  7% 3 158426 78198 100%
+c i  0.14 36 1613 1  50  425  212  5% 3 158413 78177 100%
+c i  0.14 36 1592 1  50  430  215  5% 3 158413 78150 100%
+c i  0.14 36 1580 1  50  433  217  5% 3 158413 78124 100%
+c i  0.14 36 1556 1  50  439  217  5% 3 158413 78043 100%
+c }  0.14 36 1552 1  50  441  217  5% 3 158413 77880 99%
+c 0  0.15 36 1552 1  50  441  217  5% 3 158413 77880 99%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file 'cert1.drat' closed
+c DRAT 1168 added clauses 54.63%
+c DRAT 970 deleted clauses 45.37%
+c DRAT 44539 bytes (0.04 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.12  388.26% parse
+c         0.02   82.31% search
+c         0.02   75.07% unstable
+c         0.00    7.09% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.03   20.33% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:               241        54.65 %  of conflicts
+c conflicts:                   441     14542.46    per second
+c decisions:                  9545    314756.80    per second
+c fixed:                       394         0.50 %  of all variables
+c learned:                     367        83.22 %  per conflict
+c learned_lits:               7128       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                   4314        60.52 %  learned literals
+c minishrunken:                518         7.27 %  learned literals
+c otfs:                         94        21.32 %  of conflict
+c propagations:             172023         5.67 M  per second
+c restarts:                     50         8.82    interval
+c subsumed:                    165         0.05 %  of all clauses
+c strengthened:                 59         0.02 %  of all clauses
+c trail reuses:                  0         0.00 %  of incremental calls
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.15    seconds
+c total real time since initialization:            0.77    seconds
+c maximum resident set size of process:           36.58    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

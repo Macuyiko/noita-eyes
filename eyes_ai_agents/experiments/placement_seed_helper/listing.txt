@@ -1,0 +1,33 @@
+0x44d070 55 push ebp
+0x44d071 8bec mov ebp, esp
+0x44d073 83e4f8 and esp, 0xfffffff8
+0x44d076 51 push ecx
+0x44d077 660f28c1 movapd xmm0, xmm1
+0x44d07b 660f2f05983d0501 comisd xmm0, xmmword ptr [0x1053d98]
+0x44d083 56 push esi
+0x44d084 8bf1 mov esi, ecx
+0x44d086 7208 jb 0x44d090
+0x44d088 f20f590568390501 mulsd xmm0, qword ptr [0x1053968]
+0x44d090 f20f2cc8 cvttsd2si ecx, xmm0
+0x44d094 b85f0b4e83 mov eax, 0x834e0b5f
+0x44d099 f20f1106 movsd qword ptr [esi], xmm0
+0x44d09d f7e9 imul ecx
+0x44d09f 03d1 add edx, ecx
+0x44d0a1 69c9a7410000 imul ecx, ecx, 0x41a7
+0x44d0a7 c1fa10 sar edx, 0x10
+0x44d0aa 8bc2 mov eax, edx
+0x44d0ac c1e81f shr eax, 0x1f
+0x44d0af 03c2 add eax, edx
+0x44d0b1 69c0ffffff7f imul eax, eax, 0x7fffffff
+0x44d0b7 2bc8 sub ecx, eax
+0x44d0b9 85c9 test ecx, ecx
+0x44d0bb 7f06 jg 0x44d0c3
+0x44d0bd 81c1ffffff7f add ecx, 0x7fffffff
+0x44d0c3 660f6ec1 movd xmm0, ecx
+0x44d0c7 8bc6 mov eax, esi
+0x44d0c9 f30fe6c0 cvtdq2pd xmm0, xmm0
+0x44d0cd f20f1106 movsd qword ptr [esi], xmm0
+0x44d0d1 5e pop esi
+0x44d0d2 8be5 mov esp, ebp
+0x44d0d4 5d pop ebp
+0x44d0d5 c3 ret 
