@@ -1,13 +1,31 @@
-# Noita Eyes: minimal evidence baseline
+# Noita Eyes
 
-**Unsolved. No recovered mechanism, key, plaintext, or language is claimed.**
+**Solved.** This repository independently reproduced
+[Amon0x's published solution](https://github.com/Amon0x/noita-eyes) on all
+nine local messages. The forward replay matched all 1,036 symbols, including
+the first symbol of each panel.
 
-This is a deliberately small restart, not a continuation of the previous
-codebook campaign. It preserves the transcription, a reproducible trigram
-reading, direct structural observations, and two *fitted-model counterexamples*.
-Historical conclusions are indexed, not inherited as facts.
+## Solution and open questions
 
-## Start here
+- **N1332** in the [ledger](ledger.csv) first flagged seed `234899046`
+  locally as a candidate, well before the full solution was reproduced.
+- [N2316 replay](experiments/amon_replay.json) records the full-corpus check
+  of Amon0x's solution using that same seed.
+- [N2317 audit](experiments/amon_audit.md) examines the update rule
+  retrospectively using the recovered starting deck.
+- **Seed provenance remains open.** N2318–N2321 in the [ledger](ledger.csv)
+  investigate how the developers might have obtained the seed. The
+  [N2321 report](experiments/seed_world.json) records 13 compatible inputs.
+  Which inputs, if any, the developers used remains unknown.
+
+## Historical baseline
+
+The original baseline preserves the transcription, a reproducible trigram
+reading, direct structural observations, and two fitted-model counterexamples.
+The “Not established” section in [FACTS.md](docs/FACTS.md) describes what
+that baseline alone established before N2316.
+
+### Verify the baseline
 
 1. Read [facts](docs/FACTS.md) and [corrections](docs/CORRECTIONS.md).
 2. Run (Python 3.10+, standard library only):
@@ -33,7 +51,7 @@ Historical conclusions are indexed, not inherited as facts.
 stored trigram transcription, checks all corpus lengths and the frozen baseline,
 replays both fitted witnesses, checks the prefix witness's first unseen failures,
 and runs the small unit suite. It writes nothing and needs no old workspace.
-Passing it verifies **this baseline**, not a decryption or historical authorship.
+These checks cover the original baseline. The N2316 solution replay is separate.
 `SHA256SUMS.txt` pins the baseline and reviewed documentation/ledger updates:
 intentional edits require a reviewed manifest update. Experiment reports carry
 their own input/code hashes. Hash agreement alone does not validate conclusions.
@@ -61,7 +79,7 @@ Wiki image content and exact agreement with Xkeeper0's published storage table.
 Upstream independence and original game-build authenticity have **not** been
 established. The trigram reading is a convention, not proof of the author's encoding.
 
-## Deliberately not imported
+## Excluded from the original baseline
 
 No plaintext cribs as truth, inferred codebook, masked training corpus, solver
 stack, bulk language models, old status summaries, or multi-megabyte research
