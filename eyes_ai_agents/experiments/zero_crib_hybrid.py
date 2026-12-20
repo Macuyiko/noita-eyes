@@ -32,22 +32,25 @@ sys.path.insert(0, str(ROOT / 'experiments'))
 import zero_crib_d0_clean as nb
 
 
-class GPT2Rescorer:
-    """Fast batched GPT-2 prefix log-probability scorer on GPU (~0.1s per 1,000 prefixes)."""
+class LMRescorer:
+    """Fast batched causal-LM prefix scorer and token-beam helper on GPU (default: Qwen2.5-0.5B)."""
 
-    def __init__(self, model_name: str = 'gpt2'):
+    def __init__(self, model_name: str = 'Qwen/Qwen2.5-0.5B'):
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         dtype = torch.float16 if self.device.type == 'cuda' else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype).to(self.device)
         self.model.eval()
         self.bos_id = self.tokenizer.bos_token_id
-        # Precompute clean ASCII token table for optional GPT-2 token-beam bridge
-        allowed = set('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ,.?')
+        if self.bos_id is None:
+            self.bos_id = self.tokenizer.eos_token_id
+        # Precompute clean ASCII letter/punctuation token table (matching Pass 1 allow_mid_digits=False)
+        allowed = set('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ,.?')
         self.valid_tok_ids = []
         self.valid_tok_slots = []
         self.valid_tok_str = []
         by_first = [[] for _ in range(83)]
+        upper_first = []
         for tid in range(self.tokenizer.vocab_size):
             s = self.tokenizer.decode([tid])
             if not s or any(ch not in allowed for ch in s):
@@ -58,13 +61,16 @@ class GPT2Rescorer:
             self.valid_tok_slots.append(sl)
             self.valid_tok_str.append(s)
             by_first[sl[0]].append(vi)
+            if 'A' <= s[0] <= 'Z':
+                upper_first.append(vi)
         self.valid_tok_ids_t = torch.tensor(self.valid_tok_ids, dtype=torch.long, device=self.device)
         self.by_first_t = [torch.tensor(lst, dtype=torch.long, device=self.device) for lst in by_first]
-        print(f'Loaded {model_name} rescorer on {self.device} ({dtype})')
+        self.upper_first_t = torch.tensor(upper_first, dtype=torch.long, device=self.device)
+        print(f'Loaded {model_name} on {self.device} ({dtype}, {len(self.valid_tok_ids)} ASCII tokens)')
 
     @torch.inference_mode()
-    def score_prefixes(self, texts: list[str], batch_size: int = 256) -> np.ndarray:
-        """Return exact total GPT-2 log-prob log P(text) for each prefix string."""
+    def score_prefixes(self, texts: list[str], batch_size: int = 128) -> np.ndarray:
+        """Return exact total LM log-prob log P(text) for each prefix string."""
         n = len(texts)
         scores = np.empty(n, dtype=np.float32)
         raw_ids = self.tokenizer(texts, add_special_tokens=False)['input_ids']
@@ -121,7 +127,7 @@ def invert_bijection_back(c2q_after: np.ndarray, q2c_after: np.ndarray, prefix_s
     return c2q0, q2c0
 
 
-def score_partial_safe(texts, modes, nodes, trie: nb.WordTrie, rescorer: GPT2Rescorer) -> np.ndarray:
+def score_partial_safe(texts, modes, nodes, trie: nb.WordTrie, rescorer: LMRescorer) -> np.ndarray:
     """Score prefix strings with GPT-2 without BPE mid-word artifacts (deduplicated)."""
     n = len(texts)
     uniq_map = {}
@@ -168,7 +174,7 @@ def solve_panel_hybrid(
     row,
     trie: nb.WordTrie,
     slots: nb.SlotTables,
-    rescorer: GPT2Rescorer,
+    rescorer: LMRescorer,
     bw_pre: int = 120000,
     rescore_n: int = 20000,
     G: int = 300,
@@ -278,19 +284,21 @@ def solve_panel_hybrid(
     return []
 
 
-def gpt2_token_bridge(
+def lm_token_bridge(
     row,
     init_items: list,
     trie: nb.WordTrie,
     slots: nb.SlotTables,
-    rescorer: GPT2Rescorer,
+    rescorer: LMRescorer,
     t_stop: int | None = None,
-    beam: int = 256,
-    k_unseen: int = 220,
+    beam: int = 384,
+    k_unseen: int = 160,
     k_seen: int = 64,
+    bail_t: int = 28,
+    bail_nll: float = -2.0,
     verify_fn=None,
 ):
-    """Bridge sparse semantic middle with GPU GPT-2 token beam, then finish exact words with Numba."""
+    """Run GPU causal-LM token-by-token beam up to t_stop, then finish exact words with Numba."""
     L = len(row)
     t_end = min(L, max(46, L - 6)) if t_stop is None else min(L, t_stop)
     perm_list = [tuple(int(x) for x in slots.perm[p]) for p in range(83)]
@@ -306,6 +314,14 @@ def gpt2_token_bridge(
             continue
         cur.sort(key=lambda x: x[0], reverse=True)
         cur = cur[:beam]
+        if t >= bail_t and cur[0][0] / max(len(cur[0][1]), 1) < bail_nll:
+            # Check if any future bucket already has a decent path before bailing
+            best_future = max(
+                (max(x[0] / max(len(x[1]), 1) for x in buckets[tk]) for tk in range(t + 1, L + 1) if buckets[tk]),
+                default=-99.0,
+            )
+            if best_future < bail_nll:
+                return []
 
         texts = [x[1] for x in cur]
         raw_ids = rescorer.tokenizer(texts, add_special_tokens=False)['input_ids']
@@ -384,7 +400,6 @@ def gpt2_token_bridge(
                             del bkt[beam:]
                             bkt.append(item)
 
-    # Collect top states at t >= t_end and finish exact word-trie decode with Numba
     reached = []
     for t_k in range(t_end, L + 1):
         reached.extend(buckets[t_k])
@@ -396,131 +411,68 @@ def gpt2_token_bridge(
         seen_c2.add(c2_b)
         c2_arr = np.frombuffer(c2_b, dtype=np.uint8).astype(np.int8)
         q2_arr = np.frombuffer(q2_b, dtype=np.uint8).astype(np.int8)
-        fin = nb.solve_panel(row, trie, slots, 3000, c2_arr, q2_arr, False, False, False, top_n=2)
+        fin = nb.solve_panel(row, trie, slots, 3000, c2_arr, q2_arr, False, False, False, top_n=5)
         for cand in fin:
             if verify_fn is None or verify_fn(cand):
                 return [cand]
     return []
 
 
-def solve_panel_bridge(
+def solve_panel_lm_t0(
     row,
     trie: nb.WordTrie,
     slots: nb.SlotTables,
-    rescorer: GPT2Rescorer,
-    G: int = 200,
+    rescorer: LMRescorer,
+    k_first: int = 400,
+    chunk_size: int = 40,
+    beam: int = 384,
+    k_unseen: int = 160,
     verify_fn=None,
 ):
-    """Numba cold-start to reps[3] -> pool top word-aligned prefixes -> GPU GPT-2 token bridge."""
-    seen = set()
-    reps = [i for i, c in enumerate(row) if (c in seen) or seen.add(c)]
-    if len(reps) < 5 or reps[0] > 4 or reps[1] > 14:
-        return []
-    rep_set = set(reps)
-    t1, t2 = 4, reps[1]
-    while (t2 + 1) in rep_set and (t2 + 1) < reps[3]:
-        t2 += 1
-    t3 = reps[3]
-    if t3 <= t2:
-        t3 = reps[4]
+    """General Pass 2: seed top uppercase tokens from BOS and run GPU LM token beam from t=0."""
+    inp = torch.tensor([[rescorer.bos_id]], dtype=torch.long, device=rescorer.device)
+    with torch.inference_mode():
+        logits = rescorer.model(input_ids=inp, use_cache=False).logits[0, 0, :].float()
+        lp = F.log_softmax(logits, dim=-1)[rescorer.valid_tok_ids_t]
+        u_lp = lp[rescorer.upper_first_t]
+        vals, pos = torch.topk(u_lp, min(k_first, len(rescorer.upper_first_t)))
+        vis = rescorer.upper_first_t[pos].cpu().numpy()
+        lps = vals.cpu().numpy()
 
-    # Phase A: Numba to t1=4
-    state = nb.init_state()
-    pre_hp, pre_hs = [], []
-    for t in range(t1 + 1):
-        cands = nb.expand_step(state, row[t], t, False, False, False, trie, slots)
-        if cands is None:
-            return []
-        sel = nb.top_k_indices(cands.score, 20000, sorted_desc=(t == t1))
-        state, hp, hs = nb.apply_selection(state, cands, sel, row[t], slots)
-        pre_hp.append(hp)
-        pre_hs.append(hs)
-    n_cands = len(state.scores)
-    texts = [nb.reconstruct_text(i, pre_hp, pre_hs) for i in range(n_cands)]
-    gpt_scores = score_partial_safe(texts, state.modes, state.nodes, trie, rescorer)
-    top_g = np.argsort(-gpt_scores)[: min(G, n_cands)]
-
-    # Expand top G openings in batches to t3 and pool the best word-aligned prefixes globally
-    pooled_comp = {}
-    for b0 in range(0, len(top_g), 10):
-        b_idx = top_g[b0 : b0 + 10]
-        b_state = nb.BeamState(*(arr[b_idx].copy() for arr in state))
-        b_state = b_state._replace(scores=(gpt_scores[b_idx] * 0.65).astype(np.float32))
-        groups = np.arange(len(b_idx), dtype=np.int32)
-        post_hp, post_hs = [], []
-        dead = False
-        for t in range(t1 + 1, t3 + 1):
-            cands = nb.expand_step(b_state, row[t], t, False, False, False, trie, slots)
-            if cands is None:
-                dead = True
-                break
-            cg = groups[cands.parent]
-            if t < t2:
-                sel = nb.cap_per_group(cands.score, cg, 2500)
-                groups = cg[sel]
-            elif t == t2:
-                sel = nb.cap_per_group(cands.score, cg, 700)
-                groups = np.arange(len(sel), dtype=np.int32)
-            else:
-                sel = nb.cap_per_group(cands.score, cg, 150)
-                groups = cg[sel]
-            b_state, hp, hs = nb.apply_selection(b_state, cands, sel, row[t], slots)
-            post_hp.append(hp)
-            post_hs.append(hs)
-        if dead or len(b_state.scores) == 0:
-            continue
-        # Deduplicate completed prefixes across ALL surviving states at t3 (no unigram truncation!)
-        batch_comps = set()
-        for idx in range(len(b_state.scores)):
-            tail = []
-            cur = idx
-            for step in range(len(post_hp) - 1, -1, -1):
-                tail.append(nb.ALPH[int(post_hs[step][cur])])
-                cur = int(post_hp[step][cur])
-            s = texts[int(b_idx[cur])] + ''.join(reversed(tail))
-            sp = s.rfind(' ')
-            if sp > 0:
-                batch_comps.add(s[:sp])
-        if not batch_comps:
-            continue
-        comp_list = list(batch_comps)
-        b_gpt = rescorer.score_prefixes(comp_list)
-        # Normalize by length so 14-char and 16-char completed prefixes compare fairly
-        norm_gpt = np.array([float(sc_v) / len(c) for sc_v, c in zip(b_gpt, comp_list)], dtype=np.float32)
-        for pos in np.argsort(-norm_gpt)[:20]:
-            comp = comp_list[int(pos)]
-            sc_v = float(norm_gpt[int(pos)])
-            if comp not in pooled_comp or sc_v > pooled_comp[comp]:
-                pooled_comp[comp] = sc_v
-
-    if not pooled_comp:
-        return []
-    top_comps = sorted(pooled_comp.keys(), key=lambda c: pooled_comp[c], reverse=True)[:240]
-    comp_scores = rescorer.score_prefixes(top_comps)
     perm_list = [tuple(int(x) for x in slots.perm[p]) for p in range(83)]
+    L = len(row)
     init_items = []
-    for comp, sc0 in zip(top_comps, comp_scores):
+    for vi, sc0 in zip(vis, lps):
+        tslots = rescorer.valid_tok_slots[int(vi)]
+        if len(tslots) >= L:
+            continue
         dk = list(range(83))
         c2 = bytearray([255] * 83)
         q2 = bytearray([255] * 83)
         ok = True
-        for t_i, ch in enumerate(comp):
-            p = nb.INV_ALPH[ch]
-            c = row[t_i]
+        for off, p in enumerate(tslots):
+            c = row[off]
             q = dk[p]
             if (c2[c] != 255 and c2[c] != q) or (q2[q] != 255 and q2[q] != c):
                 ok = False
                 break
             c2[c] = q
             q2[q] = c
-            pm = perm_list[p]
-            dk = [dk[k] for k in pm]
+            dk = [dk[k] for k in perm_list[p]]
         if ok:
-            init_items.append((len(comp), float(sc0), comp, bytes(dk), bytes(c2), bytes(q2)))
-    if not init_items:
-        return []
-    for c0 in range(0, len(init_items), 15):
-        res = gpt2_token_bridge(row, init_items[c0 : c0 + 15], trie, slots, rescorer, verify_fn=verify_fn)
+            init_items.append((len(tslots), float(sc0), rescorer.valid_tok_str[int(vi)], bytes(dk), bytes(c2), bytes(q2)))
+
+    for c0 in range(0, len(init_items), chunk_size):
+        res = lm_token_bridge(
+            row,
+            init_items[c0 : c0 + chunk_size],
+            trie,
+            slots,
+            rescorer,
+            beam=beam,
+            k_unseen=k_unseen,
+            verify_fn=verify_fn,
+        )
         if res:
             return res
     return []
@@ -687,22 +639,22 @@ def attack_dataset(name, ct_dict, true_pt, true_deck, trie, trie_cascade, slots,
             if result is not None:
                 break
 
-        # Pass 2: GPT-2 token-beam bridge on panels with an ultra-early repeat (reps[0] <= 4, reps[1] <= 14)
+        # Pass 2: general GPU causal-LM token beam from t=0 on panels with early repeats (reps[0] <= 12)
         if result is None:
             for n in panel_order:
                 sub_row = ct_dict[n][offset:]
                 seen_s = set()
                 reps = [i for i, c in enumerate(sub_row) if (c in seen_s) or seen_s.add(c)]
-                if len(reps) < 5 or reps[0] > 4 or reps[1] > 14:
+                if len(reps) < 5 or reps[0] > 12:
                     continue
                 ts = time.time()
                 others = [m for m in names if m != n]
-                cands = solve_panel_bridge(sub_row, trie, slots, rescorer, verify_fn=make_verify(n, others, offset))
+                cands = solve_panel_lm_t0(sub_row, trie, slots, rescorer, verify_fn=make_verify(n, others, offset))
                 dt = time.time() - ts
                 if not cands:
-                    print(f'  [pass2-bridge] {n}: 0 verified survivors ({dt:.2f}s)')
+                    print(f'  [pass2-lm] {n}: 0 verified survivors ({dt:.2f}s)')
                     continue
-                result = finalize_cand(n, dt, cands[0], 'pass2-bridge', offset)
+                result = finalize_cand(n, dt, cands[0], 'pass2-lm', offset)
                 if result is not None:
                     break
         if result is not None:
@@ -734,7 +686,8 @@ def attack_dataset(name, ct_dict, true_pt, true_deck, trie, trie_cascade, slots,
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dataset', choices=['all', 'unseen', 'recipe', 'noita'], default='all')
+    ap.add_argument('--dataset', default='all')
+    ap.add_argument('--model', default='Qwen/Qwen2.5-0.5B')
     args = ap.parse_args()
 
     t0 = time.time()
@@ -747,7 +700,7 @@ def main():
     _ = nb.solve_panel([0, 1, 2], trie, slots, beam_width=10)
     print(f'Numba JIT ready in {time.time() - t_jit:.2f}s')
 
-    rescorer = GPT2Rescorer('gpt2')
+    rescorer = LMRescorer(args.model)
 
     unseen = {
         'M1': 'When the winter wind blows across the frozen valley, the old lantern still glows above the stone bridge.',
@@ -782,15 +735,27 @@ def main():
         'W4': '8. If our God has no hands, how can our God feel? We must give our hands to our God, so that our God can feel the truth.',
         'E5': '9. If our God has no ears, how can our God hear? We must give our ears to our God, so that our God hear the truth.',
     }
+    dessert = {
+        'M1': '1. Preheat the oven to one hundred and eighty degrees celsius, making sure not to burn yourself.',
+        'M2': '2. Chop two hundred grams of dark chocolate, making sure not to cut yourself.',
+        'M3': '3. Melt the chocolate with one hundred grams of butter, making sure not to burn the mixture.',
+        'M4': '4. Whisk three eggs with one hundred grams of sugar, making sure the mixture becomes light and fluffy.',
+        'M5': '5. Gently fold the melted chocolate into the egg mixture.',
+        'M6': '6. Add seventy five grams of flour and a pinch of salt, making sure no lumps remain.',
+        'M7': '7. Pour the batter into a greased baking tin, making sure it spreads evenly.',
+        'M8': '8. Bake for twenty minutes until slightly firm, making sure the center remains soft and gooey.',
+        'M9': '9. When the chocolate cake is ready, serve it warm with vanilla ice cream, fresh strawberries and powdered sugar so your god can enjoy the dessert.',
+    }
 
     d = random.Random(20261220).sample(range(83), 83)
     datasets = {
         'unseen': ('unseen (random D0)', unseen),
         'recipe': ('recipe (1..9, random D0)', recipe),
+        'dessert': ('dessert (1..9, random D0)', dessert),
         'noita': ('Noita Eyes (random D0)', noita),
     }
 
-    to_run = ['unseen', 'recipe', 'noita'] if args.dataset == 'all' else [args.dataset]
+    to_run = ['unseen', 'recipe', 'dessert', 'noita'] if args.dataset == 'all' else [args.dataset]
     for ds in to_run:
         label, pts = datasets[ds]
         ct = {k: nb.encrypt(v, d) for k, v in pts.items()}
