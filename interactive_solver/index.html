@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noita Eyes — Interactive D0 Guided-Guess Workbench</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">👁</div>
+      <div>
+        <h1>Noita Eyes — Interactive D₀ Solver</h1>
+        <span>Right-action lazy bijection workbench (arbitrary D₀ ∈ S₈₃)</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg">
+        <button id="btn-mode-solve" class="active">Solve</button>
+        <button id="btn-mode-create">Create / Encrypt</button>
+      </div>
+
+      <select id="preset-select" title="Load a preset encrypted with a random D0">
+        <option value="noita">Preset: Noita Eyes (random D₀)</option>
+        <option value="unseen">Preset: Unseen Prose (random D₀)</option>
+        <option value="recipe">Preset: Tomato Soup Recipe (random D₀)</option>
+        <option value="dessert">Preset: Chocolate Cake Dessert (random D₀)</option>
+      </select>
+
+      <button id="btn-reroll-d0" title="Re-encrypt current preset with a fresh random D0">New Random D₀</button>
+      <button id="btn-share" class="accent" title="Copy a shareable URL with the current ciphertexts">Share Link</button>
+      <button id="btn-load-llm" title="Optional: load Xenova/gpt2 in browser to rank valid word completions">Load Browser LLM</button>
+    </div>
+  </header>
+
+  <!-- SOLVE VIEW -->
+  <main id="solve-view">
+    <section>
+      <div class="solve-controls card">
+        <div class="toolbar">
+          <button id="btn-accept-forced" class="accent" title="Accept all forced characters on the active panel (Tab)">Accept Forced <span class="kbd">Tab</span></button>
+          <button id="btn-cascade-all" class="accent" title="Accept all currently forced characters across every panel">Accept All Forced</button>
+          <button id="btn-beam-opening" title="Run a fast browser word-trie beam from the cursor to suggest multi-word openings">Suggest Openings</button>
+          <button id="btn-auto-panel" title="Run browser word-trie beam to finish the active panel (best once ~35%+ pinned)">Auto-Finish Panel</button>
+          <button id="btn-auto-all" class="primary" title="Animated cascade: auto-solve all remaining panels once one panel is pinned">Auto-Solve Rest</button>
+          <button id="btn-undo" title="Undo last edit (Ctrl+Z)">Undo</button>
+          <button id="btn-clear-panel">Clear Panel</button>
+          <button id="btn-reset-all" class="danger">Reset All</button>
+        </div>
+        <div class="toolbar">
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer;">
+            <input type="checkbox" id="chk-show-ct" checked /> Show CT numbers
+          </label>
+          <div id="truth-progress-wrap" class="truth-progress-wrap" title="Live progress against hidden plaintext (green = correct, red = wrong)">
+            <div class="truth-bar">
+              <div id="truth-bar-ok" class="truth-bar-ok"></div>
+              <div id="truth-bar-err" class="truth-bar-err"></div>
+            </div>
+            <span id="truth-progress-label">0 / 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner"></div>
+      <div id="panels-list" class="panels-list"></div>
+      <div class="help-row">
+        Click any panel and type directly. <span class="kbd">Tab</span> fills forced characters, <span class="kbd">Backspace</span> deletes,
+        <span class="kbd">↑</span>/<span class="kbd">↓</span> switches panels. Gold dots mark ciphertext repeats within a panel (forced branching = 1).
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sticky-side">
+        <!-- Guided Guess -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Guided Guess</span>
+            <span id="llm-status" class="badge">Offline Trie (25k words)</span>
+          </div>
+          <div id="cursor-info" class="hint-box">Click a panel to begin.</div>
+
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;">
+            Valid Next Characters (zero conflicts)
+          </div>
+          <div id="valid-chars" class="chips"></div>
+
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;">
+            <span>Valid Word Completions</span>
+            <span id="word-count-label"></span>
+          </div>
+          <div id="valid-words" class="word-list"></div>
+        </div>
+
+        <!-- Live D0 Deck Grid -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Initial Deck D₀ (q → c)</span>
+            <span id="pinned-badge" class="badge gold">0 / 83 pinned</span>
+          </div>
+          <div class="deck-progress"><div id="deck-progress-bar" class="deck-progress-bar"></div></div>
+          <div id="deck-grid" class="deck-grid"></div>
+        </div>
+
+        <!-- Checkpoints -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Branch Checkpoints</span>
+            <button id="btn-save-cp" style="padding:3px 8px;font-size:12px;">+ Save Snapshot</button>
+          </div>
+          <div id="checkpoints-list" class="checkpoints-list">
+            <div style="font-size:12px;color:var(--muted);">No saved snapshots yet. Save before trying a risky crib!</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- CREATE / ENCRYPT VIEW -->
+  <section id="create-view">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-header">
+        <span class="card-title">Create &amp; Encrypt Custom Challenge</span>
+        <span class="badge">Allowed: a-z A-Z 0-9 . , ? space</span>
+      </div>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:13px;">
+        Enter 1–9 messages (one message per line). Choose a seed or randomize the 83-card initial deck D₀, then click <strong>Play This Challenge</strong> to solve it blind or copy the ciphertexts for Discord.
+      </p>
+      <textarea id="create-input" spellcheck="false"></textarea>
+      <div id="create-error" style="color:var(--red);font-size:12px;margin-top:6px;"></div>
+
+      <div class="toolbar" style="margin-top:12px;justify-content:space-between;">
+        <div class="toolbar">
+          <label style="font-size:12px;color:var(--muted);">D₀ Seed:</label>
+          <input id="create-seed" type="text" value="20261220" style="width:120px;font-family:var(--mono);" />
+          <button id="btn-rand-seed">Random Seed</button>
+          <button id="btn-encrypt-preview">Update Preview</button>
+        </div>
+        <div class="toolbar">
+          <button id="btn-copy-ct">Copy CT Text</button>
+          <button id="btn-play-created" class="primary">Play This Challenge (Hide PT &amp; D₀)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-header">
+        <span class="card-title">Encrypted Ciphertexts Preview</span>
+        <span id="create-d0-hash" class="badge"></span>
+      </div>
+      <div id="ct-preview" class="ct-preview"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Or Import Existing Ciphertexts (JSON or M1: [..])</span>
+      </div>
+      <textarea id="import-ct-input" style="min-height:110px;" placeholder="Paste lines like:&#10;M1 (len=85): [52, 63, 21, ...]&#10;M2 (len=72): [61, 63, 21, ...]&#10;or a JSON object {&quot;M1&quot;: [52, 63, ...]}"></textarea>
+      <div class="toolbar" style="margin-top:10px;">
+        <button id="btn-import-ct" class="accent">Load Imported CTs into Solver</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="wordlist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
