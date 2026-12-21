@@ -89,54 +89,27 @@
   }
 
   // -------------------------------------------------------------------------
-  // 2. Presets
+  // 2. Default Noita Eyes Messages & Original Initial Deck D0 (seed 234899046)
   // -------------------------------------------------------------------------
-  const PRESETS = {
-    noita: {
-      E1: '1. What is more valuable gold or the knowledge to make gold? The knowledge to make gold, of course.',
-      W1: '2. What is more valuable life or the knowledge to create life? The knowledge to create life, of course.',
-      E2: '3. What is more valuable happiness or the knowledge to create happiness? The knowledge to create happiness, of course.',
-      W2: '4. If gold has no value, why do seek it? We seek it, so our God can use the riches to gain knowledge. ',
-      E3: '5. If our lives have no value, why do we live? We live to serve our God, so that our God may gain knowledge through our lives and deaths.',
-      W3: '6. If happiness has no value, why do we exist? We exist to serve our God, may our God use our empty lives to gain knowledge.',
-      E4: '7. If our God has no eyes, how can our God see? We must give our eyes to our God, so that our God can see what is true.',
-      W4: '8. If our God has no hands, how can our God feel? We must give our hands to our God, so that our God can feel the truth.',
-      E5: '9. If our God has no ears, how can our God hear? We must give our ears to our God, so that our God hear the truth.',
-    },
-    unseen: {
-      M1: 'When the winter wind blows across the frozen valley, the old lantern still glows above the stone bridge.',
-      M2: 'Every morning the baker opens the wooden shutters and listens to the quiet footsteps in the narrow street.',
-      M3: 'Several ships left the harbor before dawn, carrying timber, copper, and letters toward the southern islands.',
-      M4: 'Nobody knew why the brass clock stopped at midnight, yet its hands moved again when the rain finally ceased.',
-      M5: 'During the long summer drought, travelers followed the dry riverbed until they reached a clear mountain spring.',
-      M6: 'Although the library map was faded and torn, the scholar traced the hidden tunnel beneath the eastern tower.',
-      M7: 'Across the open meadow, three silver birds circled the ancient oak tree before vanishing into the mist.',
-      M8: 'Before the storm arrived, the captain checked every rope, locked the cargo hatch, and studied the compass.',
-      M9: 'After many years of silence, the distant bell rang twice and reminded the village of an older promise.',
-    },
-    recipe: {
-      M1: '1. Preheat the oven to two hundred degrees celsius, making sure not to burn yourself.',
-      M2: '2. Halve one kilogram of ripe tomatoes, making sure not to cut yourself.',
-      M3: '3. Chop two onions and peel six garlic cloves, making sure not to cry.',
-      M4: '4. Toss everything with olive oil, salt and pepper, making sure not to add too much.',
-      M5: '5. Roast for thirty five minutes until caramelised.',
-      M6: '6. Transfer to a pot with five hundred milliliters of vegetable stock, making sure the liquid covers the ingredients.',
-      M7: '7. Simmer for ten minutes with fresh basil, making sure the flavors meld.',
-      M8: '8. Blend until silky smooth and stir in one hundred milliliters of cream, making sure to have a tasty result.',
-      M9: '9. When the soup is ready, serve it hot in warm bowls with fresh basil, parmesan and crusty sourdough bread so your god can enjoy the meal.',
-    },
-    dessert: {
-      M1: '1. Preheat the oven to one hundred and eighty degrees celsius, making sure not to burn yourself.',
-      M2: '2. Chop two hundred grams of dark chocolate, making sure not to cut yourself.',
-      M3: '3. Melt the chocolate with one hundred grams of butter, making sure not to burn the mixture.',
-      M4: '4. Whisk three eggs with one hundred grams of sugar, making sure the mixture becomes light and fluffy.',
-      M5: '5. Gently fold the melted chocolate into the egg mixture.',
-      M6: '6. Add seventy five grams of flour and a pinch of salt, making sure no lumps remain.',
-      M7: '7. Pour the batter into a greased baking tin, making sure it spreads evenly.',
-      M8: '8. Bake for twenty minutes until slightly firm, making sure the center remains soft and gooey.',
-      M9: '9. When the chocolate cake is ready, serve it warm with vanilla ice cream, fresh strawberries and powdered sugar so your god can enjoy the dessert.',
-    },
+  const NOITA_MESSAGES = {
+    E1: '1. What is more valuable gold or the knowledge to make gold? The knowledge to make gold, of course.',
+    W1: '2. What is more valuable life or the knowledge to create life? The knowledge to create life, of course.',
+    E2: '3. What is more valuable happiness or the knowledge to create happiness? The knowledge to create happiness, of course.',
+    W2: '4. If gold has no value, why do seek it? We seek it, so our God can use the riches to gain knowledge. ',
+    E3: '5. If our lives have no value, why do we live? We live to serve our God, so that our God may gain knowledge through our lives and deaths.',
+    W3: '6. If happiness has no value, why do we exist? We exist to serve our God, may our God use our empty lives to gain knowledge.',
+    E4: '7. If our God has no eyes, how can our God see? We must give our eyes to our God, so that our God can see what is true.',
+    W4: '8. If our God has no hands, how can our God feel? We must give our hands to our God, so that our God can feel the truth.',
+    E5: '9. If our God has no ears, how can our God hear? We must give our ears to our God, so that our God hear the truth.',
   };
+
+  const NOITA_D0 = [
+    70, 16, 0, 74, 30, 13, 49, 12, 78, 60, 56, 45, 11, 67, 2, 62, 51, 79, 40, 72,
+    65, 47, 8, 44, 35, 43, 32, 14, 73, 15, 19, 26, 46, 28, 1, 17, 38, 21, 25, 53,
+    29, 81, 23, 57, 18, 24, 69, 75, 55, 48, 42, 59, 82, 64, 66, 22, 6, 9, 71, 61,
+    31, 58, 7, 52, 37, 39, 3, 68, 5, 54, 4, 20, 10, 41, 50, 80, 36, 76, 63, 34,
+    27, 77, 33,
+  ];
 
   // -------------------------------------------------------------------------
   // 3. Dictionary Wordlist (sorted by frequency from wordlist.js)
@@ -1128,13 +1101,11 @@
     render(true);
   }
 
-  function loadPreset(key, seedStr = String(Math.floor(Math.random() * 1e9))) {
-    const pts = PRESETS[key] || PRESETS.noita;
-    const d0 = randomDeck(seedStr);
+  function loadNoita(d0 = NOITA_D0, label = 'original Noita D₀') {
     const ctMap = {};
-    for (const [k, v] of Object.entries(pts)) ctMap[k] = encryptText(v, d0);
-    loadCiphertexts(ctMap, pts, d0);
-    showToast(`Loaded "${key}" with fresh random D₀ (seed ${seedStr})`);
+    for (const [k, v] of Object.entries(NOITA_MESSAGES)) ctMap[k] = encryptText(v, d0);
+    loadCiphertexts(ctMap, NOITA_MESSAGES, d0);
+    showToast(`Loaded Noita Eyes (${label})`);
   }
 
   // -------------------------------------------------------------------------
@@ -1231,60 +1202,11 @@
   document.getElementById('btn-mode-solve').addEventListener('click', () => setMode('solve'));
   document.getElementById('btn-mode-create').addEventListener('click', () => setMode('create'));
 
-  document.getElementById('preset-select').addEventListener('change', e => {
-    setMode('solve');
-    loadPreset(e.target.value);
-  });
-
   document.getElementById('btn-reroll-d0').addEventListener('click', () => {
     setMode('solve');
-    loadPreset(document.getElementById('preset-select').value);
+    const seedStr = String(Math.floor(Math.random() * 1e9));
+    loadNoita(randomDeck(seedStr), `random D₀ seed ${seedStr}`);
   });
-
-  function runBeamOpeningSuggestions() {
-    const gs = computeGlobalState();
-    const p = state.panels.find(x => x.id === state.activeId);
-    if (!p) return;
-    const g = state.guesses[p.id] || '';
-    const startT = g.length;
-    if (startT >= p.ct.length) {
-      showToast('Active panel is already complete!');
-      return;
-    }
-    // Search forward ~12 chars (or through the next repeat)
-    let targetEnd = Math.min(p.ct.length, startT + 12);
-    for (let t = startT + 4; t < Math.min(p.ct.length, startT + 16); t++) {
-      if (p.reps.has(t) || gs.c2q[p.ct[t]] !== -1) {
-        targetEnd = Math.max(targetEnd, t + 1);
-        break;
-      }
-    }
-    const { mode, node } = inferCursorModeNode(g);
-    const t0 = performance.now();
-    const results = jsBeamSearch(p.ct, startT, targetEnd, gs.panelDecks[p.id], gs.c2q, gs.q2c, mode, node, 500, false);
-    const dt = ((performance.now() - t0) / 1000).toFixed(2);
-    if (!results.length) {
-      showToast(`No valid beam continuations found (${dt}s) — check for conflicts or try another panel.`);
-      return;
-    }
-    // Deduplicate completed-word prefixes for clean clickable suggestions
-    const seen = new Set();
-    const items = [];
-    for (const r of results) {
-      const sp = r.text.lastIndexOf(' ');
-      const ext = sp >= 2 ? r.text.slice(0, sp + 1) : r.text;
-      if (seen.has(ext)) continue;
-      seen.add(ext);
-      items.push({ display: `★ ${ext}`, insert: ext, forcedHits: 0, newlyPinned: ext.length });
-      if (items.length >= 20) break;
-    }
-    renderWordList(items, false);
-    showToast(`Found ${items.length} beam openings for ${p.id} in ${dt}s! Click one in Guided Guess.`);
-    if (state.llm && items.length > 1) {
-      const reqId = ++llmReqId;
-      rerankWordsWithLLM(g, items, reqId);
-    }
-  }
 
   function autoFinishActivePanel() {
     const gs = computeGlobalState();
@@ -1376,7 +1298,6 @@
 
   document.getElementById('btn-accept-forced').addEventListener('click', acceptForcedActive);
   document.getElementById('btn-cascade-all').addEventListener('click', cascadeAllPanels);
-  document.getElementById('btn-beam-opening').addEventListener('click', runBeamOpeningSuggestions);
   document.getElementById('btn-auto-panel').addEventListener('click', autoFinishActivePanel);
   document.getElementById('btn-auto-all').addEventListener('click', autoSolveRemainingPanels);
   document.getElementById('btn-undo').addEventListener('click', () => {
@@ -1497,18 +1418,18 @@
   });
 
   // Initialize Create textarea with Noita Eyes messages (one per line, no prefix)
-  document.getElementById('create-input').value = Object.values(PRESETS.noita).join('\n');
+  document.getElementById('create-input').value = Object.values(NOITA_MESSAGES).join('\n');
 
-  // Check URL hash for shared challenge, otherwise load Noita Eyes preset
+  // Check URL hash for shared challenge, otherwise load original Noita Eyes with original D0
   if (location.hash.startsWith('#ct=')) {
     try {
       const ctMap = JSON.parse(atob(location.hash.slice(4)));
       loadCiphertexts(ctMap, null, null);
       showToast('Loaded shared challenge from URL!');
     } catch {
-      loadPreset('noita', '20261220');
+      loadNoita(NOITA_D0, 'original Noita D₀');
     }
   } else {
-    loadPreset('noita', '20261220');
+    loadNoita(NOITA_D0, 'original Noita D₀');
   }
 })();
