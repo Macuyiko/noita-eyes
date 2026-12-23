@@ -30,6 +30,20 @@
     INV_ALPH[ch] = 73 + i;
   }
 
+  // Canonical display order for all non-null slots in ALPH: a-z, A-Z, 0-9, space, punctuation
+  const PRINTABLE_SLOTS = [];
+  for (let slot = 0; slot < 83; slot++) {
+    if (ALPH[slot] !== null) PRINTABLE_SLOTS.push(slot);
+  }
+  const charSortKey = ch => {
+    if (ch >= 'a' && ch <= 'z') return 0x000 + ch.charCodeAt(0);
+    if (ch >= 'A' && ch <= 'Z') return 0x100 + ch.charCodeAt(0);
+    if (ch >= '0' && ch <= '9') return 0x200 + ch.charCodeAt(0);
+    if (ch === ' ') return 0x300;
+    return 0x301 + ch.charCodeAt(0);
+  };
+  PRINTABLE_SLOTS.sort((a, b) => charSortKey(ALPH[a]) - charSortKey(ALPH[b]));
+
   // Precompute perm[p][new_idx] = old_idx for all p in 0..82
   const PERM = Array.from({ length: 83 }, (_, p) => {
     const row = new Uint8Array(83);
@@ -464,11 +478,10 @@
     const c = p.ct[t];
     const forcedQ = gs.c2q[c];
 
-    // Valid next characters in ALPH
+    // Valid next characters in ALPH (all non-conflicting printable slots, never truncated)
     const validChars = [];
-    for (let slot = 0; slot < 83; slot++) {
+    for (const slot of PRINTABLE_SLOTS) {
       const ch = ALPH[slot];
-      if (ch === null) continue;
       const q = dk[slot];
       if (forcedQ !== -1) {
         if (q === forcedQ) validChars.push({ ch, forced: true });
@@ -781,14 +794,28 @@
     }
 
     const charsEl = document.getElementById('valid-chars');
+    const charLbl = document.getElementById('char-count-label');
     charsEl.innerHTML = '';
-    for (const item of sug.chars.slice(0, 32)) {
-      const chip = document.createElement('button');
-      chip.className = `chip${item.forced ? ' forced-chip' : ''}`;
-      chip.textContent = item.ch === ' ' ? '␣' : item.ch;
-      chip.title = item.forced ? `Forced by D₀: '${item.ch}'` : `Insert '${item.ch}'`;
-      chip.addEventListener('click', () => insertText(item.ch));
-      charsEl.appendChild(chip);
+    if (!activeP || sug.t >= activeP.ct.length) {
+      charLbl.textContent = '';
+      if (activeP) {
+        charsEl.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:4px 2px;">Panel complete.</div>';
+      }
+    } else if (!sug.chars.length) {
+      charLbl.textContent = `0 / ${PRINTABLE_SLOTS.length}`;
+      charsEl.innerHTML = '<div style="font-size:12px;color:var(--red);padding:4px 2px;">No valid characters (all remaining slots conflict or map to unused alphabet slots).</div>';
+    } else {
+      charLbl.textContent = (sug.chars.length === 1 && sug.chars[0].forced)
+        ? '1 forced'
+        : `${sug.chars.length} / ${PRINTABLE_SLOTS.length}`;
+      for (const item of sug.chars) {
+        const chip = document.createElement('button');
+        chip.className = `chip${item.forced ? ' forced-chip' : ''}`;
+        chip.textContent = item.ch === ' ' ? '␣' : item.ch;
+        chip.title = item.forced ? `Forced by D₀: '${item.ch}'` : `Insert '${item.ch}'`;
+        chip.addEventListener('click', () => insertText(item.ch));
+        charsEl.appendChild(chip);
+      }
     }
 
     renderWordList(sug.words, false);
